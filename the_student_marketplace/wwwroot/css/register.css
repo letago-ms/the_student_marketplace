@@ -1,0 +1,326 @@
+﻿:root {
+    --primary: #0037b0;
+    --primary-dark: #0039b5;
+    --surface: #f8f9ff;
+    --surface-low: #eef4ff;
+    --surface-high: #dfe9fa;
+    --surface-lowest: #ffffff;
+    --on-surface: #121c28;
+    --on-surface-variant: #434655;
+    --outline: #747686;
+    --outline-variant: #c4c5d7;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 16px;
+    color: var(--on-surface);
+    background: radial-gradient( circle at top right, rgba(0, 55, 176, 0.05) 0%, transparent 40% ), radial-gradient( circle at bottom left, rgba(0, 108, 74, 0.03) 0%, transparent 40% ), var(--surface);
+    font-family: "Inter", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.page-content {
+    width: 100%;
+    max-width: 480px;
+}
+
+.registration-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--surface-lowest);
+    border: 1px solid rgba(196, 197, 215, 0.3);
+    border-radius: 8px;
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.05);
+}
+
+.top-accent {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--primary);
+}
+
+.card-content {
+    padding: 32px;
+}
+
+.header-section {
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+.school-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+    color: var(--primary);
+    background: var(--surface-high);
+    border-radius: 50%;
+}
+
+    .school-icon .material-symbols-outlined {
+        font-size: 24px;
+    }
+
+.header-section h1 {
+    margin: 0 0 8px;
+    font-size: 32px;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.mobile-title {
+    display: none;
+}
+
+.header-section p {
+    margin: 0;
+    color: var(--on-surface-variant);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.registration-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+    .form-group label {
+        margin-bottom: 4px;
+        color: var(--on-surface);
+        font-size: 14px;
+        line-height: 1.4;
+        font-weight: 500;
+    }
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 16px;
+    z-index: 1;
+    color: var(--outline);
+    font-size: 20px;
+    pointer-events: none;
+}
+
+.input-wrapper input {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 16px 8px 44px;
+    color: var(--on-surface);
+    background: var(--surface-lowest);
+    border: 1px solid var(--outline-variant);
+    border-radius: 4px;
+    outline: none;
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.5;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .input-wrapper input::placeholder {
+        color: var(--outline-variant);
+    }
+
+    .input-wrapper input:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 1px var(--primary);
+    }
+
+.password-toggle {
+    position: absolute;
+    right: 0;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    color: var(--outline);
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+    .password-toggle:hover {
+        color: var(--on-surface);
+    }
+
+.field-help {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 4px 0 0;
+    color: var(--on-surface-variant);
+    font-size: 12px;
+    line-height: 1.2;
+    font-weight: 600;
+}
+
+    .field-help .material-symbols-outlined {
+        font-size: 14px;
+    }
+
+.terms-section {
+    padding: 8px 0 16px;
+}
+
+.terms-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+    .terms-row input {
+        width: 18px;
+        height: 18px;
+        margin-top: 2px;
+        accent-color: var(--primary);
+        cursor: pointer;
+    }
+
+    .terms-row label {
+        margin: 0;
+        color: var(--on-surface-variant);
+        font-size: 16px;
+        line-height: 1.2;
+        cursor: pointer;
+    }
+
+    .terms-row a,
+    .card-footer a {
+        color: var(--primary);
+        font-weight: 500;
+        text-decoration: none;
+        transition: color 0.2s ease;
+    }
+
+        .terms-row a:hover,
+        .card-footer a:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+
+.submit-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 44px;
+    color: #ffffff;
+    background: var(--primary);
+    border: 0;
+    border-radius: 4px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.4;
+    font-weight: 500;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .submit-button:hover {
+        background: var(--primary-dark);
+        box-shadow: 0 6px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .submit-button:active {
+        background: var(--primary);
+    }
+
+    .submit-button .material-symbols-outlined {
+        font-size: 18px;
+    }
+
+.card-footer {
+    padding: 16px;
+    text-align: center;
+    background: var(--surface-low);
+    border-top: 1px solid rgba(196, 197, 215, 0.3);
+}
+
+    .card-footer p {
+        margin: 0;
+        color: var(--on-surface-variant);
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+.trust-badges {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 24px;
+    color: var(--outline);
+    font-size: 12px;
+    line-height: 1.2;
+    font-weight: 600;
+}
+
+    .trust-badges div {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .trust-badges .material-symbols-outlined {
+        font-size: 16px;
+    }
+
+@media (max-width: 767px) {
+    .desktop-title {
+        display: none;
+    }
+
+    .mobile-title {
+        display: block;
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 8px;
+    }
+
+    .card-content {
+        padding: 24px;
+    }
+
+    .trust-badges {
+        gap: 12px;
+    }
+}
