@@ -1,0 +1,204 @@
+﻿@page
+@model the_student_marketplace.Pages.Reviews.IndexModel
+@{
+}
+<!DOCTYPE html>
+
+<html class="h-full" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Submit Review - CampusMarket</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <script id="tailwind-config">
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        "colors": {
+                            "outline": "#747686",
+                            "primary-fixed-dim": "#b7c4ff",
+                            "surface-dim": "#d1dbec",
+                            "secondary-container": "#82f5c1",
+                            "error": "#ba1a1a",
+                            "on-tertiary-container": "#ffcb8f",
+                            "on-primary-container": "#cad3ff",
+                            "surface-bright": "#f8f9ff",
+                            "on-secondary-fixed": "#002114",
+                            "on-tertiary": "#ffffff",
+                            "on-error-container": "#93000a",
+                            "surface-container-lowest": "#ffffff",
+                            "surface-container": "#e5eeff",
+                            "on-primary-fixed-variant": "#0039b5",
+                            "surface-variant": "#d9e3f4",
+                            "secondary-fixed": "#85f8c4",
+                            "on-secondary-container": "#00714e",
+                            "surface-tint": "#2151da",
+                            "secondary": "#006c4a",
+                            "on-primary": "#ffffff",
+                            "tertiary-fixed-dim": "#ffb95f",
+                            "tertiary-container": "#825100",
+                            "on-background": "#121c28",
+                            "inverse-surface": "#27313e",
+                            "on-primary-fixed": "#001551",
+                            "tertiary": "#623c00",
+                            "outline-variant": "#c4c5d7",
+                            "inverse-primary": "#b7c4ff",
+                            "error-container": "#ffdad6",
+                            "on-secondary-fixed-variant": "#005137",
+                            "surface-container-highest": "#d9e3f4",
+                            "primary-fixed": "#dce1ff",
+                            "inverse-on-surface": "#eaf1ff",
+                            "surface-container-low": "#eef4ff",
+                            "surface": "#f8f9ff",
+                            "on-error": "#ffffff",
+                            "primary": "#0037b0",
+                            "on-tertiary-fixed-variant": "#653e00",
+                            "tertiary-fixed": "#ffddb8",
+                            "on-secondary": "#ffffff",
+                            "on-tertiary-fixed": "#2a1700",
+                            "primary-container": "#1d4ed8",
+                            "surface-container-high": "#dfe9fa",
+                            "on-surface": "#121c28",
+                            "background": "#f8f9ff",
+                            "on-surface-variant": "#434655",
+                            "secondary-fixed-dim": "#68dba9"
+                        },
+                        "borderRadius": {
+                            "DEFAULT": "0.125rem",
+                            "lg": "0.25rem",
+                            "xl": "0.5rem",
+                            "full": "0.75rem"
+                        },
+                        "spacing": {
+                            "lg": "24px",
+                            "base": "4px",
+                            "xs": "4px",
+                            "xl": "32px",
+                            "container-max": "1280px",
+                            "sm": "8px",
+                            "xxl": "48px",
+                            "md": "16px",
+                            "gutter": "24px"
+                        },
+                        "fontFamily": {
+                            "headline-md": ["Inter"],
+                            "label-sm": ["Inter"],
+                            "body-lg": ["Inter"],
+                            "headline-lg": ["Inter"],
+                            "body-md": ["Inter"],
+                            "headline-lg-mobile": ["Inter"],
+                            "display-lg": ["Inter"],
+                            "label-md": ["Inter"]
+                        },
+                        "fontSize": {
+                            "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                            "label-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                            "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                            "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                            "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                            "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                            "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                            "label-md": ["14px", { "lineHeight": "1.4", "fontWeight": "500" }]
+                        }
+                    }
+                }
+            }
+    </script>
+    <style>
+            .material-symbols-outlined {
+                font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            }
+
+            .star-filled {
+                font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+                color: #ffb95f; /* tertiary-fixed-dim roughly mapping to yellow */
+            }
+
+            .star-empty {
+                color: #c4c5d7; /* outline-variant */
+            }
+    </style>
+</head>
+<body class="bg-background text-on-background h-full flex flex-col font-body-md text-body-md antialiased">
+    <!-- TopNavBar: Suppressed because this is a transactional/task-focused screen -->
+    <main class="flex-grow flex items-center justify-center p-md md:p-lg">
+        <div class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-xl shadow-lg p-lg md:p-xl">
+            <!-- Header -->
+            <div class="mb-lg flex items-center justify-between border-b border-outline-variant pb-md">
+                <button aria-label="Go back" class="text-on-surface-variant hover:text-primary transition-colors" type="button">
+                    <span class="material-symbols-outlined">arrow_back</span>
+                </button>
+                <h1 class="font-headline-md text-headline-md text-center flex-grow text-on-background">Rate your purchase</h1>
+                <div class="w-6"></div> <!-- Spacer for centering -->
+            </div>
+            <!-- Item Info -->
+            <div class="flex items-center gap-md mb-lg p-md bg-surface-container-low rounded-lg">
+                <img alt="MacBook Pro" class="w-16 h-16 object-cover rounded-md border border-outline-variant flex-shrink-0" data-alt="A clean, top-down product shot of a silver MacBook Pro laptop on a pristine white background. The lighting is soft and even, typical of high-end e-commerce photography. The laptop is closed, showing the sleek aluminum finish. The overall aesthetic is minimalist, modern, and aligned with a premium academic marketplace." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTApWqByb1ku_gIkAsfvE6uUaEm0z4vgA7MymLNkljkw-r5VOsaOfQYY9FqKP2zQN444B0AgQ0EqwxRM0sbzmo0H1BIBljs0_xHhMoxzSL9FXQ4R4DjhLrifuj61azQpBkDSCzQeDLXUSj5XqWWywU6zG4tQRfC5M4z-uTp4pWftnEK7FBUxiZtn7M3EqwRY_B7H0x-xzwzhbGR7p2ffYpp9EtiSLRvhN7tU8Jx3aC_OBaIMv-B8HEeq_ISv3E0_jcF-WlXiu7C7RJ" />
+                <div>
+                    <p class="font-label-md text-label-md text-on-surface-variant mb-xs">Purchased from Alex T.</p>
+                    <p class="font-headline-md text-headline-md text-on-background text-lg">MacBook Pro 14"</p>
+                </div>
+            </div>
+            <!-- Rating Form -->
+            <form action="#" class="flex flex-col gap-lg" method="POST">
+                <!-- Star Rating -->
+                <div class="flex flex-col items-center gap-sm">
+                    <label class="font-label-md text-label-md text-on-background">Overall Rating</label>
+                    <div aria-label="Select star rating" class="flex gap-xs cursor-pointer" role="radiogroup">
+                        <button aria-label="1 star" class="focus:outline-none" type="button">
+                            <span class="material-symbols-outlined star-filled text-3xl">star</span>
+                        </button>
+                        <button aria-label="2 stars" class="focus:outline-none" type="button">
+                            <span class="material-symbols-outlined star-filled text-3xl">star</span>
+                        </button>
+                        <button aria-label="3 stars" class="focus:outline-none" type="button">
+                            <span class="material-symbols-outlined star-filled text-3xl">star</span>
+                        </button>
+                        <button aria-label="4 stars" class="focus:outline-none" type="button">
+                            <span class="material-symbols-outlined star-empty text-3xl">star</span>
+                        </button>
+                        <button aria-label="5 stars" class="focus:outline-none" type="button">
+                            <span class="material-symbols-outlined star-empty text-3xl">star</span>
+                        </button>
+                    </div>
+                </div>
+                <!-- Text Area -->
+                <div class="flex flex-col gap-xs">
+                    <label class="font-label-md text-label-md text-on-background" for="review-text">Your Review</label>
+                    <textarea class="w-full bg-surface border border-outline-variant rounded-lg p-sm font-body-md text-body-md text-on-background focus:ring-2 focus:ring-primary focus:border-primary resize-none placeholder:text-on-surface-variant" id="review-text" name="review-text" placeholder="Tell others about your experience with this seller and item..." rows="4"></textarea>
+                </div>
+                <!-- Anonymous Toggle -->
+                <div class="flex items-center justify-between p-sm border border-outline-variant rounded-lg bg-surface-container-lowest">
+                    <label class="font-label-md text-label-md text-on-background cursor-pointer select-none" for="anonymous-toggle">
+                        Post anonymously
+                        <span class="block font-body-md text-body-md text-xs text-on-surface-variant mt-1">Hide your name on the public review.</span>
+                    </label>
+                    <div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+                        <input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-on-tertiary border-4 appearance-none cursor-pointer transition-transform duration-200 ease-in-out border-outline-variant peer" id="anonymous-toggle" name="toggle" type="checkbox" />
+                        <label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-variant cursor-pointer peer-checked:bg-primary transition-colors duration-200" for="anonymous-toggle"></label>
+                        <style>
+                                                    .toggle-checkbox:checked {
+                                                        right: 0;
+                                                        border-color: theme('colors.primary');
+                                                    }
+
+                                                        .toggle-checkbox:checked + .toggle-label {
+                                                            background-color: theme('colors.primary');
+                                                        }
+                        </style>
+                    </div>
+                </div>
+                <!-- Submit Button -->
+                <button class="w-full bg-primary hover:bg-on-primary-fixed-variant text-on-primary font-label-md text-label-md py-sm px-lg rounded-lg transition-colors duration-200 min-h-[44px] shadow-sm hover:shadow-md flex justify-center items-center gap-sm mt-sm" type="submit">
+                    <span>Submit Review</span>
+                    <span class="material-symbols-outlined text-sm">send</span>
+                </button>
+            </form>
+        </div>
+    </main>
+    <!-- Footer: Suppressed as this is a focused task screen -->
+</body></html>

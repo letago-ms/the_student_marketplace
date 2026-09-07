@@ -1,0 +1,266 @@
+﻿@page
+@model the_student_marketplace.Pages.Checkout.IndexModel
+@{
+}
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Shopping Cart - CampusMarket</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    <script id="tailwind-config">
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        "colors": {
+                            "surface-container-highest": "#d9e3f4",
+                            "inverse-on-surface": "#eaf1ff",
+                            "surface-bright": "#f8f9ff",
+                            "on-tertiary-fixed-variant": "#653e00",
+                            "on-primary-container": "#cad3ff",
+                            "primary-fixed": "#dce1ff",
+                            "on-surface-variant": "#434655",
+                            "surface-variant": "#d9e3f4",
+                            "surface-container-low": "#eef4ff",
+                            "surface-container-high": "#dfe9fa",
+                            "on-error": "#ffffff",
+                            "secondary-fixed": "#85f8c4",
+                            "surface-container": "#e5eeff",
+                            "surface-tint": "#2151da",
+                            "error-container": "#ffdad6",
+                            "on-tertiary-fixed": "#2a1700",
+                            "on-primary-fixed-variant": "#0039b5",
+                            "on-secondary-fixed": "#002114",
+                            "secondary": "#006c4a",
+                            "surface-container-lowest": "#ffffff",
+                            "secondary-container": "#82f5c1",
+                            "on-surface": "#121c28",
+                            "surface-dim": "#d1dbec",
+                            "tertiary-container": "#825100",
+                            "outline": "#747686",
+                            "primary-fixed-dim": "#b7c4ff",
+                            "inverse-primary": "#b7c4ff",
+                            "background": "#f8f9ff",
+                            "secondary-fixed-dim": "#68dba9",
+                            "on-tertiary-container": "#ffcb8f",
+                            "on-primary": "#ffffff",
+                            "primary-container": "#1d4ed8",
+                            "tertiary-fixed": "#ffddb8",
+                            "tertiary": "#623c00",
+                            "on-tertiary": "#ffffff",
+                            "tertiary-fixed-dim": "#ffb95f",
+                            "on-error-container": "#93000a",
+                            "on-secondary-container": "#00714e",
+                            "primary": "#0037b0",
+                            "surface": "#f8f9ff",
+                            "on-primary-fixed": "#001551",
+                            "error": "#ba1a1a",
+                            "on-secondary-fixed-variant": "#005137",
+                            "outline-variant": "#c4c5d7",
+                            "on-secondary": "#ffffff",
+                            "inverse-surface": "#27313e",
+                            "on-background": "#121c28"
+                        },
+                        "borderRadius": {
+                            "DEFAULT": "0.125rem",
+                            "lg": "0.25rem",
+                            "xl": "0.5rem",
+                            "full": "0.75rem"
+                        },
+                        "spacing": {
+                            "gutter": "24px",
+                            "md": "16px",
+                            "xxl": "48px",
+                            "container-max": "1280px",
+                            "xl": "32px",
+                            "sm": "8px",
+                            "lg": "24px",
+                            "base": "4px",
+                            "xs": "4px"
+                        },
+                        "fontFamily": {
+                            "body-lg": ["Inter"],
+                            "body-md": ["Inter"],
+                            "headline-md": ["Inter"],
+                            "label-sm": ["Inter"],
+                            "label-md": ["Inter"],
+                            "headline-lg-mobile": ["Inter"],
+                            "headline-lg": ["Inter"],
+                            "display-lg": ["Inter"]
+                        },
+                        "fontSize": {
+                            "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                            "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                            "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                            "label-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                            "label-md": ["14px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                            "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                            "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                            "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                        }
+                    }
+                }
+            }
+    </script>
+    <style>
+            body {
+                font-family: 'Inter', sans-serif;
+            }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+    <!-- TopNavBar -->
+    <header class="bg-surface border-b border-outline-variant full-width top-0 docked z-50">
+        <div class="flex justify-between items-center w-full px-lg py-sm max-w-container-max mx-auto">
+            <div class="flex items-center gap-md">
+                <span class="font-headline-md text-headline-md font-bold text-primary">StudentMarketplace</span>
+            </div>
+            <div class="flex-1 max-w-md mx-gutter hidden md:block">
+                <div class="relative relative">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" style="font-variation-settings: &quot;FILL&quot; 0;">search</span>
+                    <input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-full font-body-md text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors text-on-surface placeholder-on-surface-variant" placeholder="Search for textbooks, electronics..." type="text">
+                </div>
+            </div>
+            <nav class="hidden md:flex items-center gap-lg">
+                <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Browse</a>
+                <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Sell</a>
+                <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Messages</a>
+            </nav>
+            <div class="flex items-center gap-md ml-lg">
+                <button class="p-2 text-on-surface-variant hover:text-primary transition-colors rounded-full hover:bg-surface-variant">
+                    <span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 0;">notifications</span>
+                </button>
+                <button class="p-2 text-primary border-b-2 border-primary pb-1 rounded-full bg-primary-container/10">
+                    <span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">shopping_cart</span>
+                </button>
+                <img alt="User profile" class="w-10 h-10 rounded-full object-cover border border-outline-variant ml-sm cursor-pointer hover:opacity-80 transition-opacity" data-alt="A clean, professional headshot of a college student in light blue and white clothing, soft bright lighting, modern academic setting background, shallow depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbhq71cvJmuWue8shnKq6tB-85be9uh4TTndHzSxyi3q-r0TIkl-Sxnqu1qWZ89xKZxyuT-YXDSTgsOHG7utx_UCmZzdAQCduTr38XId2T-N3m6FWL3xorVD7PLc0yjYo5yrER_HHzn06qalIYfQjmvbMsHqeAMup_DRo9C5Ery2LvEGYQhyw57w9jz3gH95714_0HXLc4awhU3kBUgwHxOpN_P5kWNfUzM6lV4Lk8-g7Q_eWjryNCLi2PzyeGMPWyjdpiH4-bSYOz">
+            </div>
+        </div>
+    </header>
+    <!-- Main Content -->
+    <main class="flex-grow w-full max-w-container-max mx-auto px-md md:px-lg py-xl">
+        <h1 class="font-headline-lg text-headline-lg text-on-background mb-lg hidden md:block">Your Shopping Cart</h1>
+        <h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background mb-lg md:hidden">Your Cart</h1>
+        <div class="flex flex-col lg:flex-row gap-gutter relative items-start">
+            <!-- Cart Items (Left Column) -->
+            <div class="w-full lg:w-2/3 flex flex-col gap-md" id="cart-items-container">
+                <!-- Item 1 -->
+                <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col sm:flex-row gap-md shadow-sm hover:shadow-md transition-shadow">
+                    <img alt="MacBook Pro" class="w-full sm:w-32 h-32 object-cover rounded-lg bg-surface-container-low" data-alt="A top-down view of a pristine space gray Apple MacBook Pro resting on a clean, white modern desk surface. The lighting is soft, diffused, and bright, highlighting the sleek metallic finish of the laptop. Minimalist academic aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-xSI4IBd4I_g80-lNvFzmqlMZC0tje6I7_AC73VatqeFtkWVGz7Sw2A1J9zKz9HY_k1IRVfugdRUiXpOL5PhULVsQPklry2C2-vtdAFQtMx2SJhElkhkpj3kkOFzFTppWStxsKb6abrSG36FDyV2IspdPuywTb02WTrg9BNkWYXbpMy0tyLNRZ9VsSxoI6r5IOFubhuy8PkPfR_D-V1ZqH1sEYz8qsguS4uS4Slu2DWUhwS0S4uRkJYtQ1v25dGxVv4EaioMvF--8">
+                    <div class="flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-headline-md text-headline-md text-on-surface">MacBook Pro 14" (M1 Pro, 16GB RAM)</h3>
+                                <span class="font-headline-md text-headline-md text-primary font-bold">$1,250.00</span>
+                            </div>
+                            <p class="font-body-md text-body-md text-on-surface-variant mt-xs">Excellent condition, original charger included. Perfect for CS majors.</p>
+                        </div>
+                        <div class="flex justify-between items-end mt-md">
+                            <div class="flex items-center gap-xs">
+                                <span class="material-symbols-outlined text-outline text-sm" style="font-variation-settings: &quot;FILL&quot; 0;">person</span>
+                                <span class="font-label-sm text-label-sm text-on-surface-variant">Seller: Alex J. (Verified Student)</span>
+                            </div>
+                            <button class="font-label-md text-label-md text-error hover:text-on-error-container hover:bg-error-container/20 px-sm py-xs rounded transition-colors flex items-center gap-xs" onclick="removeItem(this)">
+                                <span class="material-symbols-outlined text-sm" style="font-variation-settings: &quot;FILL&quot; 0;">delete</span> Remove
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Item 2 -->
+                <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col sm:flex-row gap-md shadow-sm hover:shadow-md transition-shadow">
+                    <img alt="Calculus Textbook" class="w-full sm:w-32 h-32 object-cover rounded-lg bg-surface-container-low" data-alt="A stack of heavy, hardcover university textbooks for mathematics and physics resting on a minimalist wooden table. Bright, natural light illuminating the glossy covers, conveying a clean, serious academic environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnLqfjxd8Y4CcM3evpA9H33YnANwDP8nzKTu8NWFpOpIRhmX5uqvfMHsf0NE-4kPB5lpy5vzjKptBw_YVenbCHS8_BsfNzRDHu4EVkUnP6lb49Y8Li9jJ9HvY_QK1jxTldWcqkNec16p7wgteHVULt1bKXhcIVzHRqCQFu0HqdZcIko5psFSVFJ_83ghLwg7x125ju_8mVTfvJ-TjHfh1CBZgn6nSTSlP1vDqd6S1h26rHgp9dmZparqZQt8Yjtuulwn8VG3DOnU03">
+                    <div class="flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-headline-md text-headline-md text-on-surface">Calculus: Early Transcendentals (9th Ed)</h3>
+                                <span class="font-headline-md text-headline-md text-primary font-bold">$45.00</span>
+                            </div>
+                            <p class="font-body-md text-body-md text-on-surface-variant mt-xs">Required for MATH 101. Minor highlighting on first few chapters.</p>
+                        </div>
+                        <div class="flex justify-between items-end mt-md">
+                            <div class="flex items-center gap-xs">
+                                <span class="material-symbols-outlined text-outline text-sm" style="font-variation-settings: &quot;FILL&quot; 0;">person</span>
+                                <span class="font-label-sm text-label-sm text-on-surface-variant">Seller: Sarah T. (Verified Student)</span>
+                            </div>
+                            <button class="font-label-md text-label-md text-error hover:text-on-error-container hover:bg-error-container/20 px-sm py-xs rounded transition-colors flex items-center gap-xs" onclick="removeItem(this)">
+                                <span class="material-symbols-outlined text-sm" style="font-variation-settings: &quot;FILL&quot; 0;">delete</span> Remove
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Order Summary (Right Column) -->
+            <div class="w-full lg:w-1/3" id="order-summary-container">
+                <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg sticky top-32 shadow-sm">
+                    <h2 class="font-headline-md text-headline-md text-on-surface mb-md">Order Summary</h2>
+                    <div class="space-y-sm mb-lg">
+                        <div class="flex justify-between font-body-md text-body-md text-on-surface-variant">
+                            <span class="">Subtotal (2 items)</span>
+                            <span id="subtotal-amount" class="">$1,295.00</span>
+                        </div>
+                        <div class="flex justify-between font-body-md text-body-md text-on-surface-variant">
+                            <span class="">Campus Service Fee (1.5%)</span>
+                            <span id="fee-amount" class="">$19.43</span>
+                        </div>
+                        <div class="border-t border-outline-variant my-sm pt-sm flex justify-between font-headline-md text-headline-md text-on-surface font-bold">
+                            <span class="">Total</span>
+                            <span class="text-primary" id="total-amount">$1,314.43</span>
+                        </div>
+                    </div>
+                    <button class="w-full bg-primary text-on-primary font-label-md text-label-md py-3 rounded-lg hover:bg-on-primary-fixed-variant transition-colors flex items-center justify-center gap-sm h-[44px]">
+                        Proceed to Checkout
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: &quot;FILL&quot; 0;">arrow_forward</span>
+                    </button>
+                    <p class="font-label-sm text-label-sm text-on-surface-variant text-center mt-sm flex items-center justify-center gap-xs">
+                        <span class="material-symbols-outlined text-xs" style="font-variation-settings: &quot;FILL&quot; 1;">lock</span> Secure campus transaction
+                    </p>
+                </div>
+            </div>
+            <!-- Empty State (Hidden by default) -->
+            <div class="hidden w-full flex flex-col items-center justify-center py-xxl text-center" id="empty-state">
+                <span class="material-symbols-outlined text-6xl text-outline-variant mb-md" style="font-variation-settings: &quot;FILL&quot; 0;">shopping_cart_off</span>
+                <h2 class="font-headline-md text-headline-md text-on-surface mb-sm">Your cart is empty</h2>P
+                <p class="font-body-md text-body-md text-on-surface-variant mb-lg max-w-md">Looks like you haven't added anything to your cart yet. Discover great deals from your fellow students.</p>
+                <button class="bg-surface-container-high border border-outline-variant text-on-surface font-label-md text-label-md py-2 px-xl rounded-lg hover:bg-surface-container-highest transition-colors h-[44px]">
+                    Continue Browsing
+                </button>
+            </div>
+        </div>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-surface-container-highest w-full bottom-0 border-t border-outline-variant mt-auto">
+        <div class="flex flex-col md:flex-row justify-between items-center w-full px-lg py-xl max-w-container-max mx-auto gap-md">
+            <span class="font-label-sm text-label-sm text-on-surface-variant">© 2024 CampusMarket. Built for students, by students.</span>
+            <div class="flex flex-wrap justify-center gap-md">
+                <a class="font-label-sm text-label-sm text-on-surface-variant hover:underline transition-all" href="#">Privacy Policy</a>
+                <a class="font-label-sm text-label-sm text-on-surface-variant hover:underline transition-all" href="#">Terms of Service</a>
+                <a class="font-label-sm text-label-sm text-on-surface-variant hover:underline transition-all" href="#">Campus Safety</a>
+                <a class="font-label-sm text-label-sm text-on-surface-variant hover:underline transition-all" href="#">Contact Support</a>
+            </div>
+            <span class="font-headline-sm text-headline-sm font-bold text-on-surface hidden md:block">CampusMarket</span>
+        </div>
+    </footer>
+    <script>
+            function removeItem(button) {
+                const item = button.closest('.bg-surface-container-lowest');
+                item.remove();
+
+                // Simple logic to show empty state if all items are removed
+                const container = document.getElementById('cart-items-container');
+                if (container.children.length === 0) {
+                    container.classList.add('hidden');
+                    document.getElementById('order-summary-container').classList.add('hidden');
+                    document.getElementById('empty-state').classList.remove('hidden');
+                }
+
+                // Note: In a real app, we would recalculate totals here.
+            }
+    </script>
+
+
+</body></html>
