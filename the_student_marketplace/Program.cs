@@ -21,5 +21,10 @@ app.UseRouting();
 app.UseAuthorization();
 
 app.MapRazorPages();
+app.MapFallbackToPage("/Register/Index");
+app.MapGet("/", context => {
+    context.Response.Redirect("/Register/Index");
+    return Task.CompletedTask;
+});
 
 app.Run();
