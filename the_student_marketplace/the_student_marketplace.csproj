@@ -10,4 +10,8 @@
     <None Include="wwwroot\css\register.css" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Pages\Checkout\" />
+  </ItemGroup>
+
 </Project>

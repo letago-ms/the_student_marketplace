@@ -21,9 +21,9 @@ app.UseRouting();
 app.UseAuthorization();
 
 app.MapRazorPages();
-app.MapFallbackToPage("/Register/Index");
+app.MapFallbackToPage("/Order History/Index");
 app.MapGet("/", context => {
-    context.Response.Redirect("/Register/Index");
+    context.Response.Redirect("/Order History/Index");
     return Task.CompletedTask;
 });
 

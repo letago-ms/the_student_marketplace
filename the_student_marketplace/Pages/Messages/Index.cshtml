@@ -2,344 +2,356 @@
 @model the_student_marketplace.Pages.Messages.IndexModel
 @{
 }
+
 <!DOCTYPE html>
-<html class="h-full" lang="en">
+<html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>Messages - Academic Exchange</title>
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-    <script id="tailwind-config">
-            tailwind.config = {
-                darkMode: "class",
-                theme: {
-                    extend: {
-                        "colors": {
-                            "on-tertiary-fixed": "#2a1700",
-                            "on-background": "#121c28",
-                            "primary-fixed-dim": "#b7c4ff",
-                            "surface-tint": "#2151da",
-                            "on-secondary-fixed-variant": "#005137",
-                            "inverse-on-surface": "#eaf1ff",
-                            "tertiary-container": "#825100",
-                            "error": "#ba1a1a",
-                            "on-primary-container": "#cad3ff",
-                            "tertiary-fixed-dim": "#ffb95f",
-                            "on-secondary-fixed": "#002114",
-                            "inverse-surface": "#27313e",
-                            "outline-variant": "#c4c5d7",
-                            "error-container": "#ffdad6",
-                            "surface-container-low": "#eef4ff",
-                            "on-secondary-container": "#00714e",
-                            "surface-bright": "#f8f9ff",
-                            "surface-container-highest": "#d9e3f4",
-                            "surface-container-high": "#dfe9fa",
-                            "on-surface-variant": "#434655",
-                            "secondary-fixed-dim": "#68dba9",
-                            "on-tertiary-container": "#ffcb8f",
-                            "background": "#f8f9ff",
-                            "surface-container-lowest": "#ffffff",
-                            "primary": "#0037b0",
-                            "outline": "#747686",
-                            "on-primary-fixed": "#001551",
-                            "on-surface": "#121c28",
-                            "on-tertiary": "#ffffff",
-                            "on-error-container": "#93000a",
-                            "secondary-container": "#82f5c1",
-                            "on-secondary": "#ffffff",
-                            "tertiary-fixed": "#ffddb8",
-                            "secondary": "#006c4a",
-                            "on-tertiary-fixed-variant": "#653e00",
-                            "surface": "#f8f9ff",
-                            "surface-variant": "#d9e3f4",
-                            "on-primary-fixed-variant": "#0039b5",
-                            "on-error": "#ffffff",
-                            "primary-fixed": "#dce1ff",
-                            "surface-dim": "#d1dbec",
-                            "primary-container": "#1d4ed8",
-                            "inverse-primary": "#b7c4ff",
-                            "surface-container": "#e5eeff",
-                            "secondary-fixed": "#85f8c4",
-                            "on-primary": "#ffffff",
-                            "tertiary": "#623c00"
-                        },
-                        "borderRadius": {
-                            "DEFAULT": "0.125rem",
-                            "lg": "0.25rem",
-                            "xl": "0.5rem",
-                            "full": "0.75rem"
-                        },
-                        "spacing": {
-                            "xxl": "48px",
-                            "gutter": "24px",
-                            "sm": "8px",
-                            "container-max": "1280px",
-                            "xl": "32px",
-                            "md": "16px",
-                            "xs": "4px",
-                            "lg": "24px",
-                            "base": "4px"
-                        },
-                        "fontFamily": {
-                            "label-sm": ["Inter"],
-                            "body-md": ["Inter"],
-                            "headline-md": ["Inter"],
-                            "display-lg": ["Inter"],
-                            "label-md": ["Inter"],
-                            "body-lg": ["Inter"],
-                            "headline-lg-mobile": ["Inter"],
-                            "headline-lg": ["Inter"]
-                        },
-                        "fontSize": {
-                            "label-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "600" }],
-                            "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
-                            "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
-                            "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
-                            "label-md": ["14px", { "lineHeight": "1.4", "fontWeight": "500" }],
-                            "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
-                            "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "600" }],
-                            "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }]
-                        }
-                    }
-                }
-            }
-    </script>
-    <style>
-            /* Custom scrollbar for chat area */
-            .chat-scroll::-webkit-scrollbar {
-                width: 6px;
-            }
 
-            .chat-scroll::-webkit-scrollbar-track {
-                background: transparent;
-            }
+    <link rel="stylesheet"
+          href="~/css/messages.css"
+          asp-append-version="true">
 
-            .chat-scroll::-webkit-scrollbar-thumb {
-                background-color: #c4c5d7;
-                border-radius: 20px;
-            }
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
 
-            .message-bubble {
-                animation: fadeIn 0.3s ease-out forwards;
-            }
-            keyframes fadeIn {
-                from {
-                    opacity: 0;
-                    transform: translateY(10px);
-                }
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
 
-                to {
-                    opacity: 1;
-                    transform: translateY(0);
-                }
-            }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:
+          wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols
+          +Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,0..200"
+          rel="stylesheet">
 </head>
-<body class="bg-background text-on-background h-full flex flex-col font-body-md overflow-hidden">
-    <!-- TopNavBar (Web) / Hidden on Mobile -->
-    <header class="hidden md:flex justify-between items-center px-lg w-full max-w-container-max mx-auto h-16 bg-surface dark:bg-on-background border-b border-outline-variant dark:border-outline shrink-0">
-        <div class="flex items-center gap-gutter">
-            <span class="font-headline-md text-headline-md text-primary dark:text-primary-fixed-dim font-bold">Student Marketplace</span>
+<body>
+    <header class="top-header">
+        <div class="brand-name">
+            Student Marketplace
         </div>
-        <nav class="flex items-center gap-lg">
-            <a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary-container dark:hover:text-primary-fixed transition-colors cursor-pointer active:opacity-80" href="#">Market</a>
-            <a class="font-label-md text-label-md text-primary dark:text-primary-fixed-dim border-b-2 border-primary pb-1 cursor-pointer active:opacity-80" href="#">Messages</a>
-            <a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary-container dark:hover:text-primary-fixed transition-colors cursor-pointer active:opacity-80" href="#">Listings</a>
-            <a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary-container dark:hover:text-primary-fixed transition-colors cursor-pointer active:opacity-80" href="#">Profile</a>
+
+        <nav class="desktop-navigation">
+            <a href="#">Market</a>
+            <a class="active" href="#">Messages</a>
+            <a href="#">Listings</a>
+            <a href="#">Profile</a>
         </nav>
-        <div class="flex items-center gap-md text-primary dark:text-primary-fixed-dim">
-            <button class="p-2 rounded-full hover:bg-surface-variant transition-colors cursor-pointer active:opacity-80">
-                <span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+
+        <div class="header-actions">
+            <button type="button">
+                <span class="material-symbols-outlined">
+                    notifications
+                </span>
             </button>
-            <button class="p-2 rounded-full hover:bg-surface-variant transition-colors cursor-pointer active:opacity-80">
-                <span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+
+            <button type="button">
+                <span class="material-symbols-outlined">
+                    chat_bubble
+                </span>
             </button>
-            <div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
-                <img alt="Student profile avatar" class="w-full h-full object-cover" data-alt="A clean, professional headshot of a university student looking forward. Neutral background, soft studio lighting. Corporate modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5WkUX_O9gC_tsWoTMm4GSE6YhWF_gqpEQwai7kSEXioEnAlaer91EtCIJ8txxy22ZvxNRs07HfY90ibJmRqgcIPpEv3z5084dTzaz9skKtu8tjp0CYqM65ByknHJaWjb-qBo4rpYxXN91vXXauFRTdKwnxDm5h1J4IEQ_de5dltCHE8DaX8AT47XtzlG6foAjo4L1aBgbyN1rjCeyfHupB1AUm0BT5PLZFFcpRXHynWKym1FFpiWVvi1HXf7Sa92ERri3bSxbN3a7">
-            </div>
+
+            <img
+                src="https://lh3.googleusercontent.com/aida-public/
+                AB6AXuD5WkUX_O9gC_tsWoTMm4GSE6YhWF_gqpEQwai7kSEXioEnA
+                ler91EtCIJ8txxy22ZvxNRs07HfY90ibJmRqgcIPpEv3z5084dTzaz
+                9skKtu8tjp0CYqM65ByknHJaWjb-qBo4rpYxXN91vXXauFRTdKwnx
+                Dm5h1J4IEQ_de5dltCHE8DaX8AT47XtzlG6foAjo4L1aBgbyN1rjCey
+                fHupB1AUm0BT5PLZFFcpRXHynWKym1FFpiWVvi1HXf7Sa92ERri3bSxb
+                N3a7"
+                alt="Student profile avatar">
         </div>
     </header>
-    <!-- Main Content Area -->
-    <main class="flex-1 flex w-full max-w-container-max mx-auto overflow-hidden bg-surface-container-lowest">
-        <!-- Sidebar - Conversations List -->
-        <aside class="w-full md:w-80 lg:w-96 flex flex-col border-r border-outline-variant bg-surface-bright shrink-0">
-            <!-- Sidebar Header -->
-            <div class="p-md border-b border-outline-variant flex items-center justify-between shrink-0">
-                <h1 class="font-headline-md text-headline-md">Messages</h1>
-                <button class="p-2 rounded-full hover:bg-surface-variant text-on-surface-variant transition-colors">
-                    <span class="material-symbols-outlined" data-icon="edit_square">edit_square</span>
+
+    <main class="messages-layout">
+        <aside class="conversation-sidebar">
+            <div class="sidebar-header">
+                <h1>Messages</h1>
+
+                <button type="button">
+                    <span class="material-symbols-outlined">
+                        edit_square
+                    </span>
                 </button>
             </div>
-            <!-- Search -->
-            <div class="p-md shrink-0">
-                <div class="relative">
-                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
-                    <input class="w-full pl-10 pr-4 py-2 bg-surface rounded-full border border-outline-variant focus:border-surface-tint focus:ring-1 focus:ring-surface-tint outline-none font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant transition-colors" placeholder="Search messages..." type="text">
+
+            <div class="search-area">
+                <div class="search-wrapper">
+                    <span class="material-symbols-outlined">
+                        search
+                    </span>
+
+                    <input
+                        type="search"
+                        placeholder="Search messages...">
                 </div>
             </div>
-            <!-- Conversation List -->
-            <div class="flex-1 overflow-y-auto chat-scroll">
-                <!-- Active Conversation -->
-                <div class="p-md flex gap-md cursor-pointer bg-surface-container-high border-l-4 border-primary">
-                    <div class="relative shrink-0">
-                        <img class="w-12 h-12 rounded-full object-cover border border-outline-variant" data-alt="A portrait of a male engineering student holding a coffee cup, slightly smiling. Soft natural lighting from a window, clean academic setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDexf0QmQCs_WWo32KeJcyAWz4AoYzxCd2-UKNx32JROXgVM3D8sEEnene_drOtbQb-rOuTS8B5EcGVAGXhkzcarNozTUxW3mvz_yA3IiFaJlYtAMATvw3tXO1JqW_fZvyUFgr-srLD04r_wYmCJ4044Ph4wLIQdJQAb9_Fups-MNblAC29OmHeG0A2VCUhee_Z_Dm0n3cjn1af4TtzcSTbtn4-05yelJhmPJZaopQVPVH4xuzhbKcMdx16eezF0vJ0YoxoX_1hdwsR">
-                        <div class="absolute bottom-0 right-0 w-3 h-3 bg-secondary rounded-full border-2 border-surface-container-high"></div>
+
+            <div class="conversation-list">
+                <div class="conversation active">
+                    <div class="avatar-wrapper">
+                        <img
+                            src="https://lh3.googleusercontent.com/aida-public/
+                            AB6AXuDexf0QmQCs_WWo32KeJcyAWz4oYzxCd2-UKNx32JROXg
+                            VM3D8sEEnene_drOtbQb-rOuTS8B5EcGVAGXhkzcarNozTUxW3mv
+                            z_yA3IiFaJlYtAMATvw3tXO1JqW_fZvyUFgr-srLD04r_wYmCJ4044
+                            Ph4wLIQdJQAb9_Fups-MNblAC29OmHeG0A2VCUhee_Z_Dm0n3cjn
+                            1af4TtzcSTbtn4-05yelJhmPJZaopQVPVH4xuzhbKcMdx16eezF0
+                            vJ0YoxoX_1hdwsR"
+                            alt="David Chen">
+                        <span class="online-indicator"></span>
                     </div>
-                    <div class="flex-1 min-w-0">
-                        <div class="flex justify-between items-baseline mb-1">
-                            <h3 class="font-label-md text-label-md text-on-surface truncate pr-2">David Chen</h3>
-                            <span class="font-label-sm text-label-sm text-on-surface-variant shrink-0">10:42 AM</span>
+
+                    <div class="conversation-content">
+                        <div class="conversation-heading">
+                            <h2>David Chen</h2>
+                            <span>10:42 AM</span>
                         </div>
-                        <p class="font-body-md text-body-md text-on-surface-variant truncate text-sm">Yeah, I can meet at the library around 2.</p>
+
+                        <p>
+                            Yeah, I can meet at the library around 2.
+                        </p>
                     </div>
                 </div>
-                <!-- Inactive Conversation 1 -->
-                <div class="p-md flex gap-md cursor-pointer hover:bg-surface-container-low transition-colors border-l-4 border-transparent">
-                    <div class="relative shrink-0">
-                        <img class="w-12 h-12 rounded-full object-cover border border-outline-variant" data-alt="A portrait of a female art student with glasses. Warm indoor lighting, minimalist background. Professional and approachable." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8v2G384kcforY6MkrIQcb74w5jjhodFczZW3FSNcFuPVlTrSQ2nqQaHm_x3nV0AMOZJWtAYJgU9YlImCsOGrbeeFFNJWwHTumC0WJ1ceFnTIiTlpY35w2tqP0xenBBCjl8dFitENHepOZU4Z1x9Gqr7JZJpry9d1oqJG9Yc0GSRF_7IrqZtlTKeLVMyvLwDzpcaNvz5N6d1EfiKL5p0x46vsszRXoCswjJFT6XZ0w7rZcNpkEsSBv1IGcVX2zcQD3p0cW-QxKjMnv">
+
+                <div class="conversation">
+                    <div class="avatar-wrapper">
+                        <img
+                            src="https://lh3.googleusercontent.com/aida-public/
+                            AB6AXuC8v2G384kcforY6MkrIQcb74w5jjhodFczZW3FSNcFuPVl
+                            TrSQ2nqQaHm_x3nV0AMOZJWtAYJgU9YlImCsOGrbeeFFNJWwHTum
+                            C0WJ1ceFnTIiTlpY35w2tqP0xenBBCjl8dFitENHepOZU4Z1x9Gqr
+                            7JZJpry9d1oqJG9Yc0GSRF_7IrqZtlTKeLVMyvLwDzpcaNvz5N6d
+                            1EfiKL5p0x46vsszRXoCswjJFT6XZ0w7rZcNpkEsSBv1IGcVX2zcQD
+                            3p0cW-QxKjMnv"
+                            alt="Sarah Jenkins">
                     </div>
-                    <div class="flex-1 min-w-0">
-                        <div class="flex justify-between items-baseline mb-1">
-                            <h3 class="font-label-md text-label-md text-on-surface truncate pr-2">Sarah Jenkins</h3>
-                            <span class="font-label-sm text-label-sm text-on-surface-variant shrink-0">Yesterday</span>
+
+                    <div class="conversation-content">
+                        <div class="conversation-heading">
+                            <h2>Sarah Jenkins</h2>
+                            <span>Yesterday</span>
                         </div>
-                        <p class="font-body-md text-body-md text-on-surface-variant truncate text-sm">Are the textbooks still available?</p>
+
+                        <p>
+                            Are the textbooks still available?
+                        </p>
                     </div>
                 </div>
-                <!-- Inactive Conversation 2 -->
-                <div class="p-md flex gap-md cursor-pointer hover:bg-surface-container-low transition-colors border-l-4 border-transparent">
-                    <div class="relative shrink-0">
-                        <img class="w-12 h-12 rounded-full object-cover border border-outline-variant" data-alt="A professional headshot of a student in a casual blazer. Crisp, bright lighting. Corporate academic style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTA2dB3h1ZJBPyW6DGhqQdQue0r7Lw-AqZOmE5OvOgSbei_YH-uLj070Zv77yYT7h1rGkhr6-C9pnNENGdqx48nNphnx8RM45OwHTKtfKpeMjNa7_gU6KEI73TW8mptQdCmQWvLVOlREm1yHmIIwDkT75rDKOOPGmL2kPOLISV5dbTEYLlyGtQr6ksuFYgY-B_AMvKCXC7D6YgK6wlgIkcbte0DK96-2tbgdD9hbe9L9w3RUqRML99Sz31Xbj8Wi4rPLdFLc54XU8M">
-                        <div class="absolute -top-1 -right-1 w-5 h-5 bg-error rounded-full flex items-center justify-center text-on-error font-label-sm text-[10px]">2</div>
+
+                <div class="conversation">
+                    <div class="avatar-wrapper">
+                        <img
+                            src="https://lh3.googleusercontent.com/aida-public/
+                            AB6AXuCTA2dB3h1ZJBPyW6DGhqQdQue0r7Lw-AqZOmE5OvOgSbei
+                            _YH-uLj070Zv77yYT7h1rGkhr6-C9pnNENGdqx48nNphnx8RM45Ow
+                            HTKtfKpeMjNa7_gU6KEI73TW8mptQdCmQWvLVOlREm1yHmIIwDkT
+                            75rDKOOPGmL2kPOLISV5dbTEYLlyGtQr6ksuFYgY-B_AMvKCXC7D6
+                            YgK6wlgIkcbte0DK96-2tbgdD9hbe9L9w3RUqRML99Sz31Xbj8Wi4
+                            rPLdFLc54XU8M"
+                            alt="Michael Ross">
+
+                        <span class="unread-count">2</span>
                     </div>
-                    <div class="flex-1 min-w-0">
-                        <div class="flex justify-between items-baseline mb-1">
-                            <h3 class="font-label-md text-label-md text-on-surface truncate pr-2 font-bold">Michael Ross</h3>
-                            <span class="font-label-sm text-label-sm text-primary shrink-0">Tue</span>
+
+                    <div class="conversation-content">
+                        <div class="conversation-heading">
+                            <h2 class="unread-name">Michael Ross</h2>
+                            <span class="unread-time">Tue</span>
                         </div>
-                        <p class="font-body-md text-body-md text-on-surface truncate text-sm font-medium">I'll take the desk lamp. Can I pick it up tomorrow?</p>
+
+                        <p class="unread-message">
+                            I'll take the desk lamp. Can I pick it up tomorrow?
+                        </p>
                     </div>
                 </div>
             </div>
         </aside>
-        <!-- Main Chat Area -->
-        <section class="hidden md:flex flex-col flex-1 bg-surface-container-lowest">
-            <!-- Chat Header -->
-            <div class="p-md border-b border-outline-variant flex items-center justify-between shrink-0 bg-surface-bright">
-                <div class="flex items-center gap-md">
-                    <img class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A portrait of a male engineering student holding a coffee cup, slightly smiling. Soft natural lighting from a window, clean academic setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCd43AG37D4_byyoBsBeT24wKUTakVbRfYAz7L89sDfzRC1eohu5QPooCK3O2tBOcnHtvEezauwycIc49u5kLCG6Vxy4xJn95BmqHBK63Sik9INMdnvAc_pKEeYxzed8mYc8zLwMM_GQ8L7wWUN23pR_jNjcK1Vroj82aqQuFCPcU9UAe6ih80PmomnypvKJL29AcXRvpWayLdrWBl2H9GmD6O-hYyRW-Za4gZ6ovYKg0UNrx0Mu-jpn5pnnR0nBLE1G8f9AiYLVHUk">
+
+        <section class="chat-panel">
+            <div class="chat-header">
+                <div class="chat-user">
+                    <img
+                        src="https://lh3.googleusercontent.com/aida-public/
+                        AB6AXuCd43AG37D4_byyoBsBeT24wKUTakVbRfYAz7L89sDfzRC1e
+                        ohu5QPooCK3O2tBOcnHtvEezauwycIc49u5kLCG6Vxy4xJn95BmqHB
+                        K63Sik9INMdnvAc_pKEeYxzed8mYc8zLwMM_GQ8L7wWUN23pR_jNjcK
+                        1Vroj82aqQuFCPcU9UAe6ih80PmomnypvKJL29AcXRvpWayLdrWBl2H
+                        9GmD6O-hYyRW-Za4gZ6ovYKg0UNrx0Mu-jpn5pnnR0nBLE1G8f9AiYLVH
+                        Uk"
+                        alt="David Chen">
+
                     <div>
-                        <h2 class="font-label-md text-label-md text-on-surface">David Chen</h2>
-                        <span class="font-label-sm text-label-sm text-secondary flex items-center gap-1">
-                            <span class="w-2 h-2 rounded-full bg-secondary inline-block"></span> Online
+                        <h2>David Chen</h2>
+                        <span class="online-status">
+                            <span></span>
+                            Online
                         </span>
                     </div>
                 </div>
-                <div class="flex items-center gap-sm text-on-surface-variant">
-                    <button class="p-2 rounded-full hover:bg-surface-variant transition-colors">
-                        <span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
-                    </button>
-                </div>
+
+                <button type="button">
+                    <span class="material-symbols-outlined">
+                        more_vert
+                    </span>
+                </button>
             </div>
-            <!-- Item Reference Banner -->
-            <div class="p-sm px-md bg-surface border-b border-outline-variant flex items-center justify-between shrink-0 shadow-sm z-10 relative">
-                <div class="flex items-center gap-md">
-                    <img class="w-12 h-12 rounded object-cover border border-outline-variant" data-alt="A sleek, modern silver laptop sitting on a clean wooden desk. Natural daylight illuminating the keyboard. Minimalist workspace aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIR18J0Nd2AGJtLYm1F2jF2FHaUtOoP9BztBKfmSBd7ZVgOB9XojoLno0HywubBw6UV8nW9E68sLvQMnvFsUh0EsnqirfQeLCZThCMjUNIqDX6xySc_LcJT3fxZiQFxjqSPQx1XZ2vVqmg_73SuRyvo2ZvZpJhptfaDat6Qwc6Djky0ZnpxtoF2u9XU1bzPeVwyral9ci-gGS0Z-epd4FEO4pZjYgW6GB8IBoOI1cfilvF65sFpvOET1ViVHKhI5i4QLFU1vEGO-F4">
+
+            <div class="listing-banner">
+                <div class="listing-details">
+                    <img
+                        src="https://lh3.googleusercontent.com/aida-public/
+                        AB6AXuAIR18J0Nd2AGJtLYm1F2jF2FHaUtOoP9BztBKfmSBd7ZVgOB
+                        9XojoLno0HywubBw6UV8nW9E68sLvQMnvFsUh0EsnqirfQeLCZThCMjU
+                        NIqDX6xySc_LcJT3fxZiQFxjqSPQx1XZ2vVqmg_73SuRyvo2ZvZpJhpt
+                        faDat6Qwc6Djky0ZnpxtoF2u9XU1bzPeVwyral9ci-gGS0Z-epd4FEO4
+                        pZjYgW6GB8IBoOI1cfilvF65sFpvOET1ViVHKhI5i4QLFU1vEGO-F4"
+                        alt="MacBook Pro">
+
                     <div>
-                        <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-xs">Inquiring about</p>
-                        <h4 class="font-label-md text-label-md text-on-surface">MacBook Pro 14" (M1, 16GB RAM)</h4>
-                        <p class="font-label-md text-label-md text-primary">$1,200</p>
+                        <p>Inquiring about</p>
+                        <h3>MacBook Pro 14" (M1, 16GB RAM)</h3>
+                        <strong>$1,200</strong>
                     </div>
                 </div>
-                <button class="px-4 py-2 border border-outline-variant rounded-lg font-label-md text-label-md text-on-surface hover:bg-surface-variant transition-colors">
+
+                <button class="view-listing" type="button">
                     View Listing
                 </button>
             </div>
-            <!-- Chat History -->
-            <div class="flex-1 overflow-y-auto p-md space-y-lg chat-scroll bg-surface-bright flex flex-col">
-                <!-- Date Divider -->
-                <div class="flex justify-center my-4">
-                    <span class="px-3 py-1 bg-surface-variant rounded-full font-label-sm text-label-sm text-on-surface-variant">Today</span>
+
+            <div class="chat-history">
+                <div class="date-divider">
+                    <span>Today</span>
                 </div>
-                <!-- Incoming Message Block -->
-                <div class="flex items-end gap-sm message-bubble">
-                    <img class="w-8 h-8 rounded-full object-cover border border-outline-variant mb-1 shrink-0" data-alt="A portrait of a male engineering student holding a coffee cup, slightly smiling. Soft natural lighting from a window, clean academic setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCy32PnuYSzfYYbhkCCgnNg8dPfJesvi-AYqSEZipNf3i44g0PxCgcN_dfDUwK_J2TRAjlN3Ic6cwE3ccG_cTS4zeJsg-sUY_bY5ccb7bc_GCMlrw3AKWFoSWMlDNczfm9V4YizWKwslGaqb86z3LapG5UG-U6lct6ri1TzKpcJoyBST4-u3bFTBaEbXGBCoIw2va7b2jQHxYc5wFPFE3f4UNzZZuctdSXRqLiF0eze4jhTR9GiojOMoJI8MZNK2xl5ujsIIW8kdh9R">
-                    <div class="flex flex-col gap-xs max-w-[70%]">
-                        <div class="bg-surface border border-outline-variant rounded-2xl rounded-bl-sm p-3 shadow-sm">
-                            <p class="font-body-md text-body-md text-on-surface">Hey! Is the MacBook still available?</p>
+
+                <div class="message incoming">
+                    <img
+                        src="https://lh3.googleusercontent.com/aida-public/
+                        AB6AXuCy32PnuYSzfYYbhkCCgnNg8dPfJesvi-AYqSEZipNf3i44g0
+                        PxCgcN_dfDUwK_J2TRAjlN3Ic6cwE3ccG_cTS4zeJsg-sUY_bY5ccb7
+                        bc_GCMlrw3AKWFoSWMlDNczfm9V4YizWKwslGaqb86z3LapG5UG-U6l
+                        ct6ri1TzKpcJoyBST4-u3bFTBaEbXGBCoIw2va7b2jQHxYc5wFPFE3
+                        f4UNzZZuctdSXRqLiF0eze4jhTR9GiojOMoJI8MZNK2xl5ujsIIW8kdh9R"
+                        alt="David Chen">
+
+                    <div class="message-content">
+                        <div class="message-bubble">
+                            Hey! Is the MacBook still available?
                         </div>
-                        <div class="bg-surface border border-outline-variant rounded-2xl rounded-bl-sm p-3 shadow-sm">
-                            <p class="font-body-md text-body-md text-on-surface">I'm highly interested. Can we meet on campus so I can check it out?</p>
+
+                        <div class="message-bubble">
+                            I'm highly interested. Can we meet on campus
+                            so I can check it out?
                         </div>
-                        <span class="font-label-sm text-label-sm text-on-surface-variant ml-1">10:30 AM</span>
+
+                        <time>10:30 AM</time>
                     </div>
                 </div>
-                <!-- Outgoing Message Block -->
-                <div class="flex items-end justify-end gap-sm message-bubble">
-                    <div class="flex flex-col items-end gap-xs max-w-[70%]">
-                        <div class="bg-primary text-on-primary rounded-2xl rounded-br-sm p-3 shadow-sm">
-                            <p class="font-body-md text-body-md">Hi David! Yes, it's still available.</p>
+
+                <div class="message outgoing">
+                    <div class="message-content">
+                        <div class="message-bubble">
+                            Hi David! Yes, it's still available.
                         </div>
-                        <div class="bg-primary text-on-primary rounded-2xl rounded-br-sm p-3 shadow-sm">
-                            <p class="font-body-md text-body-md">Campus works great for me. I'm usually around the main library in the afternoons.</p>
+
+                        <div class="message-bubble">
+                            Campus works great for me. I'm usually around
+                            the main library in the afternoons.
                         </div>
-                        <span class="font-label-sm text-label-sm text-on-surface-variant mr-1 flex items-center gap-1">
-                            10:35 AM <span class="material-symbols-outlined text-[14px]" data-icon="done_all">done_all</span>
-                        </span>
+
+                        <time>
+                            10:35 AM
+                            <span class="material-symbols-outlined">
+                                done_all
+                            </span>
+                        </time>
                     </div>
                 </div>
-                <!-- Incoming Message -->
-                <div class="flex items-end gap-sm message-bubble">
-                    <img class="w-8 h-8 rounded-full object-cover border border-outline-variant mb-1 shrink-0" data-alt="A portrait of a male engineering student holding a coffee cup, slightly smiling. Soft natural lighting from a window, clean academic setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuALT7Y7DV0uhfVYRN2zTcDtvrZmSVaIBYv4-fiYOEP_VUBoMncNz-r9RMmpvxIXcsBfbVM6jm2o_X9DpwPIurzyoW9L0TxjMjSWK9ngbPNN7vqj956P5PNgTR4PeylgM4CzopZNS_urWTCTG6zCPm7KrF9uv6G0X5mJsqqV1p8CI8-y7G7iRLvG5STCrpNwwMlpTLqm59ihqpreWfnOWduKrWhzuDPtFDcE1MEX1TzCU3h5WWJcpIne6KQnqjpMrfQeyMJ3AVoHQ9no">
-                    <div class="flex flex-col gap-xs max-w-[70%]">
-                        <div class="bg-surface border border-outline-variant rounded-2xl rounded-bl-sm p-3 shadow-sm">
-                            <p class="font-body-md text-body-md text-on-surface">Awesome. Yeah, I can meet at the library around 2.</p>
+
+                <div class="message incoming">
+                    <img
+                        src="https://lh3.googleusercontent.com/aida-public/
+                        AB6AXuALT7Y7DV0uhfVYRN2zTcDtvrZmSVaIBYv4-fiYOEP_VUBo
+                        MncNz-r9RMmpvxIXcsBfbVM6jm2o_X9DpwPIurzyoW9L0TxjMjSWK9
+                        ngbPNN7vqj956P5PNgTR4PeylgM4CzopZNS_urWTCTG6zCPm7KrF9uv
+                        6G0X5mJsqqV1p8CI8-y7G7iRLvG5STCrpNwwMlpTLqm59ihqpreWfn
+                        OWduKrWhzuDPtFDcE1MEX1TzCU3h5WWJcpIne6KQnqjpMrfQeyMJ3AVo
+                        HQ9no"
+                        alt="David Chen">
+
+                    <div class="message-content">
+                        <div class="message-bubble">
+                            Awesome. Yeah, I can meet at the library around 2.
                         </div>
-                        <span class="font-label-sm text-label-sm text-on-surface-variant ml-1">10:42 AM</span>
+
+                        <time>10:42 AM</time>
                     </div>
                 </div>
             </div>
-            <!-- Message Input Area -->
-            <div class="p-md bg-surface border-t border-outline-variant shrink-0">
-                <div class="flex items-end gap-md">
-                    <button class="p-2 text-on-surface-variant hover:bg-surface-variant rounded-full transition-colors mb-1 shrink-0">
-                        <span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
-                    </button>
-                    <div class="flex-1 bg-surface-container-low border border-outline-variant rounded-xl flex items-center focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all">
-                        <textarea class="w-full bg-transparent border-none focus:ring-0 resize-none py-3 px-4 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant max-h-32 chat-scroll outline-none" placeholder="Type a message..." rows="1"></textarea>
-                        <button class="p-2 text-on-surface-variant hover:text-primary transition-colors mx-1">
-                            <span class="material-symbols-outlined" data-icon="sentiment_satisfied">sentiment_satisfied</span>
-                        </button>
-                    </div>
-                    <button class="p-3 bg-primary text-on-primary rounded-full hover:bg-primary-container hover:text-on-primary-container transition-colors shadow-sm mb-1 shrink-0 flex items-center justify-center">
-                        <span class="material-symbols-outlined" data-icon="send">send</span>
+
+            <div class="message-input-area">
+                <button type="button">
+                    <span class="material-symbols-outlined">
+                        add_circle
+                    </span>
+                </button>
+
+                <div class="message-input">
+                    <textarea
+                        rows="1"
+                        placeholder="Type a message..."></textarea>
+
+                    <button type="button">
+                        <span class="material-symbols-outlined">
+                            sentiment_satisfied
+                        </span>
                     </button>
                 </div>
+
+                <button class="send-button" type="button">
+                    <span class="material-symbols-outlined">
+                        send
+                    </span>
+                </button>
             </div>
         </section>
     </main>
-    <!-- BottomNavBar (Mobile) / Hidden on Web -->
-    <nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 bg-surface-container dark:bg-surface-dim border-t border-outline-variant shadow-sm">
-        <div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-1 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all cursor-pointer active:scale-95 duration-150">
-            <span class="material-symbols-outlined mb-1" data-icon="storefront">storefront</span>
-            <span class="font-label-sm text-label-sm">Market</span>
-        </div>
-        <div class="flex flex-col items-center justify-center bg-primary-container dark:bg-on-primary-fixed-variant text-on-primary-container dark:text-primary-fixed rounded-full px-4 py-1 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all cursor-pointer active:scale-95 duration-150">
-            <span class="material-symbols-outlined mb-1" data-icon="chat" data-weight="fill" style="font-variation-settings: &quot;FILL&quot; 1;">chat</span>
-            <span class="font-label-sm text-label-sm">Messages</span>
-        </div>
-        <div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-1 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all cursor-pointer active:scale-95 duration-150">
-            <span class="material-symbols-outlined mb-1" data-icon="inventory_2">inventory_2</span>
-            <span class="font-label-sm text-label-sm">Listings</span>
-        </div>
-        <div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-1 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all cursor-pointer active:scale-95 duration-150">
-            <span class="material-symbols-outlined mb-1" data-icon="person">person</span>
-            <span class="font-label-sm text-label-sm">Profile</span>
-        </div>
+
+    <nav class="mobile-navigation">
+        <a href="#">
+            <span class="material-symbols-outlined">
+                storefront
+            </span>
+            <span>Market</span>
+        </a>
+
+        <a class="active" href="#">
+            <span class="material-symbols-outlined">
+                chat
+            </span>
+            <span>Messages</span>
+        </a>
+
+        <a href="#">
+            <span class="material-symbols-outlined">
+                inventory_2
+            </span>
+            <span>Listings</span>
+        </a>
+
+        <a href="#">
+            <span class="material-symbols-outlined">
+                person
+            </span>
+            <span>Profile</span>
+        </a>
     </nav>
-
-
-</body></html>
+</body>
+</html>
