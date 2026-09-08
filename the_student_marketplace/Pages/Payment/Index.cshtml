@@ -2,3 +2,356 @@
 @model the_student_marketplace.Pages.Checkout.Payment.IndexModel
 @{
 }
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Checkout - Payment | Academic Exchange</title>
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        "colors": {
+                            "primary-fixed": "#dce1ff",
+                            "on-secondary-fixed": "#002114",
+                            "surface-dim": "#d1dbec",
+                            "on-background": "#121c28",
+                            "secondary-fixed": "#85f8c4",
+                            "on-secondary": "#ffffff",
+                            "surface-container": "#e5eeff",
+                            "on-primary-fixed": "#001551",
+                            "on-secondary-container": "#00714e",
+                            "secondary": "#006c4a",
+                            "inverse-on-surface": "#eaf1ff",
+                            "on-tertiary-fixed": "#2a1700",
+                            "surface-container-lowest": "#ffffff",
+                            "surface-container-low": "#eef4ff",
+                            "primary": "#0037b0",
+                            "primary-fixed-dim": "#b7c4ff",
+                            "inverse-primary": "#b7c4ff",
+                            "surface-tint": "#2151da",
+                            "tertiary-container": "#825100",
+                            "secondary-container": "#82f5c1",
+                            "on-primary-container": "#cad3ff",
+                            "primary-container": "#1d4ed8",
+                            "background": "#f8f9ff",
+                            "on-primary-fixed-variant": "#0039b5",
+                            "surface-variant": "#d9e3f4",
+                            "on-tertiary": "#ffffff",
+                            "error-container": "#ffdad6",
+                            "error": "#ba1a1a",
+                            "secondary-fixed-dim": "#68dba9",
+                            "on-secondary-fixed-variant": "#005137",
+                            "outline": "#747686",
+                            "on-surface-variant": "#434655",
+                            "tertiary-fixed-dim": "#ffb95f",
+                            "on-tertiary-container": "#ffcb8f",
+                            "surface-container-high": "#dfe9fa",
+                            "on-tertiary-fixed-variant": "#653e00",
+                            "surface-container-highest": "#d9e3f4",
+                            "inverse-surface": "#27313e",
+                            "surface-bright": "#f8f9ff",
+                            "on-error": "#ffffff",
+                            "on-error-container": "#93000a",
+                            "outline-variant": "#c4c5d7",
+                            "tertiary-fixed": "#ffddb8",
+                            "on-surface": "#121c28",
+                            "on-primary": "#ffffff",
+                            "tertiary": "#623c00",
+                            "surface": "#f8f9ff"
+                        },
+                        "borderRadius": {
+                            "DEFAULT": "0.125rem",
+                            "lg": "0.25rem",
+                            "xl": "0.5rem",
+                            "full": "0.75rem"
+                        },
+                        "spacing": {
+                            "xl": "32px",
+                            "gutter": "24px",
+                            "md": "16px",
+                            "sm": "8px",
+                            "xs": "4px",
+                            "lg": "24px",
+                            "base": "4px",
+                            "xxl": "48px",
+                            "container-max": "1280px"
+                        },
+                        "fontFamily": {
+                            "display-lg": ["Inter"],
+                            "headline-lg": ["Inter"],
+                            "headline-md": ["Inter"],
+                            "label-md": ["Inter"],
+                            "body-lg": ["Inter"],
+                            "label-sm": ["Inter"],
+                            "headline-lg-mobile": ["Inter"],
+                            "body-md": ["Inter"]
+                        },
+                        "fontSize": {
+                            "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                            "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                            "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                            "label-md": ["14px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                            "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                            "label-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                            "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                            "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }]
+                        }
+                    }
+                }
+            }
+    </script>
+    <style>
+            /* Hide scrollbar for clean look */
+            ::-webkit-scrollbar {
+                width: 8px;
+            }
+
+            ::-webkit-scrollbar-track {
+                background: transparent;
+            }
+
+            ::-webkit-scrollbar-thumb {
+                background: #c4c5d7;
+                border-radius: 4px;
+            }
+
+                ::-webkit-scrollbar-thumb:hover {
+                    background: #747686;
+                }
+
+            /* Custom radio input styling */
+            .payment-radio:checked + div {
+                border-color: #0037b0; /* primary */
+                background-color: #eef4ff; /* surface-container-low */
+            }
+
+                .payment-radio:checked + div .radio-indicator {
+                    border-color: #0037b0;
+                }
+
+                    .payment-radio:checked + div .radio-indicator::after {
+                        content: '';
+                        position: absolute;
+                        top: 50%;
+                        left: 50%;
+                        transform: translate(-50%, -50%);
+                        width: 8px;
+                        height: 8px;
+                        border-radius: 50%;
+                        background-color: #0037b0;
+                    }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex flex-col font-body-md">
+    <!-- Minimal Checkout Header (Suppresses Global Nav per rules) -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant py-md px-gutter w-full sticky top-0 z-10">
+        <div class="max-w-container-max mx-auto flex items-center justify-between">
+            <div class="font-headline-md text-headline-md text-primary font-bold tracking-tight">
+                Student Marketplace
+            </div>
+            <div class="flex items-center gap-xs text-on-surface-variant font-label-sm text-label-sm">
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &quot;FILL&quot; 1;">lock</span>
+                Secure Checkout
+            </div>
+        </div>
+    </header>
+    <!-- Main Content Area -->
+    <main class="flex-grow w-full max-w-container-max mx-auto px-gutter py-xl">
+        <!-- Progress Indicator -->
+        <div class="flex items-center gap-sm mb-xl text-on-surface-variant font-label-md text-label-md overflow-x-auto whitespace-nowrap pb-xs">
+            <div class="flex items-center gap-xs cursor-not-allowed opacity-70">
+                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &quot;FILL&quot; 1;">check_circle</span>
+                Review Cart
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-outline-variant">chevron_right</span>
+            <div class="flex items-center gap-xs cursor-not-allowed opacity-70">
+                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &quot;FILL&quot; 1;">check_circle</span>
+                Delivery Details
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-outline-variant">chevron_right</span>
+            <div class="flex items-center gap-xs text-primary font-semibold">
+                <span class="material-symbols-outlined text-[18px] bg-primary-fixed text-primary rounded-full w-6 h-6 flex items-center justify-center">3d</span>
+                Payment Method
+            </div>
+        </div>
+        <div class="flex flex-col lg:flex-row gap-xl">
+            <!-- Left Column: Payment Details -->
+            <div class="flex-1 flex flex-col gap-lg">
+                <div>
+                    <h1 class="font-headline-lg text-headline-lg mb-xs md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Payment Method</h1>
+                    <p class="font-body-md text-body-md text-on-surface-variant">All transactions are secure and encrypted.</p>
+                </div>
+                <!-- Payment Options Form -->
+                <form class="flex flex-col gap-md" id="payment-form">
+                    <!-- Option 1: Credit/Debit Card -->
+                    <label class="relative cursor-pointer group">
+                        <input checked="" class="payment-radio sr-only" name="payment_method" type="radio" value="card">
+                        <div class="p-lg border border-outline-variant rounded-xl bg-surface-container-lowest transition-colors duration-200">
+                            <!-- Header -->
+                            <div class="flex items-center justify-between mb-md">
+                                <div class="flex items-center gap-md">
+                                    <div class="radio-indicator w-5 h-5 rounded-full border-2 border-outline-variant relative transition-colors duration-200"></div>
+                                    <div class="flex items-center gap-xs">
+                                        <span class="material-symbols-outlined text-on-surface">credit_card</span>
+                                        <span class="font-label-md text-label-md text-on-surface font-semibold">Credit or Debit Card</span>
+                                    </div>
+                                </div>
+                                <!-- Generic Card Icons Container (Text based for simplicity as requested to avoid heavy images unless necessary) -->
+                                <div class="flex gap-xs text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider text-[10px] border border-outline-variant px-xs py-[2px] rounded">
+                                    Visa / MC
+                                </div>
+                            </div>
+                            <!-- Card Form Fields (Visible when selected) -->
+                            <div class="payment-details-card pl-xl ml-xs mt-md grid grid-cols-1 md:grid-cols-2 gap-md">
+                                <div class="col-span-1 md:col-span-2 flex flex-col gap-xs">
+                                    <label class="font-label-sm text-label-sm text-on-surface" for="cc-number">Card Number</label>
+                                    <div class="relative">
+                                        <input class="w-full h-[44px] px-md py-sm border border-outline rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-shadow" id="cc-number" placeholder="0000 0000 0000 0000" required="" type="text">
+                                        <span class="material-symbols-outlined absolute right-md top-1/2 -translate-y-1/2 text-outline">lock</span>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col gap-xs">
+                                    <label class="font-label-sm text-label-sm text-on-surface" for="cc-exp">Expiration Date (MM/YY)</label>
+                                    <input class="w-full h-[44px] px-md py-sm border border-outline rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-shadow" id="cc-exp" placeholder="MM/YY" required="" type="text">
+                                </div>
+                                <div class="flex flex-col gap-xs">
+                                    <label class="font-label-sm text-label-sm text-on-surface flex items-center gap-xs" for="cc-cvv">
+                                        Security Code
+                                        <span class="material-symbols-outlined text-[14px] text-on-surface-variant cursor-help" title="3 digit code on back of card">info</span>
+                                    </label>
+                                    <input class="w-full h-[44px] px-md py-sm border border-outline rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-shadow" id="cc-cvv" placeholder="123" required="" type="text">
+                                </div>
+                                <div class="col-span-1 md:col-span-2 flex flex-col gap-xs mt-xs">
+                                    <label class="font-label-sm text-label-sm text-on-surface" for="cc-name">Name on Card</label>
+                                    <input class="w-full h-[44px] px-md py-sm border border-outline rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-shadow" id="cc-name" placeholder="First Last" required="" type="text">
+                                </div>
+                            </div>
+                        </div>
+                    </label>
+                    <!-- Option 2: Campus Credit -->
+                    <label class="relative cursor-pointer group">
+                        <input class="payment-radio sr-only" name="payment_method" type="radio" value="campus_credit">
+                        <div class="p-lg border border-outline-variant rounded-xl bg-surface-container-lowest transition-colors duration-200">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-md">
+                                    <div class="radio-indicator w-5 h-5 rounded-full border-2 border-outline-variant relative transition-colors duration-200"></div>
+                                    <div class="flex items-center gap-xs">
+                                        <span class="material-symbols-outlined text-on-surface">account_balance_wallet</span>
+                                        <span class="font-label-md text-label-md text-on-surface font-semibold">Campus Credit</span>
+                                    </div>
+                                </div>
+                                <div class="font-label-sm text-label-sm text-on-surface-variant">
+                                    Available: <span class="text-primary font-semibold">$145.50</span>
+                                </div>
+                            </div>
+                            <!-- Minimal details shown when selected -->
+                            <div class="payment-details-campus hidden pl-xl ml-xs mt-md">
+                                <p class="font-body-md text-body-md text-on-surface-variant text-sm">
+                                    The order total will be deducted from your university-linked dining/bookstore flex account.
+                                </p>
+                            </div>
+                        </div>
+                    </label>
+                </form>
+            </div>
+            <!-- Right Column: Order Summary (Sticky) -->
+            <div class="w-full lg:w-[380px] shrink-0">
+                <div class="sticky top-[100px] bg-surface-container-low border border-outline-variant rounded-xl p-lg flex flex-col gap-md">
+                    <h2 class="font-headline-md text-headline-md text-on-surface border-b border-outline-variant pb-sm">Order Summary</h2>
+                    <!-- Items snippet -->
+                    <div class="flex flex-col gap-sm py-sm border-b border-outline-variant">
+                        <div class="flex justify-between items-start gap-md">
+                            <div class="flex flex-col">
+                                <span class="font-label-md text-label-md text-on-surface">Organic Chemistry, 8th Ed.</span>
+                                <span class="font-label-sm text-label-sm text-on-surface-variant">Condition: Good</span>
+                            </div>
+                            <span class="font-label-md text-label-md text-on-surface">$85.00</span>
+                        </div>
+                        <div class="flex justify-between items-start gap-md">
+                            <div class="flex flex-col">
+                                <span class="font-label-md text-label-md text-on-surface">Lab Goggles (Standard)</span>
+                                <span class="font-label-sm text-label-sm text-on-surface-variant">Condition: Like New</span>
+                            </div>
+                            <span class="font-label-md text-label-md text-on-surface">$12.00</span>
+                        </div>
+                    </div>
+                    <!-- Math -->
+                    <div class="flex flex-col gap-xs py-sm border-b border-outline-variant font-body-md text-body-md text-on-surface-variant">
+                        <div class="flex justify-between">
+                            <span class="">Subtotal</span>
+                            <span class="text-on-surface">$97.00</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="">Platform Fee (2%)</span>
+                            <span class="text-on-surface">$1.94</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="">Estimated Tax</span>
+                            <span class="text-on-surface">$6.79</span>
+                        </div>
+                    </div>
+                    <!-- Total -->
+                    <div class="flex justify-between items-center py-sm">
+                        <span class="font-headline-md text-headline-md text-on-surface">Total</span>
+                        <span class="font-headline-lg text-headline-lg text-primary">$105.73</span>
+                    </div>
+                    <!-- Action Button -->
+                    <button class="mt-md w-full min-h-[44px] bg-primary hover:bg-on-primary-fixed-variant text-on-primary font-label-md text-label-md rounded-lg flex items-center justify-center gap-xs transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary" type="button">
+                        <span class="material-symbols-outlined text-[18px]">lock</span>
+                        Place Order
+                    </button>
+                    <p class="text-center font-label-sm text-label-sm text-on-surface-variant mt-xs">
+                        By placing your order, you agree to our Terms of Service and Privacy Policy.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Simple JS to toggle visibility of details based on radio selection for visual completeness -->
+    <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const radios = document.querySelectorAll('input[name="payment_method"]');
+                const cardDetails = document.querySelector('.payment-details-card');
+                const campusDetails = document.querySelector('.payment-details-campus');
+                const cardInputs = cardDetails.querySelectorAll('input');
+
+                function updateVisibility() {
+                    const selected = document.querySelector('input[name="payment_method"]:checked').value;
+                    if (selected === 'card') {
+                        cardDetails.classList.remove('hidden');
+                        cardDetails.classList.add('grid');
+                        campusDetails.classList.add('hidden');
+                        // Enable inputs
+                        cardInputs.forEach(input => input.disabled = false);
+                    } else {
+                        cardDetails.classList.add('hidden');
+                        cardDetails.classList.remove('grid');
+                        campusDetails.classList.remove('hidden');
+                        // Disable inputs so they don't block submission
+                        cardInputs.forEach(input => input.disabled = true);
+                    }
+                }
+
+                radios.forEach(radio => {
+                    radio.addEventListener('change', updateVisibility);
+                });
+
+                // Initialize
+                updateVisibility();
+            });
+    </script>
+
+
+</body></html>
