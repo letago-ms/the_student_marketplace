@@ -2,3 +2,481 @@
 @model the_student_marketplace.Pages.Admin.Orders.IndexModel
 @{
 }
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Order Details - Student Marketplace</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+          rel="stylesheet" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+          rel="stylesheet" />
+
+    <link rel="stylesheet" href="~/css/order-details.css" />
+</head>
+
+<body>
+
+    <!-- Desktop Navigation -->
+    <header class="desktop-navbar">
+        <div class="navbar-container">
+
+            <div class="brand">
+                Student Marketplace
+            </div>
+
+            <nav class="main-navigation">
+                <a href="#">Browse</a>
+
+                <a href="#" class="active">
+                    Orders
+                </a>
+
+                <a href="#">
+                    Cart
+                </a>
+            </nav>
+
+            <div class="navbar-actions">
+
+                <button type="button" aria-label="Notifications">
+                    <span class="material-symbols-outlined">
+                        notifications
+                    </span>
+                </button>
+
+                <button type="button" aria-label="Account">
+                    <span class="material-symbols-outlined">
+                        account_circle
+                    </span>
+                </button>
+
+            </div>
+        </div>
+    </header>
+
+
+    <!-- Mobile Navigation -->
+    <header class="mobile-navbar">
+
+        <button type="button" class="mobile-back-button">
+            <span class="material-symbols-outlined">
+                arrow_back
+            </span>
+
+            <span>Back</span>
+        </button>
+
+        <span class="mobile-order-number">
+            #ORD-2023-10492
+        </span>
+
+        <div class="mobile-navbar-spacer"></div>
+
+    </header>
+
+
+    <main class="page-container">
+
+        <!-- Page Heading -->
+        <div class="page-header">
+
+            <div>
+
+                <div class="back-to-orders">
+                    <span class="material-symbols-outlined">
+                        arrow_back
+                    </span>
+
+                    <span>
+                        Back to all orders
+                    </span>
+                </div>
+
+                <h1 class="page-title">
+
+                    <span>
+                        Order Details
+                    </span>
+
+                    <span class="order-status">
+                        <span class="status-dot"></span>
+                        Pending
+                    </span>
+
+                </h1>
+
+                <p class="order-date">
+                    Placed on October 24, 2023
+                </p>
+
+            </div>
+
+
+            <div class="header-actions">
+
+                <button
+                    type="button"
+                    class="cancel-order-button"
+                    onclick="document.getElementById('cancel-modal').classList.remove('hidden')">
+
+                    Cancel Order
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Main Order Layout -->
+        <div class="order-layout">
+
+            <!-- Left Column -->
+            <section class="order-items-section">
+
+                <div class="items-card">
+
+                    <div class="card-header">
+
+                        <h2>
+                            Items Ordered
+                        </h2>
+
+                        <span>
+                            2 Items
+                        </span>
+
+                    </div>
+
+
+                    <div class="items-list">
+
+                        <!-- Item 1 -->
+                        <div class="order-item">
+
+                            <div class="item-image-container">
+
+                                <img
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZuN-0c_rWsLwBXqhHrs8icc1b8Tic5qHsrdWqwBa7sBAcQA5nKTrDyoBu8o-4nMCQLSBUk_i-pGH-pKRi3HVUHnwtbGOvjCiQWZF-W12E3sZx52MTLQGgvEOx7AlwEYBNjSBBsaB7hCoHFN6MM2BmL1KjT1gZKvNQ4MHx6v5FxuM7hZzzr4q2LK6jkmy49sr8IkuRhJEImgpE5oyoGtk1mtJkoM91NMUOMYfD-CMbMA5rBhCMo-J8CHylzOV-ZxD4lqSTfa0oqhxm"
+                                    alt="Introduction to Algorithms textbook" />
+
+                            </div>
+
+
+                            <div class="item-details">
+
+                                <div>
+
+                                    <div class="item-title-row">
+
+                                        <h3>
+                                            Introduction to Algorithms, 3rd Edition
+                                        </h3>
+
+                                        <span class="item-price">
+                                            $65.00
+                                        </span>
+
+                                    </div>
+
+                                    <p>
+                                        Condition: Like New
+                                    </p>
+
+                                    <p>
+                                        Seller: Alex Johnson
+                                    </p>
+
+                                </div>
+
+
+                                <div class="item-bottom">
+
+                                    <span class="quantity">
+                                        Qty: 1
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Item 2 -->
+                        <div class="order-item">
+
+                            <div class="item-image-container">
+
+                                <img
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBV0GIuvh-hlacfw-MkVFhdTA0Z4G8FSCyD3AxxLl7wKANgpUj9R1Q6HyOOVXBg4Yi2AI1zC4eEFhDrLeaxUd0EllSOh0GfSOD_hmGX1E9TH3eROFuX4kJ3eV3I2vvd59OT6nzpCOHXlp6qdr-BE54vHIjyClPolRNb-KYs-pJHAIZBeb0I8afq7y4CGCNzlA1RFALS6J9fxzj8ofUgzmMGis71J3XfVgydW0EgQO6GrZEH1UpBW4jV4ZfdiKk_LI2ZeO6c8NtwIRhW"
+                                    alt="TI-84 Plus graphing calculator" />
+
+                            </div>
+
+
+                            <div class="item-details">
+
+                                <div>
+
+                                    <div class="item-title-row">
+
+                                        <h3>
+                                            Graphing Calculator TI-84 Plus
+                                        </h3>
+
+                                        <span class="item-price">
+                                            $80.00
+                                        </span>
+
+                                    </div>
+
+                                    <p>
+                                        Condition: Good
+                                    </p>
+
+                                    <p>
+                                        Seller: Sarah Miller
+                                    </p>
+
+                                </div>
+
+
+                                <div class="item-bottom">
+
+                                    <span class="quantity">
+                                        Qty: 1
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Right Column -->
+            <aside class="order-sidebar">
+
+                <!-- Order Summary -->
+                <div class="summary-card">
+
+                    <h2>
+                        Order Summary
+                    </h2>
+
+                    <div class="summary-content">
+
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span>$145.00</span>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>Campus Delivery Fee</span>
+                            <span>$0.00</span>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>Platform Fee</span>
+                            <span>$2.50</span>
+                        </div>
+
+                        <div class="summary-total">
+                            <span>Total</span>
+                            <span>$147.50</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Delivery & Payment -->
+                <div class="sidebar-cards">
+
+                    <!-- Delivery Address -->
+                    <div class="information-card delivery-card">
+
+                        <div class="information-card-accent"></div>
+
+                        <div class="information-card-heading">
+
+                            <span class="material-symbols-outlined">
+                                local_shipping
+                            </span>
+
+                            <h2>
+                                Delivery Address
+                            </h2>
+
+                        </div>
+
+                        <p class="primary-information">
+                            David Chen
+                        </p>
+
+                        <p>
+                            North Campus Residence Hall B
+                        </p>
+
+                        <p>
+                            Room 402
+                        </p>
+
+                        <p class="phone-number">
+
+                            <span class="material-symbols-outlined">
+                                call
+                            </span>
+
+                            (555) 019-2834
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- Payment Method -->
+                    <div class="information-card payment-card">
+
+                        <div class="information-card-accent"></div>
+
+                        <div class="information-card-heading">
+
+                            <span class="material-symbols-outlined">
+                                credit_card
+                            </span>
+
+                            <h2>
+                                Payment Method
+                            </h2>
+
+                        </div>
+
+
+                        <div class="payment-information">
+
+                            <div class="visa-card">
+                                VISA
+                            </div>
+
+                            <div>
+
+                                <p class="primary-information">
+                                    •••• •••• •••• 4242
+                                </p>
+
+                                <p>
+                                    Expires 12/25
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+
+    <!-- Cancel Order Modal -->
+    <div
+        id="cancel-modal"
+        class="modal hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title">
+
+        <div
+            class="modal-overlay"
+            onclick="document.getElementById('cancel-modal').classList.add('hidden')">
+        </div>
+
+
+        <div class="modal-wrapper">
+
+            <div class="cancel-modal-content">
+
+                <div class="modal-body">
+
+                    <div class="warning-icon">
+
+                        <span class="material-symbols-outlined">
+                            warning
+                        </span>
+
+                    </div>
+
+
+                    <div class="modal-text">
+
+                        <h3 id="modal-title">
+                            Cancel Order
+                        </h3>
+
+                        <p>
+                            Are you sure you want to cancel this pending order?
+                            The items will be returned to the marketplace and your
+                            payment method will not be charged. This action cannot
+                            be undone.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        class="confirm-cancel-button"
+                        onclick="document.getElementById('cancel-modal').classList.add('hidden')">
+
+                        Yes, Cancel Order
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="keep-order-button"
+                        onclick="document.getElementById('cancel-modal').classList.add('hidden')">
+
+                        Keep Order
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+</body>
+</html>

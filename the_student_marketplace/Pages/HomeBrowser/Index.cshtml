@@ -1,0 +1,558 @@
+﻿@page
+@model the_student_marketplace.Pages.HomeBrowser.IndexModel
+@{
+}
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:FILL@0..1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="~/css/academic-exchange.css" />
+
+<body>
+    <header class="site-header" id="siteHeader">
+        <div class="container header-inner">
+            <div class="brand-area">
+                <span class="brand-name">Academic Exchange</span>
+
+                <nav class="desktop-nav">
+                    <a class="nav-link active" href="#">Browse</a>
+                    <a class="nav-link" href="#">Sell</a>
+                    <a class="nav-link" href="#">Messages</a>
+                </nav>
+            </div>
+
+            <div class="header-actions">
+                <div class="header-search">
+                    <span class="material-symbols-outlined">search</span>
+                    <input type="text" placeholder="Search textbooks..." />
+                </div>
+
+                <div class="icon-actions">
+                    <button type="button" class="icon-button">
+                        <span class="material-symbols-outlined">notifications</span>
+                    </button>
+
+                    <button type="button" class="icon-button">
+                        <span class="material-symbols-outlined">account_circle</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-image"></div>
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content container">
+                <h1>Your Campus, Your Marketplace.</h1>
+
+                <p>
+                    The most trusted peer-to-peer exchange for students.
+                    Save money on textbooks, find housing essentials,
+                    and upgrade your gear.
+                </p>
+
+                <div class="hero-search">
+
+                    <div class="hero-search-field search-field">
+                        <span class="material-symbols-outlined">search</span>
+                        <input type="text" placeholder="What are you looking for?" />
+                    </div>
+
+                    <div class="hero-search-field location-field">
+                        <span class="material-symbols-outlined">location_on</span>
+
+                        <select>
+                            <option>All Campuses</option>
+                            <option>Main University</option>
+                            <option>Science District</option>
+                            <option>East Dormitories</option>
+                        </select>
+                    </div>
+
+                    <button type="button" class="primary-button hero-search-button">
+                        Search
+                    </button>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- CATEGORIES -->
+        <section class="categories section container">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Browse Categories</h2>
+                    <p>Find exactly what you need for the semester.</p>
+                </div>
+
+                <a href="#" class="view-all">
+                    View All Categories
+                    <span class="material-symbols-outlined">
+                        arrow_forward
+                    </span>
+                </a>
+
+            </div>
+
+
+            <div class="category-grid">
+
+                <a href="#" class="category-card"
+                   style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCLNng70ch8I6_lc8nzGM8wFtjBDMRd-SdD_qA3y_l4HOwBujS7gAl3Nh02Ruhb86HaTBPPG8t_B0wwzG7vtkut_X9LVCE-jZqYi3Dr0qlFej16MylF839uQEyRRz5g2sdpF6bpPVU-tvftjQnBhmLBiw-0lKYi1l6yL_SwB_ESzb_mkz7tJvdoZj4lHkOcEE9Hes1klrZ0d0e4uELASvJAcOeoYv3U0LqtgDuQoKxtLRqrBhqmV6wEZeu7ACdxajRJAUs7PzVS9VkL')">
+
+                    <div class="category-overlay"></div>
+
+                    <div class="category-text">
+                        <h3>Textbooks</h3>
+                        <p>1,240+ Listings</p>
+                    </div>
+
+                </a>
+
+
+                <a href="#" class="category-card"
+                   style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBhR6s3qAUwJ14ersHTUXxbC_0yRzn2RVYt1izG0kLZiPLsbZN-OVN4fxHduRKeR0lg2EAApo_-BmT6YyRdton-sh2g9RmkA357c7s-asWB2QbIWrVD5LM6oonDYEE-DH_8yvJloqwSIXC5Ia_-MhYSIKIyW1n6gh2y457QhCiTYMCYJtcys8MOk5T4JIyvO_pqTDW0KOA7y_whU_HZjxo8YU24YPAIIjmzsr_5wO40XFhPdLO0CesajH1r06WfCg7oxevvRWQ1JgFa')">
+
+                    <div class="category-overlay"></div>
+
+                    <div class="category-text">
+                        <h3>Electronics</h3>
+                        <p>850+ Listings</p>
+                    </div>
+
+                </a>
+
+
+                <a href="#" class="category-card"
+                   style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAUQdCZMixXyijPQ0ADRsG-kIqtSd_Tl1j-tDVf9NR4JL4Yf4iLnDn6lmhu251juBsKvXqWuDUseBS0mZaKa4LY6mojh1MZUWLPy2M0uHNFzcWuTx3oZqc0PuK8ZXtqNP3XlKH0iaNZ590ZEQoNIAxSxT7CW5HKuryK_tXDveCnK_3k9UaQvuz2VGNLmascU5HwqxIexIhHnatsJBoI3Do0vbq_oT24lpGoDQSemuYBkXmfzSWDei91tyTv7O5OlcTLcVhaPAMPoNHc')">
+
+                    <div class="category-overlay"></div>
+
+                    <div class="category-text">
+                        <h3>Furniture</h3>
+                        <p>430+ Listings</p>
+                    </div>
+
+                </a>
+
+
+                <a href="#" class="category-card"
+                   style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBW9cjr8IzcgNVaXvv4GlVPFmGoTjiIGElJrShEF83gImpeSAZb4Jgr6TdJIPyauceqhabHDidIYsQoWZsAa2GnBJ4KQtHCX3RToeoMaPdOp8YQgP16a4guNvqYJRmypzDg0RCT81yGxDZXbRgSVxsz8P-TbozQXVvPfDjPlxtvxTArf4FTVJh_MD9i1FcIvBzsP3im9RxzRXvN1lrkCiDKZw_J6EtK4QLyROe3ohN0gVZ4BW_PYDLth90FK0r3ssOgCWOJ-BOgGH92')">
+
+                    <div class="category-overlay"></div>
+
+                    <div class="category-text">
+                        <h3>Lab Gear</h3>
+                        <p>210+ Listings</p>
+                    </div>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEATURED LISTINGS -->
+        <section class="featured section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <h2>Featured Listings</h2>
+
+                    <div class="carousel-buttons">
+
+                        <button type="button" class="round-button">
+                            <span class="material-symbols-outlined">
+                                chevron_left
+                            </span>
+                        </button>
+
+                        <button type="button" class="round-button">
+                            <span class="material-symbols-outlined">
+                                chevron_right
+                            </span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="listing-grid">
+
+                    <!-- LISTING 1 -->
+                    <article class="listing-card">
+
+                        <div class="listing-image">
+
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzV_0uDu4yu2t0T2oTX_VbDWr8I6anqJ0UlewsCwLnhaDHPpEJQaTuo-xmk4QVojBp1jMrAM8jPuxstCYx6WvkUHDEktg6jJH26FGFr1aYEC_8_ZQcbAuRss30rmPmDdJP6CvyUg6YfiZo6jf0ysiBpH3hfHDMsFwrLK6vXzAh8BD0eH0vq4dcyDs5JXj461dSQwhj4WkRF4ClcVcj6I-W7Z7DM3GJTYHUjJ6qhIxV-ObVHEpqTKWvF-HZSsYRIYj6CFXyFtMnol_p"
+                                 alt="Calculus and Physics textbook set">
+
+                            <span class="verified-badge">
+                                Verified Student
+                            </span>
+
+                        </div>
+
+                        <div class="listing-content">
+
+                            <div class="listing-title-row">
+                                <h4>Calculus: Early Transcendentals</h4>
+                                <span class="price">$45.00</span>
+                            </div>
+
+                            <p>
+                                Barely used, 8th Edition. No highlighting.
+                            </p>
+
+                            <div class="listing-meta">
+                                <span>
+                                    <span class="material-symbols-outlined">
+                                        location_on
+                                    </span>
+                                    Main Library
+                                </span>
+
+                                <span>2 hrs ago</span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- LISTING 2 -->
+                    <article class="listing-card">
+
+                        <div class="listing-image">
+
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-H8VUgwm2_UXTqAvlYv1ON7X6XFFWpDt_4oo4updh4niTwKORnMdpZnbtDQ-q3UtULbFUJIGoXli5BNuvTuhHsYA9EelKm6MOfkTaHWRzDGNZ1K2QQWItIq5BiInnG03wcjucz1UAwwbEi6mEZ1hUFG2MdT2jTqd1hrWGCly-IZ8lqkHIl5Siqloqk3dxfx4XvjzEr6e43OKoriykGfoLYbiHDxUWO3Ar_YFk91HWxSUV0QWL8mLZFmx4wDYUF5uptH5ukxHPKlhg"
+                                 alt="Graphing calculator">
+
+                        </div>
+
+                        <div class="listing-content">
+
+                            <div class="listing-title-row">
+                                <h4>TI-84 Plus CE Python</h4>
+                                <span class="price">$80.00</span>
+                            </div>
+
+                            <p>
+                                Includes charger and case. Mint condition.
+                            </p>
+
+                            <div class="listing-meta">
+                                <span>
+                                    <span class="material-symbols-outlined">
+                                        location_on
+                                    </span>
+                                    Science Hall
+                                </span>
+
+                                <span>5 hrs ago</span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- LISTING 3 -->
+                    <article class="listing-card">
+
+                        <div class="listing-image">
+
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfacNAK5DSO0SmSwyyT02GXFBiB4YP4gi9lvYx_XfRVZThH14GxwxKZoeLBl7aWfKwTcIj5I4E_B1Mpw4j2DLspapUzJwUs_9Je4nm9bCr5PqC6H6SlKg8meqstnUWwLFtQU9b0ishGVmXAoPUCAENIwKKe2jKo3LlCbOmjtMtqamWo7EJEMyL48VIOEackv-YQROFNW0eFLsaI2aLW1ZE3CDBaai_xZaZIAGth9xGWVlq0ebK0wixoVE4ypfI9lG93ceymkoo_C8l"
+                                 alt="Ergonomic office chair">
+
+                        </div>
+
+                        <div class="listing-content">
+
+                            <div class="listing-title-row">
+                                <h4>Ergonomic Desk Chair</h4>
+                                <span class="price">$35.00</span>
+                            </div>
+
+                            <p>
+                                Breathable mesh, adjustable height.
+                                Local pickup only.
+                            </p>
+
+                            <div class="listing-meta">
+                                <span>
+                                    <span class="material-symbols-outlined">
+                                        location_on
+                                    </span>
+                                    East Dorms
+                                </span>
+
+                                <span>1 day ago</span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- LISTING 4 -->
+                    <article class="listing-card">
+
+                        <div class="listing-image">
+
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPYM_839ctzRSScquuvUj2DKssTpD5hbMZjrJeL--IYwshtty8WmHVS8wibXBFO1GNGEGwWMUvhk4dOsgwi7MNysjF6cRR-T_3VwB4wxFIeuIVfmDDcetd2Ph7NUo1jQbJuWB-Vbk8Bw8SMhpCctlhz7oVwylgVlkOzSaSXFh0GNFNfp4sNDORtrOflXRMkUXNqbyafE_QtFBIP4BDeb2zCkEnkpYQoLDNBBT-oSsLzj51R71MtEoAmlUdeahrSsh1U_uUQVuBehSZ"
+                                 alt="Laptop backpack">
+
+                        </div>
+
+                        <div class="listing-content">
+
+                            <div class="listing-title-row">
+                                <h4>North Face Backpack</h4>
+                                <span class="price">$50.00</span>
+                            </div>
+
+                            <p>
+                                Water-resistant, fits 15&quot; laptop.
+                                Like new.
+                            </p>
+
+                            <div class="listing-meta">
+                                <span>
+                                    <span class="material-symbols-outlined">
+                                        location_on
+                                    </span>
+                                    Student Union
+                                </span>
+
+                                <span>3 hrs ago</span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- HOW IT WORKS -->
+        <section class="how-it-works section container">
+
+            <div class="center-heading">
+
+                <h2>Peer-to-Peer Peerless Trading</h2>
+
+                <p>
+                    Buying and selling on campus should be simple.
+                    We've optimized the process so you can focus on your studies.
+                </p>
+
+            </div>
+
+
+            <div class="steps">
+
+                <div class="connector"></div>
+
+                <div class="step">
+
+                    <div class="step-icon primary-icon">
+                        <span class="material-symbols-outlined">
+                            post_add
+                        </span>
+                    </div>
+
+                    <h3>List Your Items</h3>
+
+                    <p>
+                        Snap a photo, set your price, and list it in seconds.
+                        It's free to sell for students.
+                    </p>
+
+                </div>
+
+
+                <div class="step">
+
+                    <div class="step-icon secondary-icon">
+                        <span class="material-symbols-outlined">
+                            chat
+                        </span>
+                    </div>
+
+                    <h3>Connect &amp; Chat</h3>
+
+                    <p>
+                        Message buyers safely within the platform.
+                        Coordinate a meetup place on campus.
+                    </p>
+
+                </div>
+
+
+                <div class="step">
+
+                    <div class="step-icon tertiary-icon">
+                        <span class="material-symbols-outlined">
+                            handshake
+                        </span>
+                    </div>
+
+                    <h3>Safe Exchange</h3>
+
+                    <p>
+                        Meet in person at designated safe-zones.
+                        No shipping costs, no hidden fees.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CTA -->
+        <section class="cta container">
+
+            <div class="cta-box">
+
+                <div class="cta-decoration">
+                    <span class="material-symbols-outlined">
+                        school
+                    </span>
+                </div>
+
+                <div class="cta-text">
+
+                    <h2>Ready to declutter your dorm?</h2>
+
+                    <p>
+                        Join 15,000+ students already exchanging on campus.
+                    </p>
+
+                </div>
+
+
+                <div class="cta-buttons">
+
+                    <button type="button" class="cta-primary">
+                        Start Selling
+                    </button>
+
+                    <button type="button" class="cta-secondary">
+                        Browse Marketplace
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="container footer-inner">
+
+            <div class="footer-brand">
+
+                <span>Academic Exchange</span>
+
+                <p>
+                    © 2024 Academic Exchange.
+                    Built for students, by students.
+                </p>
+
+            </div>
+
+
+            <nav class="footer-nav">
+
+                <a href="#">Campus Safety</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Help Center</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Contact Us</a>
+
+            </nav>
+
+
+            <div class="footer-social">
+
+                <a href="#">
+                    <span class="material-symbols-outlined">
+                        public
+                    </span>
+                </a>
+
+                <a href="#">
+                    <span class="material-symbols-outlined">
+                        mail
+                    </span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- MOBILE FLOATING BUTTON -->
+    <div class="mobile-fab">
+
+        <button type="button">
+
+            <span class="material-symbols-outlined">
+                add
+            </span>
+
+        </button>
+
+    </div>
+
+
+    <!-- HEADER SCROLL EFFECT -->
+    <script>
+
+        window.addEventListener('scroll', function () {
+
+            const header = document.getElementById('siteHeader');
+
+            if (window.scrollY > 20) {
+
+                header.classList.add('scrolled');
+
+            } else {
+
+                header.classList.remove('scrolled');
+
+            }
+
+        });
+
+    </script>
+
+</body>
