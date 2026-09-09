@@ -7,11 +7,14 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Include="wwwroot\css\register.css" />
+    <Compile Remove="Pages\Checkout\**" />
+    <Content Remove="Pages\Checkout\**" />
+    <EmbeddedResource Remove="Pages\Checkout\**" />
+    <None Remove="Pages\Checkout\**" />
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Pages\Checkout\" />
+    <Folder Include="Pages\Buyer_Pages\View_Listings\" />
   </ItemGroup>
 
 </Project>
