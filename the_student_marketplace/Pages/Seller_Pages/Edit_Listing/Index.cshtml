@@ -1,0 +1,148 @@
+﻿@page
+@model the_student_marketplace.Pages.Seller_Pages.Edit_Listing.IndexModel
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Edit Listing - Student Marketplace</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="~/css/edit-listing.css" asp-append-version="true">
+</head>
+<body>
+    <header class="header">
+        <a class="brand" href="/Home">
+            <span class="brand-icon">⌂</span>
+            <span>
+                <strong>Student Marketplace</strong>
+                <small>Collegiate Peer Exchange</small>
+            </span>
+        </a>
+
+        <nav>
+            <a href="/Home">Home</a>
+            <a href="/Login">Log In</a>
+        </nav>
+    </header>
+
+    <main class="page">
+        <div class="page-heading">
+            <div>
+                <p class="eyebrow">SELLER CENTER</p>
+                <h1>Edit Listing</h1>
+                <p>Update your item details, price, and pickup information.</p>
+            </div>
+
+            <span class="status">● Active</span>
+        </div>
+
+        <form class="listing-form" method="post">
+            <section class="card">
+                <h2>Listing Details</h2>
+
+                <label>
+                    Listing Title *
+                    <input name="Title" type="text"
+                           value="TI-84 Plus CE Graphing Calculator" required>
+                </label>
+
+                <div class="two-columns">
+                    <label>
+                        Category *
+                        <select name="Category" required>
+                            <option>Textbooks & Notes</option>
+                            <option>Electronics</option>
+                            <option>Dorm & Tech</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Condition *
+                        <select name="Condition" required>
+                            <option>Like New</option>
+                            <option>Good Condition</option>
+                            <option>Used</option>
+                        </select>
+                    </label>
+                </div>
+
+                <label>
+                    Description
+                    <textarea name="Description" rows="5"
+                              placeholder="Describe your item...">Works perfectly and includes the original cover and batteries.</textarea>
+                </label>
+            </section>
+
+            <section class="card">
+                <h2>Listing Photos</h2>
+
+                <div class="photos">
+                    <label class="photo-upload">
+                        <input type="file" accept="image/*">
+                        <span>＋</span>
+                        Main Photo
+                    </label>
+
+                    <label class="photo-upload">
+                        <input type="file" accept="image/*">
+                        <span>＋</span>
+                        Add Detail Photo
+                    </label>
+
+                    <label class="photo-upload">
+                        <input type="file" accept="image/*">
+                        <span>＋</span>
+                        Accessories Photo
+                    </label>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>Pricing & Student Payout</h2>
+
+                <label class="price-field">
+                    Listing Price (USD) *
+                    <span>$</span>
+                    <input name="Price" type="number" value="75" min="5" max="2000" required>
+                </label>
+
+                <p class="help">
+                    Average peer sale price for this item is $70–$85.
+                </p>
+            </section>
+
+            <section class="card">
+                <h2>Pickup Location</h2>
+
+                <div class="handoff-options">
+                    <label class="handoff selected">
+                        <input type="radio" name="Location" value="Library" checked>
+                        <strong>📍 North Campus Library</strong>
+                        <small>Safe campus handoff location</small>
+                    </label>
+
+                    <label class="handoff">
+                        <input type="radio" name="Location" value="Student Union">
+                        <strong>📍 Student Union</strong>
+                        <small>Public pickup area</small>
+                    </label>
+                </div>
+            </section>
+
+            <div class="actions">
+                <button class="delete" type="button">Delete Listing</button>
+                <div>
+                    <a class="cancel" href="/Home">Cancel</a>
+                    <button class="button" type="submit">✓ Save Changes</button>
+                </div>
+            </div>
+        </form>
+    </main>
+</body>
+</html>
