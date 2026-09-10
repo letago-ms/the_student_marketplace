@@ -1,273 +1,216 @@
 ﻿@page
 @model the_student_marketplace.Pages.Email_Verification.IndexModel
-@{
-}
-<!DOCTYPE html>
-<html class="light" lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>Email Verification - CampusMarket</title>
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-    <script id="tailwind-config">
-            tailwind.config = {
-                darkMode: "class",
-                theme: {
-                    extend: {
-                        "colors": {
-                            "on-background": "#121c28",
-                            "on-tertiary-fixed": "#2a1700",
-                            "surface-tint": "#2151da",
-                            "on-secondary-fixed-variant": "#005137",
-                            "inverse-on-surface": "#eaf1ff",
-                            "primary-fixed-dim": "#b7c4ff",
-                            "error": "#ba1a1a",
-                            "tertiary-container": "#825100",
-                            "error-container": "#ffdad6",
-                            "outline-variant": "#c4c5d7",
-                            "tertiary-fixed-dim": "#ffb95f",
-                            "on-secondary-fixed": "#002114",
-                            "inverse-surface": "#27313e",
-                            "on-primary-container": "#cad3ff",
-                            "surface-bright": "#f8f9ff",
-                            "surface-container-low": "#eef4ff",
-                            "on-secondary-container": "#00714e",
-                            "surface-container-high": "#dfe9fa",
-                            "on-surface-variant": "#434655",
-                            "surface-container-highest": "#d9e3f4",
-                            "background": "#f8f9ff",
-                            "secondary-fixed-dim": "#68dba9",
-                            "on-tertiary-container": "#ffcb8f",
-                            "on-primary-fixed": "#001551",
-                            "surface-container-lowest": "#ffffff",
-                            "primary": "#0037b0",
-                            "outline": "#747686",
-                            "on-tertiary": "#ffffff",
-                            "on-error-container": "#93000a",
-                            "on-surface": "#121c28",
-                            "surface": "#f8f9ff",
-                            "secondary": "#006c4a",
-                            "on-tertiary-fixed-variant": "#653e00",
-                            "tertiary-fixed": "#ffddb8",
-                            "secondary-container": "#82f5c1",
-                            "on-secondary": "#ffffff",
-                            "surface-variant": "#d9e3f4",
-                            "on-primary-fixed-variant": "#0039b5",
-                            "on-error": "#ffffff",
-                            "primary-container": "#1d4ed8",
-                            "surface-dim": "#d1dbec",
-                            "primary-fixed": "#dce1ff",
-                            "inverse-primary": "#b7c4ff",
-                            "tertiary": "#623c00",
-                            "surface-container": "#e5eeff",
-                            "secondary-fixed": "#85f8c4",
-                            "on-primary": "#ffffff"
-                        },
-                        "borderRadius": {
-                            "DEFAULT": "0.125rem",
-                            "lg": "0.25rem",
-                            "xl": "0.5rem",
-                            "full": "0.75rem"
-                        },
-                        "spacing": {
-                            "sm": "8px",
-                            "container-max": "1280px",
-                            "xxl": "48px",
-                            "gutter": "24px",
-                            "lg": "24px",
-                            "base": "4px",
-                            "xl": "32px",
-                            "md": "16px",
-                            "xs": "4px"
-                        },
-                        "fontFamily": {
-                            "body-lg": [
-                                "Inter"
-                            ],
-                            "headline-lg-mobile": [
-                                "Inter"
-                            ],
-                            "headline-lg": [
-                                "Inter"
-                            ],
-                            "label-sm": [
-                                "Inter"
-                            ],
-                            "body-md": [
-                                "Inter"
-                            ],
-                            "headline-md": [
-                                "Inter"
-                            ],
-                            "display-lg": [
-                                "Inter"
-                            ],
-                            "label-md": [
-                                "Inter"
-                            ]
-                        },
-                        "fontSize": {
-                            "body-lg": [
-                                "18px",
-                                {
-                                    "lineHeight": "1.6",
-                                    "fontWeight": "400"
-                                }
-                            ],
-                            "headline-lg-mobile": [
-                                "24px",
-                                {
-                                    "lineHeight": "1.2",
-                                    "fontWeight": "600"
-                                }
-                            ],
-                            "headline-lg": [
-                                "32px",
-                                {
-                                    "lineHeight": "1.2",
-                                    "fontWeight": "600"
-                                }
-                            ],
-                            "label-sm": [
-                                "12px",
-                                {
-                                    "lineHeight": "1.2",
-                                    "fontWeight": "600"
-                                }
-                            ],
-                            "body-md": [
-                                "16px",
-                                {
-                                    "lineHeight": "1.5",
-                                    "fontWeight": "400"
-                                }
-                            ],
-                            "headline-md": [
-                                "24px",
-                                {
-                                    "lineHeight": "1.3",
-                                    "fontWeight": "600"
-                                }
-                            ],
-                            "display-lg": [
-                                "48px",
-                                {
-                                    "lineHeight": "1.1",
-                                    "letterSpacing": "-0.02em",
-                                    "fontWeight": "700"
-                                }
-                            ],
-                            "label-md": [
-                                "14px",
-                                {
-                                    "lineHeight": "1.4",
-                                    "fontWeight": "500"
-                                }
-                            ]
-                        }
-                    },
-                },
-            }
-    </script>
-    <style>
-            /* Custom styles for digit inputs to remove arrows in WebKit/Firefox */
-            input[type=number]::-webkit-inner-spin-button,
-            input[type=number]::-webkit-outer-spin-button {
-                -webkit-appearance: none;
-                margin: 0;
-            }
 
-            input[type=number] {
-                -moz-appearance: textfield;
-            }
-    </style>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Email Verification - CampusMarket</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+          rel="stylesheet" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700&display=swap"
+          rel="stylesheet" />
+
+    <link rel="stylesheet"
+          href="~/css/email-verification.css"
+          asp-append-version="true" />
 </head>
-<body class="bg-background min-h-screen flex items-center justify-center font-body-md text-on-surface antialiased p-md">
-    <!-- Verification Card Container -->
-    <main class="bg-surface-container-lowest w-full max-w-md rounded-xl border border-outline-variant shadow-sm p-xl flex flex-col items-center text-center">
-        <!-- Icon -->
-        <div class="w-16 h-16 rounded-full bg-surface-container-low flex items-center justify-center mb-lg border border-outline-variant">
-            <span class="material-symbols-outlined text-[32px] text-primary" style="font-variation-settings: 'FILL' 1;">
-                mark_email_read
-            </span>
+
+<body>
+    <main class="verification-card">
+        <div class="verification-icon">
+            <span class="material-symbols-outlined">mark_email_read</span>
         </div>
-        <!-- Headings -->
-        <h1 class="font-headline-md text-headline-md text-on-surface mb-sm">Verify Your Email</h1>
-        <p class="font-body-md text-body-md text-on-surface-variant mb-xl px-sm">
-            We've sent a 6-digit code to your university email address. Please enter it below to verify your account.
+
+        <h1>Verify Your Email</h1>
+
+        <p class="verification-description">
+            We've sent a 6-digit code to your university email address.
+            Please enter it below to verify your account.
         </p>
-        <!-- Form -->
-        <form class="w-full flex flex-col items-center">
-            <!-- Digit Inputs Container -->
-            <div class="flex justify-between w-full max-w-[320px] gap-sm mb-xl" id="digit-inputs">
-                <input aria-label="Digit 1" class="w-12 h-14 text-center font-headline-md text-headline-md text-on-surface bg-surface-container-lowest border border-outline-variant rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" inputmode="numeric" maxlength="1" pattern="[0-9]*" required="" type="number">
-                <input aria-label="Digit 2" class="w-12 h-14 text-center font-headline-md text-headline-md text-on-surface bg-surface-container-lowest border border-outline-variant rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" inputmode="numeric" maxlength="1" pattern="[0-9]*" required="" type="number">
-                <input aria-label="Digit 3" class="w-12 h-14 text-center font-headline-md text-headline-md text-on-surface bg-surface-container-lowest border border-outline-variant rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" inputmode="numeric" maxlength="1" pattern="[0-9]*" required="" type="number">
-                <input aria-label="Digit 4" class="w-12 h-14 text-center font-headline-md text-headline-md text-on-surface bg-surface-container-lowest border border-outline-variant rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" inputmode="numeric" maxlength="1" pattern="[0-9]*" required="" type="number">
-                <input aria-label="Digit 5" class="w-12 h-14 text-center font-headline-md text-headline-md text-on-surface bg-surface-container-lowest border border-outline-variant rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" inputmode="numeric" maxlength="1" pattern="[0-9]*" required="" type="number">
-                <input aria-label="Digit 6" class="w-12 h-14 text-center font-headline-md text-headline-md text-on-surface bg-surface-container-lowest border border-outline-variant rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" inputmode="numeric" maxlength="1" pattern="[0-9]*" required="" type="number">
+
+        <form id="verificationForm" class="verification-form">
+            <div id="digitInputs" class="digit-inputs">
+                <input aria-label="Digit 1"
+                       class="verification-digit"
+                       inputmode="numeric"
+                       maxlength="1"
+                       pattern="[0-9]"
+                       autocomplete="one-time-code"
+                       required />
+
+                <input aria-label="Digit 2"
+                       class="verification-digit"
+                       inputmode="numeric"
+                       maxlength="1"
+                       pattern="[0-9]"
+                       required />
+
+                <input aria-label="Digit 3"
+                       class="verification-digit"
+                       inputmode="numeric"
+                       maxlength="1"
+                       pattern="[0-9]"
+                       required />
+
+                <input aria-label="Digit 4"
+                       class="verification-digit"
+                       inputmode="numeric"
+                       maxlength="1"
+                       pattern="[0-9]"
+                       required />
+
+                <input aria-label="Digit 5"
+                       class="verification-digit"
+                       inputmode="numeric"
+                       maxlength="1"
+                       pattern="[0-9]"
+                       required />
+
+                <input aria-label="Digit 6"
+                       class="verification-digit"
+                       inputmode="numeric"
+                       maxlength="1"
+                       pattern="[0-9]"
+                       required />
             </div>
-            <!-- Submit Action -->
-            <button class="w-full min-h-[44px] bg-primary text-on-primary font-label-md text-label-md rounded-lg hover:bg-primary-container transition-colors shadow-sm mb-lg flex items-center justify-center py-sm px-lg" type="submit">
+
+            <button type="submit" class="verify-button">
                 Verify Account
             </button>
-            <!-- Resend Link -->
-            <div class="font-label-md text-label-md text-on-surface-variant">
-                Didn't receive the code?
-                <button class="text-primary font-semibold hover:underline focus:outline-none ml-xs" type="button">
+
+            <div class="resend-container">
+                <span>Didn't receive the code?</span>
+
+                <button type="button"
+                        id="resendButton"
+                        class="resend-button">
                     Resend
                 </button>
             </div>
+
+            <div id="verificationMessage"
+                 class="verification-message"
+                 role="status">
+            </div>
         </form>
     </main>
+
+    <footer class="page-footer">
+        <span class="material-symbols-outlined">verified_user</span>
+        <span>Your university email keeps the marketplace secure.</span>
+    </footer>
+
     <script>
-            // Simple logic to handle digit input auto-advance and backspace
-            document.addEventListener('DOMContentLoaded', () => {
-                const inputs = document.querySelectorAll('#digit-inputs input');
+        const inputs = [
+            ...document.querySelectorAll(".verification-digit")
+        ];
 
-                inputs.forEach((input, index) => {
-                    input.addEventListener('input', (e) => {
-                        // Ensure only one character
-                        if (e.target.value.length > 1) {
-                            e.target.value = e.target.value.slice(0, 1);
-                        }
+        const form = document.getElementById("verificationForm");
+        const resendButton = document.getElementById("resendButton");
+        const message = document.getElementById("verificationMessage");
 
-                        // Move to next input if there's a value and we're not at the end
-                        if (e.target.value && index < inputs.length - 1) {
-                            inputs[index + 1].focus();
-                        }
-                    });
+        function showMessage(text, type) {
+            message.textContent = text;
+            message.className = `verification-message visible ${type}`;
+        }
 
-                    input.addEventListener('keydown', (e) => {
-                        // Move to previous input on backspace if current is empty
-                        if (e.key === 'Backspace' && !e.target.value && index > 0) {
-                            inputs[index - 1].focus();
-                            inputs[index - 1].value = ''; // Optional: clear previous on backspace jump
-                        }
-                    });
+        inputs.forEach((input, index) => {
+            input.addEventListener("input", (event) => {
+                event.target.value = event.target.value
+                    .replace(/\D/g, "")
+                    .slice(0, 1);
 
-                    // Allow paste of 6 digits
-                    input.addEventListener('paste', (e) => {
-                        e.preventDefault();
-                        const pastedData = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, 6);
-                        if (pastedData) {
-                            for (let i = 0; i < pastedData.length && i < inputs.length; i++) {
-                                inputs[i].value = pastedData[i];
-                            }
-                            // Focus the next empty input or the last one
-                            const nextIndex = Math.min(pastedData.length, inputs.length - 1);
-                            inputs[nextIndex].focus();
-                        }
-                    });
-                });
-
-                // Focus first input on load
-                if (inputs.length > 0) {
-                    inputs[0].focus();
+                if (event.target.value && index < inputs.length - 1) {
+                    inputs[index + 1].focus();
                 }
             });
+
+            input.addEventListener("keydown", (event) => {
+                if (
+                    event.key === "Backspace" &&
+                    !input.value &&
+                    index > 0
+                ) {
+                    inputs[index - 1].focus();
+                    inputs[index - 1].value = "";
+                }
+
+                if (
+                    event.key === "ArrowLeft" &&
+                    index > 0
+                ) {
+                    inputs[index - 1].focus();
+                }
+
+                if (
+                    event.key === "ArrowRight" &&
+                    index < inputs.length - 1
+                ) {
+                    inputs[index + 1].focus();
+                }
+            });
+
+            input.addEventListener("paste", (event) => {
+                event.preventDefault();
+
+                const pastedCode = event.clipboardData
+                    .getData("text")
+                    .replace(/\D/g, "")
+                    .slice(0, inputs.length);
+
+                pastedCode.split("").forEach((digit, digitIndex) => {
+                    inputs[digitIndex].value = digit;
+                });
+
+                const nextInputIndex = Math.min(
+                    pastedCode.length,
+                    inputs.length - 1
+                );
+
+                inputs[nextInputIndex].focus();
+            });
+        });
+
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            const verificationCode = inputs
+                .map((input) => input.value)
+                .join("");
+
+            showMessage(
+                `Verification code ${verificationCode} submitted successfully.`,
+                "success"
+            );
+        });
+
+        resendButton.addEventListener("click", () => {
+            inputs.forEach((input) => {
+                input.value = "";
+            });
+
+            inputs[0].focus();
+
+            showMessage(
+                "A new verification code has been sent to your email.",
+                "success"
+            );
+        });
+
+        inputs[0].focus();
     </script>
-</body></html>
+</body>
+</html>

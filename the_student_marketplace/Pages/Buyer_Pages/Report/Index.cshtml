@@ -1,116 +1,196 @@
 ﻿@page
 @model the_student_marketplace.Pages.Buyer_Pages.Report.IndexModel
-@{
-}
-<!DOCTYPE html><html lang="en" style=""><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Submit Report - Student Marketplace</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-          },
-          colors: {
-            'surface': '#f8f9ff',
-            'surface-dim': '#cbdbf5',
-            'surface-bright': '#f8f9ff',
-            'surface-container-lowest': '#ffffff',
-            'surface-container-low': '#eff4ff',
-            'surface-container': '#e5eeff',
-            'surface-container-high': '#dbe7ff',
-            'surface-container-highest': '#d0e0ff',
-            'primary': '#13294b',
-            'primary-container': '#1e3d6b',
-            'on-primary': '#ffffff',
-            'secondary': '#0056b3',
-            'on-secondary': '#ffffff',
-            'outline': '#727782',
-            'outline-variant': '#c2c7d0',
-            'error': '#ba1a1a',
-            'on-error': '#ffffff',
-          }
-        }
-      }
-    }
-  </script>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Submit Report - Student Marketplace</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700&display=swap"
+          rel="stylesheet" />
+
+    <link rel="stylesheet"
+          href="~/css/report.css"
+          asp-append-version="true" />
 </head>
-<body class="bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 md:p-8">
 
-  <!-- Header Branding Bar -->
-  <div class="w-full max-w-lg mb-4 flex items-center justify-between">
-    <div class="flex items-center gap-2">
-      <div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center text-white">
-        <span class="material-symbols-outlined text-xl">account_balance</span>
-      </div>
-      <div>
-        <h2 class="text-sm font-bold tracking-tight text-primary leading-none">Student Marketplace</h2>
-        <p class="text-[11px] text-slate-500 font-medium"><br></p>
-      </div>
-    </div>
-    
-  </div>
+<body>
+    <header class="brand-header">
+        <a href="#" class="brand">
+            <span class="brand-icon material-symbols-outlined">
+                account_balance
+            </span>
 
-  <!-- Dedicated Independent Report Card (Exact content and styling from the dialog) -->
-  <main class="w-full max-w-lg bg-surface-container-lowest rounded-2xl shadow-xl border border-slate-200/80 overflow-hidden">
-    <!-- Header -->
-    <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-white">
-      <div class="flex items-center gap-3">
-        <div class="w-8 h-8 rounded-full bg-red-100 text-red-600 flex items-center justify-center">
-          <span class="material-symbols-outlined text-lg">report</span>
+            <span class="brand-content">
+                <strong>Student Marketplace</strong>
+                <small>Collegiate Peer Exchange</small>
+            </span>
+        </a>
+
+        <a href="#" class="back-link">
+            <span class="material-symbols-outlined">arrow_back</span>
+            Back to Marketplace
+        </a>
+    </header>
+
+    <main class="report-card">
+        <div class="report-header">
+            <div class="report-title">
+                <span class="report-icon material-symbols-outlined">
+                    report
+                </span>
+
+                <div>
+                    <span class="eyebrow">Student Safety &amp; Mediation</span>
+                    <h1>Submit Report</h1>
+                </div>
+            </div>
+
+            <a href="#"
+               class="close-button"
+               aria-label="Close report page">
+                <span class="material-symbols-outlined">close</span>
+            </a>
         </div>
-        <h1 class="text-lg font-bold text-slate-900 leading-tight">Submit Report</h1>
-      </div>
-      <a href="#" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg hover:bg-slate-100 transition-colors" aria-label="Close">
-        <span class="material-symbols-outlined text-xl leading-none">close</span>
-      </a>
-    </div>
 
-    <!-- Content Form -->
-    <form class="p-6 space-y-5" onsubmit="event.preventDefault();">
-      <div>
-        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Type of report</label>
-        <div class="relative">
-          <select class="w-full text-sm bg-surface-container-low border border-slate-200 rounded-xl px-4 py-3 text-slate-800 appearance-none focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent font-medium">
-            <option>Item not as described (Misleading photos/edition)</option>
-            <option>Seller no-show at designated safe campus meetup</option>
-            <option>Counterfeit or non-working electronic device</option>
-            <option>Suspicious non-.edu or fraudulent payment solicitation</option>
-            <option>Other collegiate violation</option>
-          </select>
-          <span class="material-symbols-outlined absolute right-3 top-3 text-slate-500 pointer-events-none text-xl">expand_more</span>
+        <form id="reportForm" class="report-form">
+            <div class="form-field">
+                <label for="reportType">
+                    Type of Report
+                    <span>*</span>
+                </label>
+
+                <div class="select-wrapper">
+                    <select id="reportType" name="reportType" required>
+                        <option value="item-not-as-described">
+                            Item not as described
+                            (misleading photos or edition)
+                        </option>
+
+                        <option value="seller-no-show">
+                            Seller no-show at designated safe campus meetup
+                        </option>
+
+                        <option value="counterfeit-device">
+                            Counterfeit or non-working electronic device
+                        </option>
+
+                        <option value="fraudulent-payment">
+                            Suspicious non-.edu or fraudulent payment solicitation
+                        </option>
+
+                        <option value="other-violation">
+                            Other collegiate violation
+                        </option>
+                    </select>
+
+                    <span class="material-symbols-outlined select-icon">
+                        expand_more
+                    </span>
+                </div>
+            </div>
+
+            <div class="form-field">
+                <div class="label-row">
+                    <label for="reportDescription">
+                        Detailed Report Description
+                        <span>*</span>
+                    </label>
+
+                    <span id="characterCount">0 / 1000</span>
+                </div>
+
+                <textarea id="reportDescription"
+                          name="reportDescription"
+                          rows="6"
+                          maxlength="1000"
+                          required
+                          placeholder="Provide course codes, meetup location, or details to help campus moderators investigate..."></textarea>
+            </div>
+
+            <div class="notice">
+                <span class="material-symbols-outlined">lock</span>
+
+                <p>
+                    Please provide factual information only. Reports are reviewed
+                    by student mediation officers under the campus honor standards.
+                </p>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" id="cancelButton" class="cancel-button">
+                    Cancel
+                </button>
+
+                <button type="submit" class="submit-button">
+                    <span class="material-symbols-outlined">send</span>
+                    Submit Report
+                </button>
+            </div>
+
+            <div id="successMessage"
+                 class="success-message"
+                 role="status">
+                <span class="material-symbols-outlined">check_circle</span>
+                <span>
+                    Your report has been submitted to the student mediation team.
+                </span>
+            </div>
+        </form>
+    </main>
+
+    <footer class="page-footer">
+        <p>
+            All reports are encrypted and routed directly to student mediation
+            officers under collegiate honor standards.
+        </p>
+
+        <div class="footer-links">
+            <a href="#">Community Guidelines</a>
+            <a href="#">Safety Standards</a>
+            <a href="#">Privacy Policy</a>
         </div>
-      </div>
+    </footer>
 
-      <div>
-        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Detailed Report Description</label>
-        <textarea rows="4" placeholder="Provide course codes, meetup location, or details to help campus moderators investigate..." class="w-full text-sm bg-surface-container-low border border-slate-200 rounded-xl p-4 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent resize-none leading-relaxed"></textarea>
-      </div>
+    <script>
+        const reportForm = document.getElementById("reportForm");
+        const description = document.getElementById("reportDescription");
+        const characterCount = document.getElementById("characterCount");
+        const successMessage = document.getElementById("successMessage");
+        const cancelButton = document.getElementById("cancelButton");
 
-      <!-- Action Buttons -->
-      <div class="pt-2 flex items-center justify-end gap-3 border-t border-slate-100">
-        <button type="button" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors">
-          Cancel
-        </button>
-        <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-red-700 hover:bg-red-800 text-white shadow-sm flex items-center gap-2 transition-colors">
-          <span class="material-symbols-outlined text-base">send</span>
-          Submit Report</button>
-      </div>
-    </form>
-  </main>
+        description.addEventListener("input", () => {
+            characterCount.textContent =
+                `${description.value.length} / 1000`;
+        });
 
-  <!-- Footer Info / Context -->
-  <footer class="w-full max-w-lg mt-4 text-center">
-    <p class="text-xs text-slate-500">
-      All reports are encrypted and routed directly to student mediation officers under collegiate honor standards.
-    </p>
-  </footer>
+        reportForm.addEventListener("submit", (event) => {
+            event.preventDefault();
 
+            if (!reportForm.checkValidity()) {
+                reportForm.reportValidity();
+                return;
+            }
 
+            successMessage.classList.add("visible");
+            reportForm.reset();
+            characterCount.textContent = "0 / 1000";
+        });
 
-
-</body></html>
+        cancelButton.addEventListener("click", () => {
+            reportForm.reset();
+            successMessage.classList.remove("visible");
+            characterCount.textContent = "0 / 1000";
+        });
+    </script>
+</body>
+</html>

@@ -1,769 +1,792 @@
 ﻿@page
 @model the_student_marketplace.Pages.Buyer_Pages.Opening_Page.IndexModel
-@{
-}
-<!DOCTYPE html><html lang="en" style="width: 1280px; min-height: 900px; position: relative; height: 1527px; overflow: hidden;"><head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
-  <style>
-    @layer base {
-      html, body { margin: 0; padding: 0; }
-      body { overscroll-behavior: none; }
-    }
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #eff4ff; }
-    ::-webkit-scrollbar-thumb { background: #b2c7f1; border-radius: 9999px; }
-  </style>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            primary: "#001432",
-            "primary-container": "#13294b",
-            "on-primary": "#ffffff",
-            "on-primary-container": "#7d91b9",
-            secondary: "#855300",
-            "secondary-container": "#fea619",
-            "secondary-fixed": "#ffddb8",
-            "on-secondary": "#ffffff",
-            "on-secondary-fixed": "#2a1700",
-            surface: "#f8f9ff",
-            "surface-dim": "#cbdbf5",
-            "surface-bright": "#f8f9ff",
-            "surface-container-lowest": "#ffffff",
-            "surface-container-low": "#eff4ff",
-            "surface-container": "#e5eeff",
-            "surface-container-high": "#dce9ff",
-            "surface-container-highest": "#d3e4fe",
-            "on-surface": "#0b1c30",
-            "on-surface-variant": "#44474e",
-            outline: "#74777f",
-            "outline-variant": "#c4c6cf",
-            error: "#ba1a1a",
-            "error-container": "#ffdad6"
-          },
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Marketplace - Student Marketplace</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700&display=swap"
+          rel="stylesheet" />
+
+    <link rel="stylesheet"
+          href="~/css/opening-page.css"
+          asp-append-version="true" />
 </head>
-<body class="bg-surface font-sans text-on-surface antialiased flex flex-col min-h-screen">
-  <!-- Global Persistent Top Header -->
-  <header class="sticky top-0 left-0 right-0 w-full z-40 bg-surface-container-lowest/95 backdrop-blur-xl border-b border-surface-container shadow-sm">
-    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-6">
-      <div class="flex items-center gap-4 shrink-0">
-        <a class="flex items-center gap-3 group" href="#">
-          <div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center text-on-primary shadow-sm">
-            <span class="material-symbols-outlined text-[24px] text-secondary-container">account_balance</span>
-          </div>
-          <div>
-            <span class="font-bold text-lg tracking-tight text-primary block leading-none">Student Marketplace</span>
-            <span class="text-[11px] font-semibold text-on-surface-variant tracking-wider uppercase">Collegiate Peer Exchange</span>
-          </div>
-        </a>
-        <div class="hidden md:flex items-center gap-1.5 bg-secondary-fixed text-on-secondary-fixed px-3 py-1 rounded-full text-xs font-bold shadow-xs">
-          <span class="material-symbols-outlined text-[15px] text-secondary">verified</span>
-          <span class="">Verified Student</span>
+
+<body>
+    <header class="site-header">
+        <div class="header-main">
+            <div class="brand-area">
+                <a class="brand" href="#">
+                    <span class="brand-icon material-symbols-outlined">
+                        account_balance
+                    </span>
+
+                    <span class="brand-text">
+                        <strong>Student Marketplace</strong>
+                        <small>Collegiate Peer Exchange</small>
+                    </span>
+                </a>
+
+                <span class="verified-badge">
+                    <span class="material-symbols-outlined">verified</span>
+                    Verified Student
+                </span>
+            </div>
+
+            <div class="global-search">
+                <span class="material-symbols-outlined">search</span>
+
+                <input id="searchInput"
+                       type="search"
+                       placeholder="Search textbooks, dorm tech, course codes..." />
+
+                <button id="clearSearch"
+                        class="clear-button hidden"
+                        type="button">
+                    Clear
+                </button>
+            </div>
+
+            <div class="header-actions">
+                <a href="#cartSection"
+                   class="cart-link"
+                   aria-label="Shopping cart">
+                    <span class="material-symbols-outlined">
+                        shopping_bag
+                    </span>
+
+                    <span id="navCartBadge" class="cart-badge">2</span>
+                </a>
+
+                <div class="profile">
+                    <div class="avatar">JD</div>
+
+                    <div class="profile-details">
+                        <strong>Julian Davis</strong>
+                        <span>Buyer Account</span>
+                    </div>
+                </div>
+            </div>
         </div>
-      </div>
 
-      <!-- Main Search Bar (NO campus dropdown) -->
-      <div class="flex-1 max-w-xl mx-4">
-        <div class="relative flex items-center w-full bg-surface-container-low rounded-xl px-4 py-2 border border-surface-container shadow-xs">
-          <span class="material-symbols-outlined text-outline text-[20px] mr-2">search</span>
-          <input id="searchInput" class="w-full bg-transparent text-sm text-on-surface placeholder:text-outline focus:outline-none" placeholder="Search textbooks, dorm tech, course codes (e.g., MATH 124)..." type="text">
-          <button id="clearSearch" class="hidden text-outline hover:text-on-surface text-xs font-medium px-1">Clear</button>
-        </div>
-      </div>
-
-      <!-- Right Header Actions -->
-      <div class="flex items-center gap-3 shrink-0">
-        <!-- Complaint / Report Dialog Button -->
-        
-
-        <!-- Cart Quick Badge Indicator -->
-        <a href="#cartSection" class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container transition-all flex items-center justify-center">
-          <span class="material-symbols-outlined text-[24px]">shopping_bag</span>
-          <span id="navCartBadge" class="absolute -top-0.5 -right-0.5 bg-secondary-container text-primary text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-xs">2</span>
-        </a>
-
-        <!-- User Profile Pill -->
-        <div class="flex items-center gap-2 pl-2 border-l border-surface-container">
-          <div class="w-9 h-9 rounded-full bg-primary-container text-white flex items-center justify-center text-xs font-bold ring-2 ring-surface-container-highest">
-            JD
-          </div>
-          <div class="hidden lg:block text-left leading-tight">
-            <span class="text-xs font-bold block text-primary">Julian Davis</span>
-            <span class="text-[10px] text-on-surface-variant">Buyer Account</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Sub-navigation Bar -->
-    <div class="bg-surface-container-lowest border-t border-surface-container/60 hidden md:block">
-      <div class="max-w-7xl mx-auto px-6 flex items-center justify-between text-xs font-semibold">
-        <nav class="flex items-center gap-2 py-2">
-          <a class="px-3 py-1.5 rounded-lg bg-primary-container text-white font-bold" href="#">Browse Market place</a>
-          
-          
-          
+        <nav class="secondary-navigation">
+            <a class="active" href="#">Browse Marketplace</a>
         </nav>
-        
-      </div>
-    </div>
-  </header>
+    </header>
 
-  <!-- Main Buyer Workspace: 3 Columns (Filters | Listings | Cart & Order) -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-8">
-    <!-- Page Title & Status Banner -->
-    <div class="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-surface-container-lowest p-6 rounded-2xl border border-surface-container shadow-xs">
-      <div>
-        <div class="flex items-center gap-2 mb-1">
-          
-          <span class="text-xs text-on-surface-variant">• Verified Student Buyer Portal</span>
-        </div>
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-primary tracking-tight">Marketplace</h1>
-        
-      </div>
-      <div class="flex items-center gap-3">
-        
-      </div>
-    </div>
-
-    <!-- Main Grid: Left Filter (col-span-3), Center Listings (col-span-6), Right Cart/Order (col-span-3) -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      
-      <!-- 1. FILTER SIDEBAR (col-span-3) -->
-      <aside class="lg:col-span-3 bg-surface-container-lowest p-5 rounded-2xl border border-surface-container shadow-xs sticky top-28">
-        <div class="flex items-center justify-between pb-3 border-b border-surface-container mb-4">
-          <div class="flex items-center gap-2">
-            <span class="material-symbols-outlined text-primary text-[20px]">tune</span>
-            <h2 class="font-bold text-sm text-primary uppercase tracking-wider">Filter Items</h2>
-          </div>
-          <button id="resetFiltersBtn" class="text-xs text-secondary font-bold hover:underline">Reset All</button>
-        </div>
-
-        <!-- Categories -->
-        <div class="mb-5">
-          <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2">Category</label>
-          <div class="space-y-2 text-xs font-medium text-on-surface">
-            <label class="flex items-center gap-2 cursor-pointer hover:text-primary">
-              <input type="checkbox" checked="" class="category-filter rounded border-outline-variant text-primary focus:ring-primary" value="textbook">
-              <span class="">Textbooks &amp; Course Notes</span>
-            </label>
-            <label class="flex items-center gap-2 cursor-pointer hover:text-primary">
-              <input type="checkbox" checked="" class="category-filter rounded border-outline-variant text-primary focus:ring-primary" value="tech">
-              <span class="">Calculators &amp; Tech</span>
-            </label>
-            <label class="flex items-center gap-2 cursor-pointer hover:text-primary">
-              <input type="checkbox" checked="" class="category-filter rounded border-outline-variant text-primary focus:ring-primary" value="dorm">
-              <span class="">Dorm Essentials &amp; Furniture</span>
-            </label>
-            <label class="flex items-center gap-2 cursor-pointer hover:text-primary">
-              <input type="checkbox" checked="" class="category-filter rounded border-outline-variant text-primary focus:ring-primary" value="supplies">
-              <span class="">Sweets</span>
-            </label>
-          </div>
-        </div>
-
-        <!-- Price Range Slider -->
-        <div class="mb-5 pb-5 border-b border-surface-container">
-          <div class="flex items-center justify-between text-xs font-bold mb-2">
-            <span class="text-on-surface-variant uppercase tracking-wider">Max Price</span>
-            <span id="priceDisplay" class="text-primary font-bold bg-surface-container px-2 py-0.5 rounded text-xs">&lt; $200</span>
-          </div>
-          <input id="priceRange" type="range" min="10" max="250" value="200" step="5" class="w-full accent-primary cursor-pointer">
-          <div class="flex justify-between text-[10px] text-on-surface-variant mt-1">
-            <span class="">$10</span>
-            <span class="">$125</span>
-            <span class="">$250+</span>
-          </div>
-        </div>
-
-        <!-- Condition -->
-        <div class="mb-5">
-          <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2">Item Condition</label>
-          <div class="space-y-2 text-xs font-medium text-on-surface">
-            <label class="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" checked="" class="rounded border-outline-variant text-primary">
-              <span class="">New</span>
-            </label>
-            <label class="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" checked="" class="rounded border-outline-variant text-primary">
-              <span class="">Second Hand</span>
-            </label>
-            <label class="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" checked="" class="rounded border-outline-variant text-primary">
-              <span class="">Fresh</span>
-            </label>
-          </div>
-        </div>
-
-        <!-- Campus Pickup Safe Zone -->
-        <div>
-          
-          
-        </div>
-      </aside>
-
-      <!-- 2. LISTINGS SECTION (col-span-5 or 6) -->
-      <section class="lg:col-span-5 space-y-4"><div class="bg-surface-container-lowest p-3 rounded-2xl border border-surface-container shadow-xs"><div class="flex items-center gap-2"><div class="relative flex items-center flex-1 bg-surface-container-low rounded-xl px-3.5 py-2.5 border border-surface-container focus-within:border-primary"><span class="material-symbols-outlined text-outline text-[20px] mr-2">search</span><input id="catalogSearchInput" class="w-full bg-transparent text-xs sm:text-sm text-on-surface placeholder:text-outline focus:outline-none" placeholder="Search listings, textbooks, course codes (e.g., MATH 124), or sellers..." type="text"><button id="catalogClearSearch" class="hidden text-outline hover:text-on-surface text-xs font-medium px-1">Clear</button></div><button id="catalogSearchBtn" class="px-4 py-2.5 rounded-xl bg-primary text-white hover:bg-primary-container text-xs font-bold transition-all flex items-center gap-1.5 shadow-xs shrink-0"><span class="material-symbols-outlined text-[18px]">search</span><span class="hidden sm:inline">Search</span></button></div></div>
-        <!-- Results Bar -->
-        <div class="flex items-center justify-between bg-surface-container-lowest px-4 py-3 rounded-xl border border-surface-container shadow-xs">
-          <div class="text-xs font-semibold text-on-surface">
-            Showing <span id="listingsCount" class="font-bold text-primary">4 verified listings</span>
-          </div>
-          <div class="flex items-center gap-2 text-xs text-on-surface-variant">
-            
-            
-          </div>
-        </div>
-
-        <!-- Listings Cards Container -->
-        <div id="listingsContainer" class="space-y-4">
-          <!-- Item 1: TI-84 Plus CE -->
-          <article class="listing-card bg-surface-container-lowest rounded-2xl border border-surface-container p-4 hover:shadow-md transition-all flex flex-col sm:flex-row gap-4 group" data-category="tech" data-price="75" data-title="TI-84 Plus CE Graphing Calculator" data-seller="Sarah K. (verified senior)">
-            <div class="w-full sm:w-40 h-36 rounded-xl bg-surface-container-high overflow-hidden shrink-0 relative">
-              <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCT5pjCh2obycnzqzXLaMHcZimHs69jC8ZrDH1Y66Ryzg9Eg0hpAYhVUd96hc_RuuUkrCEN93mRxLrqxLx5Q9-EJwXwwTswXJKRC96qOWoBMWtq9EuCUSOBkTBnvDB5fh2tIsqnZKTZ40C_Ljh5VW6jKLvIsp1U69lx8nQNebwnTo324zQtd89sn_IGvYc_OvWdAYKoUcqsjyPs6WA9ZLG_BpoWogEtpxoxWybzMzqskhvcTrJ5mVn7ZA" alt="TI-84 Plus CE Graphing Calculator">
-              
-            </div>
-            <div class="flex-1 flex flex-col justify-between">
-              <div>
-                <div class="flex items-start justify-between gap-2">
-                  <h3 class="font-bold text-sm text-primary group-hover:text-secondary transition-colors">TI-84 Plus CE Graphing Calculator</h3>
-                  <span class="text-base font-extrabold text-primary">$75</span>
+    <main class="marketplace-page">
+        <section class="page-banner">
+            <div>
+                <div class="banner-label">
+                    <span class="material-symbols-outlined">verified_user</span>
+                    Verified Student Buyer Portal
                 </div>
-                <p class="text-xs text-on-surface-variant mt-1 line-clamp-2">Includes original charging cable and slip cover. Used one quarter, preloaded with math apps.</p>
-                <div class="flex items-center gap-2 mt-2 text-[11px] text-on-surface-variant">
-                  
-                  
-                  
+
+                <h1>Marketplace</h1>
+
+                <p>
+                    Find affordable textbooks, campus essentials, and course
+                    supplies from verified students.
+                </p>
+            </div>
+
+            <div class="marketplace-status">
+                <span class="status-dot"></span>
+                Secure campus exchange
+            </div>
+        </section>
+
+        <div class="marketplace-grid">
+            <aside class="filter-panel">
+                <div class="panel-heading">
+                    <div class="heading-title">
+                        <span class="material-symbols-outlined">tune</span>
+                        <h2>Filter Items</h2>
+                    </div>
+
+                    <button id="resetFiltersBtn" type="button">
+                        Reset All
+                    </button>
                 </div>
-              </div>
-              <div class="flex items-center justify-between mt-3 pt-3 border-t border-surface-container">
-                <button class="report-item-btn text-[11px] text-outline hover:text-error flex items-center gap-1 transition-colors" data-title="TI-84 Plus CE Graphing Calculator">
-                  <span class="material-symbols-outlined text-[14px]">flag</span> Report Listing
-                </button>
-                <button class="add-to-cart-btn px-3 py-1.5 rounded-lg bg-primary text-white hover:bg-primary-container text-xs font-bold transition-all flex items-center gap-1.5 shadow-xs" data-title="TI-84 Plus CE Graphing Calculator" data-price="75">
-                  <span class="material-symbols-outlined text-[16px]">add_shopping_cart</span>
-                  <span class="">Add to Cart</span>
-                </button>
-              </div>
-            </div>
-          </article>
 
-          <!-- Item 2: Campbell Biology -->
-          <article class="listing-card bg-surface-container-lowest rounded-2xl border border-surface-container p-4 hover:shadow-md transition-all flex flex-col sm:flex-row gap-4 group" data-category="textbook" data-price="45" data-title="Campbell Biology 12th Edition" data-seller="Marcus L. (Bio sophomore)">
-            <div class="w-full sm:w-40 h-36 rounded-xl bg-surface-container-high overflow-hidden shrink-0 relative">
-              <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6AYRxRPXqrUPOR-iBnw_W1MC6ANJ4YZ32U3Ti9oA_0XQDVgd6_B15EBqKSgHZafOjJJ4nkMtBVflWzZ52qsEzAFwvaVumZ9yJ15je-Xd-hUM-t-79SxPVo84ZYeMkEEO7yeiYkG37jq85VrUKf1hG39Ph9T4CTq2P5opRbTwyRNn3-LY8c3g0V5XOidHqhcENI8liz8sZXzjCX-KPq5yPYe9ULtrzsUwqcve49zIr9p9MZMEs8RHxBA" alt="Campbell Biology Textbook">
-              
-            </div>
-            <div class="flex-1 flex flex-col justify-between">
-              <div>
-                <div class="flex items-start justify-between gap-2">
-                  <h3 class="font-bold text-sm text-primary group-hover:text-secondary transition-colors">Campbell Biology 12th Edition</h3>
-                  <span class="text-base font-extrabold text-primary">$45</span>
+                <div class="filter-group">
+                    <label>Category</label>
+
+                    <label class="checkbox-row">
+                        <input class="category-filter"
+                               type="checkbox"
+                               value="textbook"
+                               checked />
+                        <span>Textbooks &amp; Course Notes</span>
+                    </label>
+
+                    <label class="checkbox-row">
+                        <input class="category-filter"
+                               type="checkbox"
+                               value="tech"
+                               checked />
+                        <span>Calculators &amp; Tech</span>
+                    </label>
+
+                    <label class="checkbox-row">
+                        <input class="category-filter"
+                               type="checkbox"
+                               value="dorm"
+                               checked />
+                        <span>Dorm Essentials &amp; Furniture</span>
+                    </label>
+
+                    <label class="checkbox-row">
+                        <input class="category-filter"
+                               type="checkbox"
+                               value="snacks"
+                               checked />
+                        <span>Sweets</span>
+                    </label>
                 </div>
-                <p class="text-xs text-on-surface-variant mt-1 line-clamp-2">Clean pages with neat yellow highlighting on Ch 4-12. Firm binding, no tears.</p>
-                
-              </div>
-              <div class="flex items-center justify-between mt-3 pt-3 border-t border-surface-container">
-                <button class="report-item-btn text-[11px] text-outline hover:text-error flex items-center gap-1 transition-colors" data-title="Campbell Biology 12th Edition">
-                  <span class="material-symbols-outlined text-[14px]">flag</span> Report Listing
-                </button>
-                <button class="add-to-cart-btn px-3 py-1.5 rounded-lg bg-primary text-white hover:bg-primary-container text-xs font-bold transition-all flex items-center gap-1.5 shadow-xs" data-title="Campbell Biology 12th Edition" data-price="45">
-                  <span class="material-symbols-outlined text-[16px]">add_shopping_cart</span>
-                  <span class="">Add to Cart</span>
-                </button>
-              </div>
-            </div>
-          </article>
 
-          <!-- Item 3: Compact Dorm Mini-Fridge -->
-          <article class="listing-card bg-surface-container-lowest rounded-2xl border border-surface-container p-4 hover:shadow-md transition-all flex flex-col sm:flex-row gap-4 group" data-category="dorm" data-price="15" data-title="Finals Week Sugar Rush Snack &amp; Candy Care Pack" data-seller="Emma R. (Dorm RA)">
-            <div class="w-full sm:w-40 h-36 rounded-xl bg-surface-container-high overflow-hidden shrink-0 relative">
-              <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://images.unsplash.com/photo-1582058091505-f87a2e55a40f?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Finals Week Sugar Rush Snack &amp; Candy Care Pack">
-              
-            </div>
-            <div class="flex-1 flex flex-col justify-between">
-              <div>
-                <div class="flex items-start justify-between gap-2">
-                  <h3 class="font-bold text-sm text-primary group-hover:text-secondary transition-colors">Finals Week Sugar Rush Snack &amp; Candy Care Pack</h3>
-                  <span class="text-base font-extrabold text-primary">$15</span>
+                <div class="filter-group price-filter">
+                    <div class="filter-label-row">
+                        <label for="priceRange">Max Price</label>
+                        <strong id="priceDisplay">&lt; $200</strong>
+                    </div>
+
+                    <input id="priceRange"
+                           type="range"
+                           min="10"
+                           max="250"
+                           value="200"
+                           step="5" />
+
+                    <div class="range-labels">
+                        <span>$10</span>
+                        <span>$125</span>
+                        <span>$250+</span>
+                    </div>
                 </div>
-                <p class="text-xs text-on-surface-variant mt-1 line-clamp-2">Brand new unopened care pack with sour patch, Hi-Chew, chocolate wafers, and pocky sticks. Perfect study session snacks!</p>
-                
-              </div>
-              <div class="flex items-center justify-between mt-3 pt-3 border-t border-surface-container">
-                <button class="report-item-btn text-[11px] text-outline hover:text-error flex items-center gap-1 transition-colors" data-title="Finals Week Sugar Rush Snack &amp; Candy Care Pack">
-                  <span class="material-symbols-outlined text-[14px]">flag</span> Report Listing
-                </button>
-                <button class="add-to-cart-btn px-3 py-1.5 rounded-lg bg-primary text-white hover:bg-primary-container text-xs font-bold transition-all flex items-center gap-1.5 shadow-xs" data-title="Finals Week Sugar Rush Snack &amp; Candy Care Pack" data-price="15">
-                  <span class="material-symbols-outlined text-[16px]">add_shopping_cart</span>
-                  <span class="">Add to Cart</span>
-                </button>
-              </div>
-            </div>
-          </article>
 
-          <!-- Item 4: O-Chem Second Language -->
-          <article class="listing-card bg-surface-container-lowest rounded-2xl border border-surface-container p-4 hover:shadow-md transition-all flex flex-col sm:flex-row gap-4 group" data-category="textbook" data-price="25" data-title="Organic Chemistry 2nd Lang I &amp; II" data-seller="Brian T. (Pre-Med)">
-            <div class="w-full sm:w-40 h-36 rounded-xl bg-surface-container-high overflow-hidden shrink-0 relative">
-              <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrcZYxF6sM_mBBbKpIRBuTAQ3jpfO6sRNxIFvZtuQjbsOQqzaiXgGEXDuemoWOadE3QuDIhECW2u0EqR27UBYaKnbrw3vc8z3Ol6PC54w0vJ6lSFPNUiJHHRVKN6s3zeIgyfvCqHl_wnM4bjlG5JYJFJFMxV5LV_WOscQn4E2SU2trSNIY-GmT2p3tcgNrzFjM1SdXKIgmNoV5Oprnp9aXPAtpjjvhcAGrEr_aVNT_nsNgn1YXd6ArWg" alt="Organic Chemistry Books">
-              
-            </div>
-            <div class="flex-1 flex flex-col justify-between">
-              <div>
-                <div class="flex items-start justify-between gap-2">
-                  <h3 class="font-bold text-sm text-primary group-hover:text-secondary transition-colors">Organic Chemistry 2nd Lang I &amp; II</h3>
-                  <span class="text-base font-extrabold text-primary">$25</span>
+                <div class="filter-group">
+                    <label>Item Condition</label>
+
+                    <label class="checkbox-row">
+                        <input type="checkbox" checked />
+                        <span>New</span>
+                    </label>
+
+                    <label class="checkbox-row">
+                        <input type="checkbox" checked />
+                        <span>Second Hand</span>
+                    </label>
+
+                    <label class="checkbox-row">
+                        <input type="checkbox" checked />
+                        <span>Fresh</span>
+                    </label>
                 </div>
-                <p class="text-xs text-on-surface-variant mt-1 line-clamp-2">Both semesters bundled. Invaluable exam prep with clear reaction summaries. No writing inside.</p>
-                
-              </div>
-              <div class="flex items-center justify-between mt-3 pt-3 border-t border-surface-container">
-                <button class="report-item-btn text-[11px] text-outline hover:text-error flex items-center gap-1 transition-colors" data-title="Organic Chemistry 2nd Lang I &amp; II">
-                  <span class="material-symbols-outlined text-[14px]">flag</span> Report Listing
+
+                <div class="safe-zone">
+                    <span class="material-symbols-outlined">shield</span>
+
+                    <div>
+                        <strong>Safe campus exchanges</strong>
+                        <p>
+                            All orders can be completed at a verified
+                            campus handoff location.
+                        </p>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="catalog">
+                <div class="catalog-search">
+                    <span class="material-symbols-outlined">search</span>
+
+                    <input id="catalogSearchInput"
+                           type="search"
+                           placeholder="Search listings, course codes, or sellers..." />
+
+                    <button id="catalogClearSearch"
+                            class="clear-button hidden"
+                            type="button">
+                        Clear
+                    </button>
+
+                    <button id="catalogSearchBtn"
+                            class="search-button"
+                            type="button">
+                        <span class="material-symbols-outlined">search</span>
+                        <span>Search</span>
+                    </button>
+                </div>
+
+                <div class="results-bar">
+                    <span>
+                        Showing
+                        <strong id="listingsCount">4 verified listings</strong>
+                    </span>
+
+                    <span class="sort-label">
+                        Sorted by: Recent
+                    </span>
+                </div>
+
+                <div id="listingsContainer" class="listing-list">
+                    <article class="listing-card"
+                             data-category="tech"
+                             data-price="75"
+                             data-title="TI-84 Plus CE Graphing Calculator"
+                             data-seller="Sarah K">
+
+                        <div class="listing-image">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCT5pjCh2obycnzqzXLaMHcZimHs69jC8ZrDH1Y66Ryzg9Eg0hpAYhVUd96hc_RuuUkrCEN93mRxLrqxLx5Q9-EJwXwwTswXJKRC96qOWoBMWtq9EuCUSOBkTBnvDB5fh2tIsqnZKTZ40C_Ljh5VW6jKLvIsp1U69lx8nQNebwnTo324zQtd89sn_IGvYc_OvWdAYKoUcqsjyPs6WA9ZLG_BpoWogEtpxoxWybzMzqskhvcTrJ5mVn7ZA"
+                                 alt="TI-84 Plus CE Graphing Calculator" />
+
+                            <span class="listing-tag">CALCULATOR</span>
+                        </div>
+
+                        <div class="listing-content">
+                            <div>
+                                <div class="listing-title-row">
+                                    <h3>TI-84 Plus CE Graphing Calculator</h3>
+                                    <strong>$75</strong>
+                                </div>
+
+                                <p>
+                                    Includes original charging cable and slip cover.
+                                    Used one quarter and preloaded with math apps.
+                                </p>
+
+                                <span class="listing-meta">
+                                    <span class="material-symbols-outlined">person</span>
+                                    Sarah K. · Verified Senior
+                                </span>
+                            </div>
+
+                            <div class="listing-actions">
+                                <button class="report-item-btn"
+                                        type="button"
+                                        data-title="TI-84 Plus CE Graphing Calculator">
+                                    <span class="material-symbols-outlined">flag</span>
+                                    Report Listing
+                                </button>
+
+                                <button class="add-to-cart-btn"
+                                        type="button"
+                                        data-title="TI-84 Plus CE Graphing Calculator"
+                                        data-price="75">
+                                    <span class="material-symbols-outlined">
+                                        add_shopping_cart
+                                    </span>
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="listing-card"
+                             data-category="textbook"
+                             data-price="45"
+                             data-title="Campbell Biology 12th Edition"
+                             data-seller="Marcus L">
+
+                        <div class="listing-image">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6AYRxRPXqrUPOR-iBnw_W1MC6ANJ4YZ32U3Ti9oA_0XQDVgd6_B15EBqKSgHZafOjJJ4nkMtBVflWzZ52qsEzAFwvaVumZ9yJ15je-Xd-hUM-t-79SxPVo84ZYeMkEEO7yeiYkG37jq85VrUKf1hG39Ph9T4CTq2P5opRbTwyRNn3-LY8c3g0V5XOidHqhcENI8liz8sZXzjCX-KPq5yPYe9ULtrzsUwqcve49zIr9p9MZMEs8RHxBA"
+                                 alt="Campbell Biology textbook" />
+
+                            <span class="listing-tag">BIOL 180</span>
+                        </div>
+
+                        <div class="listing-content">
+                            <div>
+                                <div class="listing-title-row">
+                                    <h3>Campbell Biology 12th Edition</h3>
+                                    <strong>$45</strong>
+                                </div>
+
+                                <p>
+                                    Clean pages with neat yellow highlighting on
+                                    Chapters 4–12. Firm binding with no tears.
+                                </p>
+
+                                <span class="listing-meta">
+                                    <span class="material-symbols-outlined">person</span>
+                                    Marcus L. · Biology Sophomore
+                                </span>
+                            </div>
+
+                            <div class="listing-actions">
+                                <button class="report-item-btn"
+                                        type="button"
+                                        data-title="Campbell Biology 12th Edition">
+                                    <span class="material-symbols-outlined">flag</span>
+                                    Report Listing
+                                </button>
+
+                                <button class="add-to-cart-btn"
+                                        type="button"
+                                        data-title="Campbell Biology 12th Edition"
+                                        data-price="45">
+                                    <span class="material-symbols-outlined">
+                                        add_shopping_cart
+                                    </span>
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="listing-card"
+                             data-category="snacks"
+                             data-price="15"
+                             data-title="Finals Week Sugar Rush Snack and Candy Care Pack"
+                             data-seller="Amara J">
+
+                        <div class="listing-image">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrcZYxF6sM_mBBbKpIRBuTAQ3jpfO6sRNxIFvZtuQjbsOQqzaiXgGEXDuemoWOadE3QuDIhECW2u0EqR27UBYaKnbrw3vc8z3Ol6PC54w0vJ6lSFPNUiJHHRVKN6s3zeIgyfvCqHl_wnM4bjlG5JYJFJFMxV5LV_WOscQn4E2SU2trSNIY-GmT2p3tcgNrzFjM1SdXKIgmNoV5Oprnp9aXPAtpjjvhcAGrEr_aVNT_nsNgn1YXd6ArWg"
+                                 alt="Snack and candy care pack" />
+
+                            <span class="listing-tag">SNACKS</span>
+                        </div>
+
+                        <div class="listing-content">
+                            <div>
+                                <div class="listing-title-row">
+                                    <h3>Finals Week Sugar Rush Snack &amp; Candy Care Pack</h3>
+                                    <strong>$15</strong>
+                                </div>
+
+                                <p>
+                                    Brand-new unopened care pack with Sour Patch,
+                                    Hi-Chew, chocolate wafers, and Pocky sticks.
+                                </p>
+
+                                <span class="listing-meta">
+                                    <span class="material-symbols-outlined">person</span>
+                                    Amara J. · Verified Student
+                                </span>
+                            </div>
+
+                            <div class="listing-actions">
+                                <button class="report-item-btn"
+                                        type="button"
+                                        data-title="Finals Week Sugar Rush Snack and Candy Care Pack">
+                                    <span class="material-symbols-outlined">flag</span>
+                                    Report Listing
+                                </button>
+
+                                <button class="add-to-cart-btn"
+                                        type="button"
+                                        data-title="Finals Week Sugar Rush Snack and Candy Care Pack"
+                                        data-price="15">
+                                    <span class="material-symbols-outlined">
+                                        add_shopping_cart
+                                    </span>
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="listing-card"
+                             data-category="textbook"
+                             data-price="25"
+                             data-title="Organic Chemistry 2nd Lang I and II"
+                             data-seller="Brian T">
+
+                        <div class="listing-image">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrcZYxF6sM_mBBbKpIRBuTAQ3jpfO6sRNxIFvZtuQjbsOQqzaiXgGEXDuemoWOadE3QuDIhECW2u0EqR27UBYaKnbrw3vc8z3Ol6PC54w0vJ6lSFPNUiJHHRVKN6s3zeIgyfvCqHl_wnM4bjlG5JYJFJFMxV5LV_WOscQn4E2SU2trSNIY-GmT2p3tcgNrzFjM1SdXKIgmNoV5Oprnp9aXPAtpjjvhcAGrEr_aVNT_nsNgn1YXd6ArWg"
+                                 alt="Organic Chemistry books" />
+
+                            <span class="listing-tag">CHEM 237</span>
+                        </div>
+
+                        <div class="listing-content">
+                            <div>
+                                <div class="listing-title-row">
+                                    <h3>Organic Chemistry 2nd Lang I &amp; II</h3>
+                                    <strong>$25</strong>
+                                </div>
+
+                                <p>
+                                    Both semesters bundled with clear reaction
+                                    summaries and no writing inside.
+                                </p>
+
+                                <span class="listing-meta">
+                                    <span class="material-symbols-outlined">person</span>
+                                    Brian T. · Pre-Med
+                                </span>
+                            </div>
+
+                            <div class="listing-actions">
+                                <button class="report-item-btn"
+                                        type="button"
+                                        data-title="Organic Chemistry 2nd Lang I and II">
+                                    <span class="material-symbols-outlined">flag</span>
+                                    Report Listing
+                                </button>
+
+                                <button class="add-to-cart-btn"
+                                        type="button"
+                                        data-title="Organic Chemistry 2nd Lang I and II"
+                                        data-price="25">
+                                    <span class="material-symbols-outlined">
+                                        add_shopping_cart
+                                    </span>
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <aside id="cartSection" class="cart-panel">
+                <div class="panel-heading">
+                    <div class="heading-title">
+                        <span class="material-symbols-outlined">shopping_bag</span>
+                        <h2>Buyer Cart &amp; Order</h2>
+                    </div>
+
+                    <span id="cartItemCountLabel" class="item-count">
+                        2 Items
+                    </span>
+                </div>
+
+                <div id="cartItemsList" class="cart-items">
+                    <div class="cart-row" data-price="75">
+                        <div>
+                            <h3>TI-84 Plus CE Graphing Calculator</h3>
+                            <p>Pickup: Central Library Meetup</p>
+                            <strong>$75.00</strong>
+                        </div>
+
+                        <button class="remove-cart-item-btn"
+                                type="button"
+                                aria-label="Remove item">
+                            <span class="material-symbols-outlined">delete</span>
+                        </button>
+                    </div>
+
+                    <div class="cart-row" data-price="45">
+                        <div>
+                            <h3>Campbell Biology 12th Edition</h3>
+                            <p>Pickup: Student Union Hub</p>
+                            <strong>$45.00</strong>
+                        </div>
+
+                        <button class="remove-cart-item-btn"
+                                type="button"
+                                aria-label="Remove item">
+                            <span class="material-symbols-outlined">delete</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pickup-section">
+                    <label for="pickupSpot">Preferred Pickup Spot</label>
+
+                    <select id="pickupSpot">
+                        <option>Central Library Meetup</option>
+                        <option>Student Union Hub</option>
+                        <option>Engineering Cyber Cafe</option>
+                    </select>
+                </div>
+
+                <div class="order-summary">
+                    <div>
+                        <span>Subtotal</span>
+                        <strong id="subtotalVal">$120.00</strong>
+                    </div>
+
+                    <div>
+                        <span>Campus escrow fee</span>
+                        <strong>$0.00</strong>
+                    </div>
+
+                    <div class="total-row">
+                        <span>Total</span>
+                        <strong id="totalVal">$120.00</strong>
+                    </div>
+                </div>
+
+                <button id="checkoutBtn" class="checkout-button" type="button">
+                    <span class="material-symbols-outlined">lock</span>
+                    Proceed to Secure Checkout
                 </button>
-                <button class="add-to-cart-btn px-3 py-1.5 rounded-lg bg-primary text-white hover:bg-primary-container text-xs font-bold transition-all flex items-center gap-1.5 shadow-xs" data-title="Organic Chemistry 2nd Lang I &amp; II" data-price="25">
-                  <span class="material-symbols-outlined text-[16px]">add_shopping_cart</span>
-                  <span class="">Add to Cart</span>
-                </button>
-              </div>
-            </div>
-          </article>
+
+                <p class="secure-note">
+                    <span class="material-symbols-outlined">verified_user</span>
+                    Your payment is held securely until the campus handoff is confirmed.
+                </p>
+            </aside>
         </div>
-      </section>
+    </main>
 
-      <!-- 3. CART & CLICK ORDER PANEL (col-span-4) -->
-      <aside id="cartSection" class="lg:col-span-4 bg-surface-container-lowest p-5 rounded-2xl border border-surface-container shadow-xs sticky top-28 flex flex-col">
-        <div class="flex items-center justify-between pb-3 border-b border-surface-container mb-4">
-          <div class="flex items-center gap-2">
-            <span class="material-symbols-outlined text-primary text-[22px]">shopping_bag</span>
-            <h2 class="font-bold text-sm text-primary uppercase tracking-wider">Buyer Cart &amp; Order</h2>
-          </div>
-          <span id="cartItemCountLabel" class="text-xs font-bold bg-surface-container px-2 py-0.5 rounded text-primary">2 Items</span>
-        </div>
-
-        <!-- Cart Items List -->
-        <div id="cartItemsList" class="space-y-3 mb-4 max-h-[260px] overflow-y-auto pr-1">
-          <!-- Cart Item 1 -->
-          <div class="cart-row flex items-center justify-between p-3 rounded-xl bg-surface-container-low border border-surface-container" data-price="75">
-            <div class="flex-1 pr-2">
-              <h4 class="text-xs font-bold text-primary truncate">TI-84 Plus CE Graphing Calculator</h4>
-              <p class="text-[11px] text-on-surface-variant">Pickup: Central Library Meetup</p>
-              <span class="text-xs font-extrabold text-primary">$75.00</span>
-            </div>
-            <button class="remove-cart-item-btn text-outline hover:text-error p-1 transition-colors" title="Remove item">
-              <span class="material-symbols-outlined text-[18px]">delete</span>
-            </button>
-          </div>
-
-          <!-- Cart Item 2 -->
-          <div class="cart-row flex items-center justify-between p-3 rounded-xl bg-surface-container-low border border-surface-container" data-price="45">
-            <div class="flex-1 pr-2">
-              <h4 class="text-xs font-bold text-primary truncate">Campbell Biology 12th Edition</h4>
-              <p class="text-[11px] text-on-surface-variant">Pickup: Student Union Hub</p>
-              <span class="text-xs font-extrabold text-primary">$45.00</span>
-            </div>
-            <button class="remove-cart-item-btn text-outline hover:text-error p-1 transition-colors" title="Remove item">
-              <span class="material-symbols-outlined text-[18px]">delete</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Campus Pickup Spot Preference -->
-        
-
-        <!-- Order Summary Calculations -->
-        <div class="space-y-2 py-3 border-t border-b border-surface-container text-xs mb-4">
-          <div class="flex justify-between text-on-surface-variant">
-            <span class="">Subtotal</span>
-            <span id="subtotalVal" class="font-semibold text-on-surface">$120.00</span>
-          </div>
-          <div class="flex justify-between text-on-surface-variant">
-            
-            
-          </div>
-          <div class="flex justify-between text-sm font-extrabold text-primary pt-1">
-            <span class="">Total&nbsp;</span>
-            <span id="totalVal" class="text-primary">$120.00</span>
-          </div>
-        </div>
-
-        <!-- CLICK ORDER BUTTON (Core Requirement) -->
-        <button id="clickOrderBtn" class="w-full py-3 px-4 rounded-xl bg-primary text-white font-bold text-sm hover:bg-primary-container active:scale-[0.99] transition-all flex items-center justify-center gap-2 shadow-sm">
-                <span class="material-symbols-outlined text-[20px] text-secondary-container">lock</span>
-                <span class="">Click Order &amp; Reserve</span>
-              </button>
-
-        <!-- Escrow Guarantee Tag -->
-        <div class="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-on-surface-variant text-center">
-          
-          
-        </div>
-      </aside>
-
+    <div id="toast" class="toast">
+        <span class="material-symbols-outlined">check_circle</span>
+        <span id="toastMessage"></span>
     </div>
-  </main>
 
-  <!-- REPORT / COMPLAINT DIALOG BOX (Core Requirement) -->
-  <div id="reportModalBackdrop" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs items-center justify-center p-4 hidden">
-    <div class="bg-surface-container-lowest w-full max-w-lg rounded-2xl border border-surface-container shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-      
-      <!-- Modal Header -->
-      <div class="px-6 py-4 bg-primary text-white flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-lg bg-error text-white flex items-center justify-center">
-            <span class="material-symbols-outlined text-[18px]">report</span>
-          </div>
-          <div>
-            <h3 class="font-bold text-base leading-tight">Submit Report&nbsp;</h3>
-            
-          </div>
-        </div>
-        <button id="closeReportModalBtn" class="text-white/80 hover:text-white p-1 rounded-lg">
-          <span class="material-symbols-outlined text-[20px]">close</span>
-        </button>
-      </div>
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="brand-icon material-symbols-outlined">
+                    account_balance
+                </span>
 
-      <!-- Modal Body -->
-      <form id="reportForm" class="p-6 space-y-4">
-        <!-- Listing / Subject Ref -->
-        <div>
-          
-          
-        </div>
-
-        <!-- Issue Category -->
-        <div>
-          <label class="block text-xs font-bold text-primary uppercase tracking-wider mb-1.5">Type of report</label>
-          <select id="reportReason" class="w-full text-xs bg-surface-container-low border border-surface-container rounded-lg p-2.5 font-medium text-on-surface focus:outline-none focus:border-primary">
-            <option>Item not as described (Misleading photos/edition)</option>
-            <option>Seller no-show at designated safe campus meetup</option>
-            <option>Counterfeit or non-working electronic device</option>
-            <option>Suspicious non-.edu or fraudulent payment solicitation</option>
-            <option>Other collegiate violation</option>
-          </select>
-        </div>
-
-        <!-- Detailed Description -->
-        <div>
-          <label class="block text-xs font-bold text-primary uppercase tracking-wider mb-1.5">Detailed Complaint Description</label>
-          <textarea id="reportDetails" rows="3" class="w-full text-xs bg-surface-container-low border border-surface-container rounded-lg p-2.5 font-normal text-on-surface placeholder:text-outline focus:outline-none focus:border-primary" placeholder="Provide course codes, meetup location, or details to help campus moderators investigate..."></textarea>
-        </div>
-
-        <!-- Evidence Attachment / .edu ID notice -->
-        
-
-        <!-- Modal Actions -->
-        <div class="flex items-center justify-end gap-3 pt-2">
-          <button id="cancelReportBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold text-on-surface-variant hover:bg-surface-container transition-colors">
-            Cancel
-          </button>
-          <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-error text-white hover:bg-error/90 transition-all flex items-center gap-1.5 shadow-xs">
-            <span class="material-symbols-outlined text-[16px]">send</span>
-            <span class="">Submit Complaint</span>
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Interactive Toast Notification -->
-  <div id="toastNotification" class="fixed bottom-6 right-6 transform transition-all duration-300 z-50 bg-primary text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 translate-y-24 opacity-0 pointer-events-none">
-    <span class="material-symbols-outlined text-secondary-container text-[22px]">check_circle</span>
-    <span id="toastMessage" class="text-xs font-semibold">Success! Order placed &amp; meetup reserved at safe campus station.</span>
-  </div>
-
-  <!-- Standard Student Marketplace Footer -->
-  <footer class="w-full bg-surface-container-low mt-16 border-t border-surface-container">
-    <div class="max-w-7xl mx-auto px-6 pt-12 pb-8">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-        <div class="flex flex-col gap-2">
-          <div class="flex items-center gap-2 text-primary">
-            <span class="material-symbols-outlined text-[20px] text-secondary">account_balance</span>
-            <span class="font-bold text-sm">Student Marketplace</span>
-          </div>
-          <p class="text-xs text-on-surface-variant leading-relaxed">The verified student exchange platform. Secure trades, syllabus matching, and campus meetups engineered for mutual collegiate trust.</p>
-        </div>
-        
-        
-        
-      </div>
-      <div class="pt-6 border-t border-surface-container flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-on-surface-variant">
-        <span class="">© 2025 Student Marketplace, Inc. Enforced for verified .edu collegiate students.</span>
-        <div class="flex gap-4">
-          <a href="#" class="hover:text-primary">Honor Code</a>
-          <a href="#" class="hover:text-primary">Campus Safety Rules</a>
-          <a href="#" class="hover:text-primary">Escrow Terms</a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Page Interactivity Logic -->
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // Toast helper
-      const toast = document.getElementById('toastNotification');
-      const toastMsg = document.getElementById('toastMessage');
-      const showToast = (msg) => {
-        if (!toast) return;
-        toastMsg.textContent = msg;
-        toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
-        toast.classList.add('translate-y-0', 'opacity-100');
-        setTimeout(() => {
-          toast.classList.remove('translate-y-0', 'opacity-100');
-          toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
-        }, 3200);
-      };
-
-      // 1. SEARCH FILTERING
-      const searchInput = document.getElementById('searchInput');
-      const clearSearch = document.getElementById('clearSearch');
-      const listingCards = document.querySelectorAll('.listing-card');
-
-      const filterListings = () => {
-        const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
-        const maxPrice = parseInt(document.getElementById('priceRange')?.value || '250', 10);
-        let visibleCount = 0;
-
-        listingCards.forEach(card => {
-          const title = card.getAttribute('data-title')?.toLowerCase() || '';
-          const category = card.getAttribute('data-category') || '';
-          const price = parseFloat(card.getAttribute('data-price') || '0');
-
-          const categoryChecked = document.querySelector(`.category-filter[value="${category}"]`)?.checked ?? true;
-          const matchesQuery = query === '' || title.includes(query);
-          const matchesPrice = price <= maxPrice;
-
-          if (categoryChecked && matchesQuery && matchesPrice) {
-            card.style.display = 'flex';
-            visibleCount++;
-          } else {
-            card.style.display = 'none';
-          }
-        });
-
-        const countLabel = document.getElementById('listingsCount');
-        if (countLabel) {
-          countLabel.textContent = `${visibleCount} verified listing${visibleCount === 1 ? '' : 's'}`;
-        }
-      };
-
-      if (searchInput) {
-        searchInput.addEventListener('input', () => {
-          if (searchInput.value) {
-            clearSearch?.classList.remove('hidden');
-          } else {
-            clearSearch?.classList.add('hidden');
-          }
-          filterListings();
-        });
-      }
-
-      if (clearSearch) {
-        clearSearch.addEventListener('click', () => {
-          searchInput.value = '';
-          clearSearch.classList.add('hidden');
-          filterListings();
-        });
-      }
-
-      // 2. PRICE & CATEGORY FILTERS
-      const priceRange = document.getElementById('priceRange');
-      const priceDisplay = document.getElementById('priceDisplay');
-      if (priceRange && priceDisplay) {
-        priceRange.addEventListener('input', (e) => {
-          priceDisplay.textContent = `< $${e.target.value}`;
-          filterListings();
-        });
-      }
-
-      document.querySelectorAll('.category-filter').forEach(cb => {
-        cb.addEventListener('change', filterListings);
-      });
-
-      const resetFiltersBtn = document.getElementById('resetFiltersBtn');
-      if (resetFiltersBtn) {
-        resetFiltersBtn.addEventListener('click', () => {
-          if (searchInput) searchInput.value = '';
-          if (priceRange) priceRange.value = 200;
-          if (priceDisplay) priceDisplay.textContent = '< $200';
-          document.querySelectorAll('.category-filter').forEach(cb => cb.checked = true);
-          filterListings();
-          showToast('Filters reset to default.');
-        });
-      }
-
-      // 3. CART MANAGEMENT & TOTAL CALCULATIONS
-      const cartItemsList = document.getElementById('cartItemsList');
-      const subtotalVal = document.getElementById('subtotalVal');
-      const totalVal = document.getElementById('totalVal');
-      const cartItemCountLabel = document.getElementById('cartItemCountLabel');
-      const navCartBadge = document.getElementById('navCartBadge');
-
-      const updateCartTotals = () => {
-        const rows = document.querySelectorAll('.cart-row');
-        let total = 0;
-        rows.forEach(row => {
-          const p = parseFloat(row.getAttribute('data-price') || '0');
-          total += p;
-        });
-
-        const count = rows.length;
-        if (subtotalVal) subtotalVal.textContent = `$${total.toFixed(2)}`;
-        if (totalVal) totalVal.textContent = `$${total.toFixed(2)}`;
-        if (cartItemCountLabel) cartItemCountLabel.textContent = `${count} Item${count === 1 ? '' : 's'}`;
-        if (navCartBadge) navCartBadge.textContent = count;
-      };
-
-      // Add to cart buttons
-      document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const title = btn.getAttribute('data-title') || 'Product';
-          const price = parseFloat(btn.getAttribute('data-price') || '0');
-
-          // Create cart item row
-          const newRow = document.createElement('div');
-          newRow.className = 'cart-row flex items-center justify-between p-3 rounded-xl bg-surface-container-low border border-surface-container animate-in fade-in';
-          newRow.setAttribute('data-price', price);
-          newRow.innerHTML = `
-            <div class="flex-1 pr-2">
-              <h4 class="text-xs font-bold text-primary truncate">${title}</h4>
-              <p class="text-[11px] text-on-surface-variant">Pickup: Campus Safe Station</p>
-              <span class="text-xs font-extrabold text-primary">$${price.toFixed(2)}</span>
+                <div>
+                    <strong>Student Marketplace</strong>
+                    <p>
+                        A trusted, peer-to-peer scholarly exchange built strictly
+                        for verified students and academic institutions.
+                    </p>
+                </div>
             </div>
-            <button class="remove-cart-item-btn text-outline hover:text-error p-1 transition-colors" title="Remove item">
-              <span class="material-symbols-outlined text-[18px]">delete</span>
-            </button>
-          `;
 
-          cartItemsList.appendChild(newRow);
-          attachRemoveCartListeners();
-          updateCartTotals();
-          showToast(`Added "${title}" to your Cart!`);
-        });
-      });
+            <div class="footer-bottom">
+                <span>
+                    © 2025 Student Marketplace. Peer exchange protected under
+                    University Safe Exchange standards.
+                </span>
 
-      const attachRemoveCartListeners = () => {
-        document.querySelectorAll('.remove-cart-item-btn').forEach(btn => {
-          btn.onclick = (e) => {
-            const row = e.target.closest('.cart-row');
-            if (row) {
-              row.remove();
-              updateCartTotals();
-              showToast('Item removed from Cart.');
-            }
-          };
-        });
-      };
-      attachRemoveCartListeners();
+                <span>Identity Verified Platform</span>
+            </div>
+        </div>
+    </footer>
 
-      // 4. CLICK ORDER (Core Requirement)
-      const clickOrderBtn = document.getElementById('clickOrderBtn');
-      if (clickOrderBtn) {
-        clickOrderBtn.addEventListener('click', () => {
-          const rows = document.querySelectorAll('.cart-row');
-          if (rows.length === 0) {
-            showToast('Your cart is empty. Add a listing to order.');
-            return;
-          }
+    <script>
+        const globalSearch = document.getElementById("searchInput");
+        const clearSearch = document.getElementById("clearSearch");
+        const catalogSearch = document.getElementById("catalogSearchInput");
+        const catalogClearSearch = document.getElementById("catalogClearSearch");
+        const listingCards = document.querySelectorAll(".listing-card");
+        const priceRange = document.getElementById("priceRange");
+        const priceDisplay = document.getElementById("priceDisplay");
+        const listingsCount = document.getElementById("listingsCount");
 
-          clickOrderBtn.disabled = true;
-          clickOrderBtn.innerHTML = `
-            <span class="material-symbols-outlined text-[20px] animate-spin">progress_activity</span>
-            <span>Securing Campus Escrow...</span>
-          `;
+        const cartItemsList = document.getElementById("cartItemsList");
+        const subtotalValue = document.getElementById("subtotalVal");
+        const totalValue = document.getElementById("totalVal");
+        const cartItemCount = document.getElementById("cartItemCountLabel");
+        const navCartBadge = document.getElementById("navCartBadge");
 
-          setTimeout(() => {
-            clickOrderBtn.disabled = false;
-            clickOrderBtn.innerHTML = `
-              <span class="material-symbols-outlined text-[20px] text-emerald-400">check_circle</span>
-              <span>Order Placed & Escrowed!</span>
-            `;
-            showToast('Success! Order placed & meetup reserved at safe campus station.');
-            setTimeout(() => {
-              clickOrderBtn.innerHTML = `
-                <span class="material-symbols-outlined text-[20px] text-secondary-container">lock</span>
-                <span>Click Order & Reserve</span>
-              `;
+        const toast = document.getElementById("toast");
+        const toastMessage = document.getElementById("toastMessage");
+
+        let toastTimeout;
+
+        function showToast(message) {
+            toastMessage.textContent = message;
+            toast.classList.add("visible");
+
+            clearTimeout(toastTimeout);
+
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove("visible");
             }, 3000);
-          }, 1200);
-        });
-      }
-
-      // 5. REPORT / COMPLAINT DIALOG BOX (Core Requirement)
-      const modal = document.getElementById('reportModalBackdrop');
-      const openModalBtn = document.getElementById('openReportModalBtn');
-      const quickReportBtn = document.getElementById('quickReportBtn');
-      const footerReportLink = document.getElementById('footerReportLink');
-      const closeModalBtn = document.getElementById('closeReportModalBtn');
-      const cancelReportBtn = document.getElementById('cancelReportBtn');
-      const reportSubjectInput = document.getElementById('reportListingSubject');
-      const reportForm = document.getElementById('reportForm');
-
-      const openModal = (defaultSubject = '') => {
-        if (!modal) return;
-        if (reportSubjectInput && defaultSubject) {
-          reportSubjectInput.value = defaultSubject;
         }
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      };
 
-      const closeModal = () => {
-        if (!modal) return;
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      };
+        function getSearchQuery() {
+            return (catalogSearch.value || globalSearch.value)
+                .toLowerCase()
+                .trim();
+        }
 
-      openModalBtn?.addEventListener('click', () => openModal('General Seller/Platform Grievance'));
-      quickReportBtn?.addEventListener('click', () => openModal('Student Marketplace Trade Dispute'));
-      footerReportLink?.addEventListener('click', (e) => {
-        e.preventDefault();
-        openModal('Student Marketplace Inquiry / Dispute');
-      });
+        function filterListings() {
+            const query = getSearchQuery();
+            const maxPrice = Number.parseInt(priceRange.value, 10);
 
-      closeModalBtn?.addEventListener('click', closeModal);
-      cancelReportBtn?.addEventListener('click', closeModal);
+            const enabledCategories = [
+                ...document.querySelectorAll(".category-filter:checked")
+            ].map((checkbox) => checkbox.value);
 
-      // Report button on individual listings
-      document.querySelectorAll('.report-item-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const title = btn.getAttribute('data-title') || 'Listing';
-          openModal(`Listing: ${title}`);
+            let visibleListings = 0;
+
+            listingCards.forEach((card) => {
+                const title = card.dataset.title.toLowerCase();
+                const seller = card.dataset.seller.toLowerCase();
+                const category = card.dataset.category;
+                const price = Number.parseFloat(card.dataset.price);
+
+                const matchesSearch =
+                    !query ||
+                    title.includes(query) ||
+                    seller.includes(query) ||
+                    category.includes(query);
+
+                const matchesCategory = enabledCategories.includes(category);
+                const matchesPrice = price <= maxPrice;
+
+                const isVisible =
+                    matchesSearch &&
+                    matchesCategory &&
+                    matchesPrice;
+
+                card.classList.toggle("hidden-card", !isVisible);
+
+                if (isVisible) {
+                    visibleListings++;
+                }
+            });
+
+            listingsCount.textContent =
+                `${visibleListings} verified listing${visibleListings === 1 ? "" : "s"}`;
+        }
+
+        function updateSearchButtons() {
+            const hasGlobalSearch = globalSearch.value.trim().length > 0;
+            const hasCatalogSearch = catalogSearch.value.trim().length > 0;
+
+            clearSearch.classList.toggle("hidden", !hasGlobalSearch);
+            catalogClearSearch.classList.toggle("hidden", !hasCatalogSearch);
+        }
+
+        function updateCartTotals() {
+            const rows = document.querySelectorAll(".cart-row");
+
+            let total = 0;
+
+            rows.forEach((row) => {
+                total += Number.parseFloat(row.dataset.price) || 0;
+            });
+
+            const count = rows.length;
+            const formattedTotal = `$${total.toFixed(2)}`;
+
+            subtotalValue.textContent = formattedTotal;
+            totalValue.textContent = formattedTotal;
+            cartItemCount.textContent = `${count} Item${count === 1 ? "" : "s"}`;
+            navCartBadge.textContent = count;
+        }
+
+        function attachRemoveListeners() {
+            document.querySelectorAll(".remove-cart-item-btn").forEach((button) => {
+                button.onclick = () => {
+                    button.closest(".cart-row").remove();
+                    updateCartTotals();
+                    showToast("Item removed from cart.");
+                };
+            });
+        }
+
+        function addToCart(button) {
+            const title = button.dataset.title;
+            const price = Number.parseFloat(button.dataset.price);
+
+            const row = document.createElement("div");
+            row.className = "cart-row";
+            row.dataset.price = price;
+
+            row.innerHTML = `
+                <div>
+                    <h3>${title}</h3>
+                    <p>Pickup: Campus Safe Station</p>
+                    <strong>$${price.toFixed(2)}</strong>
+                </div>
+
+                <button class="remove-cart-item-btn"
+                        type="button"
+                        aria-label="Remove item">
+                    <span class="material-symbols-outlined">delete</span>
+                </button>
+            `;
+
+            cartItemsList.appendChild(row);
+            attachRemoveListeners();
+            updateCartTotals();
+            showToast(`Added "${title}" to your cart.`);
+        }
+
+        globalSearch.addEventListener("input", () => {
+            catalogSearch.value = globalSearch.value;
+            updateSearchButtons();
+            filterListings();
         });
-      });
 
-      // Submit report
-      if (reportForm) {
-        reportForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          closeModal();
-          showToast('Grievance logged with Student Ombudsman & Campus Moderation team.');
+        catalogSearch.addEventListener("input", () => {
+            globalSearch.value = catalogSearch.value;
+            updateSearchButtons();
+            filterListings();
         });
-      }
-    });
-  </script>
 
+        clearSearch.addEventListener("click", () => {
+            globalSearch.value = "";
+            catalogSearch.value = "";
+            updateSearchButtons();
+            filterListings();
+        });
 
+        catalogClearSearch.addEventListener("click", () => {
+            globalSearch.value = "";
+            catalogSearch.value = "";
+            updateSearchButtons();
+            filterListings();
+        });
 
+        document.getElementById("catalogSearchBtn").addEventListener("click", () => {
+            filterListings();
+        });
 
+        priceRange.addEventListener("input", () => {
+            priceDisplay.textContent = `< $${priceRange.value}`;
+            filterListings();
+        });
 
+        document.querySelectorAll(".category-filter").forEach((checkbox) => {
+            checkbox.addEventListener("change", filterListings);
+        });
 
+        document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+            globalSearch.value = "";
+            catalogSearch.value = "";
+            priceRange.value = 200;
+            priceDisplay.textContent = "< $200";
 
+            document.querySelectorAll(".category-filter").forEach((checkbox) => {
+                checkbox.checked = true;
+            });
 
+            updateSearchButtons();
+            filterListings();
+            showToast("Filters reset to default.");
+        });
 
+        document.querySelectorAll(".add-to-cart-btn").forEach((button) => {
+            button.addEventListener("click", () => addToCart(button));
+        });
 
-<div id="snapdom-sandbox" data-snapdom-sandbox="true" aria-hidden="true" style="position: absolute; left: -9999px; top: -9999px; width: 0px; height: 0px; overflow: hidden;"></div></body></html>
+        document.querySelectorAll(".report-item-btn").forEach((button) => {
+            button.addEventListener("click", () => {
+                showToast(`Listing reported: ${button.dataset.title}`);
+            });
+        });
+
+        document.getElementById("checkoutBtn").addEventListener("click", () => {
+            const itemCount = document.querySelectorAll(".cart-row").length;
+
+            if (itemCount === 0) {
+                showToast("Your cart is empty.");
+                return;
+            }
+
+            showToast("Secure checkout is ready to begin.");
+        });
+
+        attachRemoveListeners();
+        updateCartTotals();
+        filterListings();
+    </script>
+</body>
+</html>
