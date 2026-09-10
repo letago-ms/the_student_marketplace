@@ -1,5 +1,7 @@
 ﻿@page
 @model the_student_marketplace.Pages.Seller_Pages.Seller_Dashboard.IndexModel
+@page
+@model the_student_marketplace.Pages.Seller_Pages.Seller_Dashboard.IndexModel
 
 <!DOCTYPE html>
 <html lang="en">
@@ -8,28 +10,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Seller Page - Student Marketplace</title>
-
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        collegiate: {
-                            navy: "#13294b",
-                            dark: "#0f1f38",
-                            hoverNavy: "#1b3765",
-                            surface: "#f8f9ff",
-                            amber: "#d97706",
-                            amberLight: "#fef3c7",
-                            accent: "#f59e0b"
-                        }
-                    }
-                }
-            }
-        };
-    </script>
 
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css" />
@@ -44,4 +24,331 @@
           href="~/css/seller-dashboard.css"
           asp-append-version="true" />
 </head>
-<body class="min-h-screen flex flex-col antialiased">
+
+<body>
+    <header class="site-header">
+        <div class="header-main container">
+            <div class="brand-area">
+                <div class="brand">
+                    <div class="brand-icon">
+                        <i class="ph-bold ph-graduation-cap"></i>
+                    </div>
+
+                    <div>
+                        <span class="brand-name">Student Marketplace</span>
+                        <span class="brand-subtitle">Collegiate Peer Exchange</span>
+                    </div>
+                </div>
+
+                <div class="verified-badge">
+                    <i class="ph-fill ph-seal-check"></i>
+                    <span>Verified Student</span>
+                </div>
+            </div>
+
+            <div class="search-wrapper">
+                <i class="ph-bold ph-magnifying-glass"></i>
+                <input type="search"
+                       placeholder="Search textbooks, dorm tech, course codes (e.g., MATH 124)..." />
+            </div>
+
+            <div class="header-actions">
+                <button class="icon-button"
+                        type="button"
+                        aria-label="Notifications and orders">
+                    <i class="ph-bold ph-shopping-bag"></i>
+                    <span class="notification-count">2</span>
+                </button>
+
+                <div class="user-profile">
+                    <div class="avatar">JD</div>
+
+                    <div class="user-details">
+                        <strong>Julian Davis</strong>
+                        <span>Seller Account</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="secondary-navigation">
+            <div class="container navigation-content">
+                <div class="navigation-links">
+                    <a class="active" href="#">Seller Dashboard</a>
+                    <a href="#">Browse Marketplace</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-card">
+                <div>
+                    <div class="eyebrow">
+                        <span>Collegiate Hub</span>
+                        <span>•</span>
+                        <span class="verified-text">
+                            <i class="ph-fill ph-shield-check"></i>
+                            Verified Student Seller Portal
+                        </span>
+                    </div>
+
+                    <h1>Student Seller Workspace</h1>
+
+                    <p>
+                        Create new campus listings, track active inventory,
+                        manage incoming buyer offers, and verify escrow handoffs.
+                    </p>
+                </div>
+
+                <button class="primary-button" type="button">
+                    <i class="ph-bold ph-plus"></i>
+                    <span>List New Item</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main class="workspace container">
+        <div class="workspace-grid">
+            <aside class="left-column">
+                <section class="panel">
+                    <div class="panel-heading">
+                        <h2>Seller Overview</h2>
+                    </div>
+
+                    <div class="overview-stat">
+                        <strong>5</strong>
+                        <span>Total Active Listings</span>
+                    </div>
+
+                    <div class="overview-stat">
+                        <strong>18</strong>
+                        <span>Completed Campus Handoffs</span>
+                    </div>
+                </section>
+            </aside>
+
+            <section class="listings-column">
+                <div class="panel listings-panel">
+                    <div class="listing-toolbar">
+                        <div class="listing-tabs">
+                            <button class="tab active" type="button">
+                                Active Listings (4)
+                            </button>
+                        </div>
+
+                        <span class="sort-label">Sorted by: Recent</span>
+                    </div>
+
+                    <div class="listing-filter">
+                        <i class="ph-bold ph-funnel"></i>
+                        <input type="search"
+                               placeholder="Filter your listings..." />
+                    </div>
+                </div>
+
+                <div class="listing-cards">
+                    <article class="listing-card">
+                        <div class="listing-image">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAG7snZhEpCG2e4l4LRoZjEG_5DMdaY5Drz5HhM5fBxaxJYlXEwrCDppQb1YB8AmIYZYh1nN2z8xvcR17wxP61NrP0wQjC5Kg5ElC4ds4yew7a6Hr5nzbXWxIviH5lSqN9_gqE8yyeH-PYBlD3UerXznnLWZopxJPEcO70HYX-znXQ5qp91zwq84_TJxK_KK5QDqTajOG41AGRXXtQ8_HERW_HBWatYxGeJnI9PTi-jQZTf8w9LWwbOTQ"
+                                 alt="TI-84 Plus CE Graphing Calculator" />
+                            <span class="category-label">MATH 124</span>
+                        </div>
+
+                        <div class="listing-content">
+                            <div class="listing-info">
+                                <div>
+                                    <h3>TI-84 Plus CE Graphing Calculator</h3>
+                                    <p>
+                                        Includes original charging cable and slip cover.
+                                        Preloaded with calculus apps. Battery holds 100%.
+                                    </p>
+                                </div>
+
+                                <strong class="price">$75</strong>
+                            </div>
+
+                            <div class="listing-status">
+                                <span class="status active-status">● Active Listing</span>
+                            </div>
+
+                            <div class="listing-actions">
+                                <button class="secondary-button" type="button">
+                                    Edit Details
+                                </button>
+
+                                <button class="remove-button" type="button">
+                                    Remove
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="listing-card pending-card">
+                        <div class="listing-image">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDT9b5U6G1pV-EoElDDWTbDjNOYw97asOTCt6yrAj-pXvO1PhjrLADSm27BFecmZO187YMIdMnS1UDCmu-yqHJyLw0fAu8ceD17dm_IvMtQep3uxS8i30XljR5anyMr8GeNMEXkL748D7O0pj6BrvAm-EKpO9zzfJGASkRNsMGGtOfQg5xQZZAai2p2Xppf7gGuhNiUF42206YrxJQNuv9Hr2NXS7GwxRlEHj0gv2ttcovcyPG1JHLYHA"
+                                 alt="Campbell Biology 12th Edition" />
+                            <span class="category-label">BIOL 180</span>
+                        </div>
+
+                        <div class="listing-content">
+                            <div class="listing-info">
+                                <div>
+                                    <h3>Campbell Biology 12th Edition</h3>
+                                    <p>
+                                        Clean pages with neat yellow highlighting on
+                                        Ch 4–12. Firm binding, no tears.
+                                    </p>
+                                </div>
+
+                                <strong class="price">$45</strong>
+                            </div>
+
+                            <div class="listing-status">
+                                <span class="status active-status">● Active Listing</span>
+                            </div>
+
+                            <div class="listing-actions">
+                                <button class="secondary-button" type="button">
+                                    Edit Details
+                                </button>
+
+                                <button class="remove-button" type="button">
+                                    Remove
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="listing-card">
+                        <div class="listing-image">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDE5z8YD53nUv1Dq03u3kPHU5gcDHUwbs9G6vsYM6kv6TvVSGWybkl3XRAAuZfrd4TZEj6GBSgCIbbmCUHoR49lXDzf_9tebEbKYZNzfMyDpIhbv1XogXjlYJaSz9us7oR6wMSbynLvUb_ZBNpzE8l_zEdGq9eW_tt3-wzgk3q58Ods1XXCXnThTiYy62EzuiSw2b3Ux22HAX1NgNLe6HLS3qAfBYrE4z9B8MqAhJzJb1RaSjt_8E0SVg"
+                                 alt="Compact Mini Fridge" />
+                            <span class="category-label amber-label">DORM TECH</span>
+                        </div>
+
+                        <div class="listing-content">
+                            <div class="listing-info">
+                                <div>
+                                    <h3>Compact Mini-Fridge 3.2 cu ft</h3>
+                                    <p>
+                                        Works quietly and gets ice cold. Includes small
+                                        freezer shelf. Moving off campus this Friday.
+                                    </p>
+                                </div>
+
+                                <strong class="price">$60</strong>
+                            </div>
+
+                            <div class="listing-status">
+                                <span class="status active-status">● Active Listing</span>
+                            </div>
+
+                            <div class="listing-actions">
+                                <button class="secondary-button" type="button">
+                                    Edit Details
+                                </button>
+
+                                <button class="remove-button" type="button">
+                                    Remove
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="listing-card">
+                        <div class="listing-image">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuChNtQ8OqnlZASeoRS5n7WwC0jMBHdbuQrJqX6cBDY-TiQ1PzUIFp2OgUAbH4paJ9LOgRf7jiY6bCHZiPAxqvNqstQUOwumxS2i89Go80vv7Iqr_7P0olyWAvHzBc_R4mh9JjtZBxl3wIkcozCCkTmt66h0xpn6QDqqcA2a8ABRSMC8RbxcrKHT4LDfQooXofRoi92huzS8RSk1jB5WiDjmValghr2hBoXPQXRCj13ULUlZSnfmuOg54g"
+                                 alt="Organic Chemistry Book" />
+                            <span class="category-label">CHEM 237</span>
+                        </div>
+
+                        <div class="listing-content">
+                            <div class="listing-info">
+                                <div>
+                                    <h3>Organic Chemistry 2nd Lang I &amp; II</h3>
+                                    <p>
+                                        Both semesters bundled. Invaluable exam prep
+                                        with clear reaction summaries. No writing inside.
+                                    </p>
+                                </div>
+
+                                <strong class="price">$25</strong>
+                            </div>
+
+                            <div class="listing-status">
+                                <span class="status active-status">● Active Listing</span>
+                            </div>
+
+                            <div class="listing-actions">
+                                <button class="secondary-button" type="button">
+                                    Edit Details
+                                </button>
+
+                                <button class="remove-button" type="button">
+                                    Remove
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <aside class="right-column">
+                <section class="panel payout-panel">
+                    <h2>Earnings &amp; Payouts</h2>
+
+                    <div class="payout-row">
+                        <span>Available to Withdraw:</span>
+                        <strong>$140.00</strong>
+                    </div>
+
+                    <div class="payout-method">
+                        Payout method:
+                        <strong>Direct Deposit / Student Venmo (...4819)</strong>
+                    </div>
+
+                    <button class="payout-button" type="button">
+                        <i class="ph-bold ph-bank"></i>
+                        <span>Request Instant Payout</span>
+                    </button>
+                </section>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">
+                        <i class="ph-bold ph-graduation-cap"></i>
+                        <strong>Student Marketplace</strong>
+                    </div>
+
+                    <p>
+                        The verified student exchange platform. Secure trades,
+                        syllabus matching, and campus meetups engineered for
+                        mutual collegiate trust.
+                    </p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>
+                    © 2025 Student Marketplace, Inc. Enforced for verified
+                    .edu collegiate students.
+                </span>
+
+                <div class="footer-links">
+                    <a href="#">Honor Code</a>
+                    <a href="#">Campus Safety Rules</a>
+                    <a href="#">Escrow Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
