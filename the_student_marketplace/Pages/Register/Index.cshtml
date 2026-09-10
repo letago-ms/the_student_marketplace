@@ -1,5 +1,5 @@
 ﻿@page "/"
-@model the_student_marketplace.Pages.Shared.Register.IndexModel
+@model the_student_marketplace.Pages.Register.IndexModel
 @{
 }
 <!DOCTYPE html>
@@ -176,7 +176,8 @@
                 </div>
 
                 <!-- Registration Form Body -->
-                <form class="p-6 sm:p-10 space-y-6" onsubmit="event.preventDefault();">
+                <form method="post" class="p-6 sm:p-10 space-y-6">
+                    <div asp-validation-summary="All" class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm mb-4"></div>
 
                     <!-- PRIMARY ROLE DROPDOWN FIELD (As instructed: [Buyer] [Seller]) -->
                     <div class="bg-blue-50/60 border border-blue-200 rounded-xl p-4 sm:p-5">
@@ -192,9 +193,10 @@
                         </div>
 
                         <div class="relative">
-                            <select id="account-role" name="role" required="" class="w-full appearance-none bg-white border-2 border-blue-300 text-slate-900 text-base font-semibold rounded-xl pl-4 pr-10 py-3 focus:outline-none focus:ring-2 focus:ring-[#13294b] focus:border-[#13294b] transition-all shadow-sm">
-                                <option value="" disabled="">-- Select Your Role --</option>
-                                <option value="buyer" selected="">Buyer (Shop course textbooks, dorm essentials, &amp; student tech)</option>
+                            <select id="account-role" name="Role" required
+                                    class="w-full appearance-none bg-white border-2 border-blue-300 text-slate-900 text-base font-semibold rounded-xl pl-4 pr-10 py-3 focus:outline-none focus:ring-2 focus:ring-[#13294b] focus:border-[#13294b] transition-all shadow-sm">
+                                <option value="" disabled selected>-- Select Your Role --</option>
+                                <option value="buyer">Buyer (Shop course textbooks, dorm essentials, &amp; student tech)</option>
                                 <option value="seller">Seller (List textbooks, sell dorm items, &amp; manage listings)</option>
                             </select>
                             <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-[#13294b]">
@@ -219,11 +221,11 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label for="first-name" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">First Name <span class="text-red-500">*</span></label>
-                            <input type="text" id="first-name" placeholder="Alex" required="" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#13294b] focus:border-transparent transition-all">
+                            <input type="text" id="first-name" name="FirstName" required >
                         </div>
                         <div>
                             <label for="last-name" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Last Name <span class="text-red-500">*</span></label>
-                            <input type="text" id="last-name" placeholder="Morgan" required="" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#13294b] focus:border-transparent transition-all">
+                            <input type="text" id="last-name" name="LastName" placeholder="Morgan" required>
                         </div>
                     </div>
 
@@ -239,7 +241,7 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"></path>
                                 </svg>
                             </div>
-                            <input type="email" id="edu-email" placeholder="student.name@university.edu" required="" class="w-full pl-10 pr-24 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#13294b] focus:border-transparent transition-all">
+                            <input type="email" id="edu-email" name="Email" required>
                             <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
                                 <span class="text-xs font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800">.EDU</span>
                             </div>
@@ -250,13 +252,13 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label for="campus-id" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Student ID # <span class="text-slate-400 font-normal">(Optional)</span></label>
-                            <input type="text" id="campus-id" placeholder="e.g. 20248819" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#13294b] focus:border-transparent transition-all">
+                            <input type="text" id="campus-id" name="CampusId" placeholder="e.g. ST10435696">
                         </div>
                         <div>
                             <label for="grad-year" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Expected Graduation <span class="text-red-500">*</span></label>
-                            <select id="grad-year" required="" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#13294b] focus:border-transparent transition-all">
+                            <select id="grad-year" name="GradYear" class="...">
                                 <option value="2025">Class of 2025 (Senior)</option>
-                                <option value="2026" selected="">Class of 2026 (Junior)</option>
+                                <option value="2026" selected>Class of 2026 (Junior)</option>
                                 <option value="2027">Class of 2027 (Sophomore)</option>
                                 <option value="2028">Class of 2028 (Freshman)</option>
                                 <option value="grad">Graduate / Ph.D. Candidate</option>
@@ -269,13 +271,13 @@
                         <div>
                             <label for="password" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Password <span class="text-red-500">*</span></label>
                             <div class="relative">
-                                <input type="password" id="password" placeholder="At least 8 characters" required="" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#13294b] focus:border-transparent transition-all">
+                                <input type="password" id="password" name="Password" required>
                             </div>
                         </div>
                         <div>
                             <label for="confirm-password" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Confirm Password <span class="text-red-500">*</span></label>
                             <div class="relative">
-                                <input type="password" id="confirm-password" placeholder="Re-enter password" required="" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#13294b] focus:border-transparent transition-all">
+                                <input type="password" id="confirm-password" name="ConfirmPassword" required>
                             </div>
                         </div>
                     </div>
