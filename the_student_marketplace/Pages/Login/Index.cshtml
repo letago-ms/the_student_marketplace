@@ -1,415 +1,84 @@
 ﻿@page
 @model the_student_marketplace.Pages.Login.IndexModel
-@{
-}
-@if (TempData["SuccessMessage"] != null)
-{
-    <div class="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-xl text-sm mb-4">
-        @TempData["SuccessMessage"]
-    </div>
-}
-<!DOCTYPE html><html lang="en" style=""><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-tertiary-fixed-variant":"#005049","error":"#ba1a1a","tertiary-fixed-dim":"#6bd8cb","on-background":"#0b1c30","on-tertiary":"#ffffff","on-surface":"#0b1c30","surface-variant":"#d3e4fe","outline-variant":"#c4c6cf","surface-container-low":"#eff4ff","surface-bright":"#f8f9ff","surface":"#f8f9ff","surface-dim":"#cbdbf5","on-secondary":"#ffffff","on-tertiary-container":"#28a094","surface-tint":"#4b5f84","tertiary-fixed":"#89f5e7","inverse-on-surface":"#eaf1ff","on-primary-container":"#7d91b9","surface-container-lowest":"#ffffff","inverse-surface":"#213145","secondary-container":"#fea619","inverse-primary":"#b2c7f1","on-primary-fixed-variant":"#33476a","surface-container-high":"#dce9ff","background":"#f8f9ff","on-error-container":"#93000a","primary-fixed":"#d7e3ff","tertiary":"#001815","outline":"#74777f","on-error":"#ffffff","primary":"#001432","primary-fixed-dim":"#b2c7f1","secondary-fixed-dim":"#ffb95f","on-primary-fixed":"#021b3d","primary-container":"#13294b","secondary":"#855300","surface-container-highest":"#d3e4fe","on-surface-variant":"#44474e","on-tertiary-fixed":"#00201d","on-secondary-fixed-variant":"#653e00","error-container":"#ffdad6","tertiary-container":"#002f2a","on-secondary-fixed":"#2a1700","surface-container":"#e5eeff","secondary-fixed":"#ffddb8","on-primary":"#ffffff","on-secondary-container":"#684000"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"space-2xs":"0.25rem","space-3xl":"4rem","space-lg":"1.5rem","margin-mobile":"1rem","space-sm":"0.75rem","space-xs":"0.5rem","margin-tablet":"1.5rem","space-2xl":"3rem","space-md":"1rem","margin-desktop":"2.5rem","gutter-desktop":"1.5rem","gutter-mobile":"1rem","space-xl":"2rem"},fontFamily:{"code-badge":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"label-lg":["Plus Jakarta Sans"],"display-lg-mobile":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"]},fontSize:{"code-badge":["12px",{"lineHeight":"16px","letterSpacing":"0.05em","fontWeight":"700"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"headline-md":["18px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"600"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"display-lg-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"800"}],"headline-xl":["28px",{"lineHeight":"36px","letterSpacing":"-0.015em","fontWeight":"700"}],"headline-lg":["22px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"700"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"700"}],"display-lg":["40px",{"lineHeight":"48px","letterSpacing":"-0.02em","fontWeight":"800"}],"body-sm":["13px",{"lineHeight":"18px","fontWeight":"400"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 w-full z-50 bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-20 max-w-7xl mx-auto px-margin-desktop flex items-center justify-between gap-space-lg"><div class="flex items-center gap-space-lg shrink-0"><a class="flex items-center gap-space-sm group" data-path="browse-marketplace" href="#"><img alt="Student Marketplace Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVZgU6QNY4AtKJB_oFs6AgR0T_FmiJL29-W2s9koBXKWA11YLdFHtZN1YdrLXb3pBW2kA2_zPGEGKjSYmnAKoMySSaDvNkcb80M__X07f77HroaGjOCp2aAAaEB_r0Ut7qLPJpCeFdO9o5ercs10GPqZBzzwNhPu5IRfefTEfifLM9WcxPiLr8no1TxNylnFt2SYoh5EuSEHrN2MqgTAYClWxdj3NNgdFE80_hZzB-0KbqBsI97mx-Ig"><span class="font-headline-md text-headline-md font-bold tracking-tight text-primary group-hover:text-primary-container transition-colors">Student Marketplace</span></a><div class="hidden xl:flex items-center gap-space-2xs bg-secondary-fixed text-on-secondary-fixed px-space-sm py-space-2xs rounded-full shadow-[0_1px_3px_rgba(19,41,75,0.04)]"><span class="material-symbols-outlined text-[16px] text-secondary">verified</span><span class="font-label-sm text-label-sm uppercase tracking-wider font-bold">Verified Student</span></div></div><div class="flex-1 max-w-xl hidden lg:flex items-center bg-surface-container-low rounded-xl px-space-sm py-space-xs shadow-[0_1px_3px_rgba(19,41,75,0.04)]"><div class="flex items-center flex-1 pl-space-sm gap-space-xs"><span class="material-symbols-outlined text-outline text-[20px]">search</span><input class="w-full bg-transparent font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none" placeholder="Search textbooks, dorm desks, course codes (e.g. BIO 201)..." type="text"></div></div><div class="flex items-center gap-space-md shrink-0"><div class="flex items-center gap-space-xs"><a aria-label="Saved listings" class="p-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all flex items-center justify-center relative" data-path="wishlist" href="#"><span class="material-symbols-outlined text-[22px]">favorite</span></a><a aria-label="Shopping Cart" class="p-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all flex items-center justify-center relative" data-path="cart" href="#"><span class="material-symbols-outlined text-[22px]">shopping_bag</span><span class="absolute -top-1 -right-1 bg-secondary text-on-secondary font-label-sm text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold shadow-sm">3</span></a></div><div class="flex items-center pl-space-xs"><button aria-label="User Account Options" class="flex items-center gap-space-xs p-space-2xs rounded-full hover:bg-surface-container-high transition-colors focus:outline-none" type="button"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-surface-container-highest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjgabJHwTmBKQFZIATRCeyDKYZdNPlIlGbl1jrdrYMT-OHq4YG4_tL6mSGPG_akFgWAqMDNvQ9QnLfNLb2A6TnO5frLwhmOtfEzE2769A6ESnHIWOS5NZy_ypUp1NO8yLwnhv2pn-JYkA21Wg1FMh0RD7EGesA1t8XWWwwrOAln5R8NBafqxn3aaZm90nsED7RW4AYCvcw3jcXO8_G2tUoAoUzhxFRl8uJmzZmbs5_e5tgaJRldXAkpg"><span class="material-symbols-outlined text-on-surface-variant text-[18px]">keyboard_arrow_down</span></button></div></div></div><div class="bg-surface-container-lowest shadow-[0_1px_4px_rgba(19,41,75,0.02)] hidden md:block"><div class="max-w-7xl mx-auto px-margin-desktop"><nav class="flex items-center gap-space-md py-space-xs" data-active-classes="bg-primary-container text-on-primary-container font-bold rounded-lg"><a class="px-space-md py-space-xs rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="browse-marketplace" href="#">Browse Marketplace</a><a class="px-space-md py-space-xs rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="textbooks-and-notes" href="#">Textbooks &amp; Notes</a><a class="px-space-md py-space-xs rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="dorm-and-tech" href="#">Dorm &amp; Tech</a><a class="px-space-md py-space-xs rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="sell-admin" href="#">Sell / Admin</a></nav></div></div></header><main class="w-full pt-20 bg-surface"><div class="flex flex-col w-full">
-<div class="max-w-7xl mx-auto w-full px-margin-mobile md:px-margin-tablet lg:px-margin-desktop py-space-lg">
-<!-- Top Alert / Session Status Banner -->
 
-<!-- Main Two-Column Structure -->
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
-<!-- Left Column: Item Listings & Protections (7 cols on lg, 8 on xl) -->
-<div class="lg:col-span-7 xl:col-span-8 flex flex-col gap-space-lg">
-<!-- Checkpoint Alert -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Log In - Student Marketplace</title>
 
-<!-- Items Container -->
-<div class="flex flex-col gap-space-md" id="cart-item-container">
-<!-- Item 1: TI-84 Plus CE -->
-<article class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm transition-all duration-300 hover:shadow-md flex flex-col sm:flex-row gap-space-md relative" id="item-row-1">
-<div class="relative w-full sm:w-36 h-36 shrink-0 rounded-lg overflow-hidden bg-surface-container">
-<img class="w-full h-full object-cover" data-alt="A clean top-down photographic shot of a dark TI-84 Plus CE graphing calculator resting on a modern collegiate maple study desk next to neatly ruled lecture notes in gentle daylight, crisp focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0xVKq_CsdkG3gbkxgPHn04_wUGQEp6WrAmFkZ76Bcn5bfI_F_wYQzNJhQTvekR55dB7-D4bIEe-EDoBGxWS5qmVvJTHin6w_sXrO48Ln9MUsRktRP5x-JaX3X6oD0wyyfPDcaU63vWTsDKRXzOh8rOpSYGpPkaKi7WR5EobGebkNxTkLCevcb-68vLQOfoIl1NBy5ECpIjkks_uhUmszzTUBvYQsbpcdRnl3WUwVj7ftwQJfAoxS6hA">
-<div class="absolute top-2 left-2 bg-surface-container-lowest/90 backdrop-blur-sm rounded px-space-xs py-0.5">
-<span class="font-code-badge text-code-badge text-primary">MATH 124</span>
-</div>
-</div>
-<div class="flex-1 min-w-0 flex flex-col justify-between">
-<div>
-<div class="flex items-start justify-between gap-space-sm">
-<div class="min-w-0">
-<span class="inline-flex items-center gap-1 font-label-sm text-label-sm bg-surface-container text-on-surface px-space-xs py-0.5 rounded font-semibold mb-1">
-<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Like New
-                    </span>
-<h3 class="font-headline-md text-headline-md font-bold text-primary truncate">TI-84 Plus CE Graphing Calculator</h3>
-</div>
-<div class="text-right shrink-0">
-<span class="font-headline-lg text-headline-lg font-bold text-primary">$75.00</span>
-<span class="block font-label-sm text-label-sm text-outline line-through">$149.99 Retail</span>
-</div>
-</div>
-<!-- Seller & Campus Location Info -->
-<div class="mt-space-xs flex flex-wrap items-center gap-x-space-md gap-y-1">
-<div class="flex items-center gap-1">
-<span class="material-symbols-outlined text-[15px] text-secondary">school</span>
-<span class="font-label-md text-label-md text-on-surface">Maya C.</span>
-<span class="bg-secondary-fixed text-on-secondary-fixed font-label-sm text-[10px] px-1.5 py-0.5 rounded font-bold uppercase">Senior '25</span>
-</div>
-<div class="flex items-center gap-1 text-on-surface-variant">
-<span class="material-symbols-outlined text-[15px] text-secondary">pin_drop</span>
-<span class="font-body-sm text-body-sm">Odegaard Library (1st Fl Cafe)</span>
-</div>
-</div>
-</div>
-<!-- Controls -->
-<div class="mt-space-md pt-space-xs flex flex-wrap items-center justify-between gap-space-sm">
-<!-- Quantity selector -->
-<div class="flex items-center bg-surface-container rounded-lg p-1">
-<button aria-label="Decrease quantity" class="w-7 h-7 flex items-center justify-center text-on-surface rounded hover:bg-surface-container-lowest transition-colors" onclick="updateQty(1, -1)" type="button">
-<span class="material-symbols-outlined text-[16px]">remove</span>
-</button>
-<span class="w-8 text-center font-label-md text-label-md font-bold text-primary" id="qty-val-1">1</span>
-<button aria-label="Increase quantity" class="w-7 h-7 flex items-center justify-center text-on-surface rounded hover:bg-surface-container-lowest transition-colors" onclick="updateQty(1, 1)" type="button">
-<span class="material-symbols-outlined text-[16px]">add</span>
-</button>
-</div>
-<div class="flex items-center gap-space-md">
-<button class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1" onclick="saveForLater(1)" type="button">
-<span class="material-symbols-outlined text-[16px]">bookmark_border</span> Save for later
-                  </button>
-<button class="font-label-md text-label-md text-error hover:opacity-80 transition-opacity flex items-center gap-1" onclick="removeItem(1)" type="button">
-<span class="material-symbols-outlined text-[16px]">delete_outline</span> Remove
-                  </button>
-</div>
-</div>
-</div>
-</article>
-<!-- Item 2: Campbell Biology -->
-<article class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm transition-all duration-300 hover:shadow-md flex flex-col sm:flex-row gap-space-md relative" id="item-row-2">
-<div class="relative w-full sm:w-36 h-36 shrink-0 rounded-lg overflow-hidden bg-surface-container">
-<img class="w-full h-full object-cover" data-alt="Campbell Biology textbook 12th edition hardback on an organized collegiate dorm bookshelf with gentle soft library sunlight, sharp depth and academic focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgFARInPx77uof1kn0KrUeoDOeaZKQKZ5WOar7pcQmmYbiZ05oFf_9uJBg5OZw_WO3-mj8ClFCqri8IYAImyLxKJolsUPefd-L2nJ_uIv9P9QaewnddU3v_QzBmdGJbsJYNjX-6oUHFAuDXhONnPVNf3Ulbs9bU2ZUh42DpAaHIS8vR9QYPqvxDLZJyes4EqieDITfLaEeypTRIxl4qaxuAlFwtLeu-wJE8eUIzuHbMPcqAKYYjNSk0g">
-<div class="absolute top-2 left-2 bg-surface-container-lowest/90 backdrop-blur-sm rounded px-space-xs py-0.5">
-<span class="font-code-badge text-code-badge text-primary">BIO 180</span>
-</div>
-</div>
-<div class="flex-1 min-w-0 flex flex-col justify-between">
-<div>
-<div class="flex items-start justify-between gap-space-sm">
-<div class="min-w-0">
-<span class="inline-flex items-center gap-1 font-label-sm text-label-sm bg-surface-container text-on-surface px-space-xs py-0.5 rounded font-semibold mb-1">
-<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Annotated / Clean
-                    </span>
-<h3 class="font-headline-md text-headline-md font-bold text-primary truncate">Campbell Biology 12th Edition</h3>
-</div>
-<div class="text-right shrink-0">
-<span class="font-headline-lg text-headline-lg font-bold text-primary">$45.00</span>
-<span class="block font-label-sm text-label-sm text-outline line-through">$180.00 Retail</span>
-</div>
-</div>
-<!-- Seller & Campus Location Info -->
-<div class="mt-space-xs flex flex-wrap items-center gap-x-space-md gap-y-1">
-<div class="flex items-center gap-1">
-<span class="material-symbols-outlined text-[15px] text-secondary">school</span>
-<span class="font-label-md text-label-md text-on-surface">Jordan T.</span>
-<span class="bg-secondary-fixed text-on-secondary-fixed font-label-sm text-[10px] px-1.5 py-0.5 rounded font-bold uppercase">Junior '26</span>
-</div>
-<div class="flex items-center gap-1 text-on-surface-variant">
-<span class="material-symbols-outlined text-[15px] text-secondary">pin_drop</span>
-<span class="font-body-sm text-body-sm">Science Hall Annex (Breezeway)</span>
-</div>
-</div>
-</div>
-<!-- Controls -->
-<div class="mt-space-md pt-space-xs flex flex-wrap items-center justify-between gap-space-sm">
-<div class="flex items-center bg-surface-container rounded-lg p-1">
-<button aria-label="Decrease quantity" class="w-7 h-7 flex items-center justify-center text-on-surface rounded hover:bg-surface-container-lowest transition-colors" onclick="updateQty(2, -1)" type="button">
-<span class="material-symbols-outlined text-[16px]">remove</span>
-</button>
-<span class="w-8 text-center font-label-md text-label-md font-bold text-primary" id="qty-val-2">1</span>
-<button aria-label="Increase quantity" class="w-7 h-7 flex items-center justify-center text-on-surface rounded hover:bg-surface-container-lowest transition-colors" onclick="updateQty(2, 1)" type="button">
-<span class="material-symbols-outlined text-[16px]">add</span>
-</button>
-</div>
-<div class="flex items-center gap-space-md">
-<button class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1" onclick="saveForLater(2)" type="button">
-<span class="material-symbols-outlined text-[16px]">bookmark_border</span> Save for later
-                  </button>
-<button class="font-label-md text-label-md text-error hover:opacity-80 transition-opacity flex items-center gap-1" onclick="removeItem(2)" type="button">
-<span class="material-symbols-outlined text-[16px]">delete_outline</span> Remove
-                  </button>
-</div>
-</div>
-</div>
-</article>
-<!-- Item 3: Bedside Lamp -->
-<article class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm transition-all duration-300 hover:shadow-md flex flex-col sm:flex-row gap-space-md relative" id="item-row-3">
-<div class="relative w-full sm:w-36 h-36 shrink-0 rounded-lg overflow-hidden bg-surface-container">
-<img class="w-full h-full object-cover" data-alt="Modern compact brushed metal dorm bedside desk lamp with dual USB charging ports and warm ambient LED glow situated on a student bedside table." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeoNzoAkxWBoVp7L4l4DzmCJlmDyPLtiaTeHPWx1IoXRLcNLIw20oHLvp6yDa-fOFDv2rUojFotAkuZjKWkYTLt9IA-eMN9Zo8IFRB-D-7aS5eQgC6o6bon2KcGovSnlmbFbXtfAoKnK1n2M7I2E8uSbuDTnby8cJfImcLOk93bn5Vnj9uTo5EhFJaPGzj53KcqOqJBmh7iTqhx7eQZWbAdRAsZfpSgc6elOkLt5wIbUNi163vL28gwg">
-<div class="absolute top-2 left-2 bg-surface-container-lowest/90 backdrop-blur-sm rounded px-space-xs py-0.5">
-<span class="font-code-badge text-code-badge text-primary">DORM LIFE</span>
-</div>
-</div>
-<div class="flex-1 min-w-0 flex flex-col justify-between">
-<div>
-<div class="flex items-start justify-between gap-space-sm">
-<div class="min-w-0">
-<span class="inline-flex items-center gap-1 font-label-sm text-label-sm bg-surface-container text-on-surface px-space-xs py-0.5 rounded font-semibold mb-1">
-<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Tested &amp; Working
-                    </span>
-<h3 class="font-headline-md text-headline-md font-bold text-primary truncate">Compact Dorm Bedside Lamp with USB Ports</h3>
-</div>
-<div class="text-right shrink-0">
-<span class="font-headline-lg text-headline-lg font-bold text-primary">$15.00</span>
-<span class="block font-label-sm text-label-sm text-outline line-through">$34.00 Retail</span>
-</div>
-</div>
-<!-- Seller & Campus Location Info -->
-<div class="mt-space-xs flex flex-wrap items-center gap-x-space-md gap-y-1">
-<div class="flex items-center gap-1">
-<span class="material-symbols-outlined text-[15px] text-secondary">school</span>
-<span class="font-label-md text-label-md text-on-surface">Alex R.</span>
-<span class="bg-secondary-fixed text-on-secondary-fixed font-label-sm text-[10px] px-1.5 py-0.5 rounded font-bold uppercase">Sophomore '27</span>
-</div>
-<div class="flex items-center gap-1 text-on-surface-variant">
-<span class="material-symbols-outlined text-[15px] text-secondary">pin_drop</span>
-<span class="font-body-sm text-body-sm">West Dorms (Lander Hall Lobby)</span>
-</div>
-</div>
-</div>
-<!-- Controls -->
-<div class="mt-space-md pt-space-xs flex flex-wrap items-center justify-between gap-space-sm">
-<div class="flex items-center bg-surface-container rounded-lg p-1">
-<button aria-label="Decrease quantity" class="w-7 h-7 flex items-center justify-center text-on-surface rounded hover:bg-surface-container-lowest transition-colors" onclick="updateQty(3, -1)" type="button">
-<span class="material-symbols-outlined text-[16px]">remove</span>
-</button>
-<span class="w-8 text-center font-label-md text-label-md font-bold text-primary" id="qty-val-3">1</span>
-<button aria-label="Increase quantity" class="w-7 h-7 flex items-center justify-center text-on-surface rounded hover:bg-surface-container-lowest transition-colors" onclick="updateQty(3, 1)" type="button">
-<span class="material-symbols-outlined text-[16px]">add</span>
-</button>
-</div>
-<div class="flex items-center gap-space-md">
-<button class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1" onclick="saveForLater(3)" type="button">
-<span class="material-symbols-outlined text-[16px]">bookmark_border</span> Save for later
-                  </button>
-<button class="font-label-md text-label-md text-error hover:opacity-80 transition-opacity flex items-center gap-1" onclick="removeItem(3)" type="button">
-<span class="material-symbols-outlined text-[16px]">delete_outline</span> Remove
-                  </button>
-</div>
-</div>
-</div>
-</article>
-</div>
-<!-- Campus Handover Safety Guarantee Callout -->
-<div class="bg-gradient-to-r from-primary to-primary-container text-on-primary rounded-xl p-space-lg shadow-md relative overflow-hidden">
-<div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md">
-<div class="flex items-start gap-space-md">
-<div class="w-12 h-12 rounded-xl bg-surface-container-lowest/15 backdrop-blur flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-[28px] text-secondary-fixed">handshake</span>
-</div>
-<div>
-<h3 class="font-headline-md text-headline-md font-bold">100% In-Person Handshake Guarantee</h3>
-<p class="font-body-sm text-body-sm text-primary-fixed mt-1 max-w-xl">Inspect all items at campus meetup spots. If a textbook has unexpected missing pages or tech is malfunctioning, decline the pin-code exchange and your card is immediately refunded.</p>
-</div>
-</div>
-<a class="shrink-0 font-label-md text-label-md bg-secondary text-on-secondary px-space-md py-space-xs rounded-lg font-bold hover:brightness-110 transition-all shadow-sm" data-path="campus-safety" href="#">
-              Safety Rules
-            </a>
-</div>
-<div class="absolute -right-8 -bottom-8 w-40 h-40 bg-white/5 rounded-full pointer-events-none"></div>
-</div>
-</div>
-<!-- Right Column: Order Summary & Voucher Checkout (5 cols on lg, 4 on xl) -->
-<div class="lg:col-span-5 xl:col-span-4 flex flex-col gap-space-md">
-<!-- Sticky Order Summary Card -->
-<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-md flex flex-col gap-space-md sticky top-24">
-<div class="flex items-center justify-between pb-space-xs">
-<h2 class="font-headline-md text-headline-md font-bold text-primary">Cart Summary</h2>
-<span class="font-code-badge text-code-badge bg-surface-container px-space-xs py-0.5 rounded text-primary">SECURE CHECKOUT</span>
-</div>
-<!-- Price Breakdowns -->
-<div class="flex flex-col gap-space-xs text-on-surface-variant">
-<div class="flex items-center justify-between font-body-md text-body-md">
-<span class="">Items Subtotal (<span id="summary-item-count" class="">3</span> items)</span>
-<span class="font-bold text-on-surface font-label-lg text-label-lg" id="subtotal-val">$135.00</span>
-</div>
-<div class="flex items-center justify-between font-body-md text-body-md">
-<span class="flex items-center gap-1">
-                Campus Handover
-                <span class="material-symbols-outlined text-[14px] text-secondary" title="In-person meeting at designated campus hubs">info</span>
-</span>
-<span class="font-bold text-on-tertiary-container font-label-md text-label-md uppercase">Free (In-Person)</span>
-</div>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+          rel="stylesheet">
 
-<div class="hidden flex items-center justify-between font-body-md text-body-md text-secondary font-semibold" id="discount-row">
-<span class="flex items-center gap-1">
-<span class="">Campus Voucher (<span id="voucher-label" class="">FALL24</span>)</span>
-</span>
-<span id="discount-val" class="">-$10.00</span>
-</div>
-</div>
-<!-- Divider Accent via background spacing -->
-<div class="h-0.5 bg-surface-container-high rounded-full my-space-2xs"></div>
-<!-- Total Due -->
-<div class="flex items-baseline justify-between">
-<div>
-<span class="block font-label-lg text-label-lg font-bold text-primary">Total to Pay</span>
-<span class="font-body-sm text-body-sm text-outline">Funds held in escrow</span>
-</div>
-<div class="text-right">
-<span class="font-display-lg text-[32px] font-extrabold text-primary leading-tight" id="total-val">$135.00</span>
-</div>
-</div>
-<!-- Promo / Campus Voucher Input -->
-<div class="mt-space-2xs">
-<label class="block font-label-sm text-label-sm font-bold text-on-surface-variant uppercase tracking-wider mb-1.5" for="campus-voucher">
-              Campus Voucher / Promo Code
-            </label>
-<div class="flex gap-space-xs">
-<div class="relative flex-1">
-<span class="material-symbols-outlined text-[18px] text-outline absolute left-3 top-2.5">local_offer</span>
-<input class="w-full pl-9 pr-space-xs py-2 bg-surface-container rounded-lg font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest transition-colors uppercase" id="campus-voucher" placeholder="e.g. HUSKYDEALS or FALL24" type="text">
-</div>
-<button class="px-space-md py-2 bg-primary text-on-primary rounded-lg font-label-md text-label-md font-bold hover:bg-primary-container transition-colors shrink-0" id="apply-voucher-btn" onclick="applyPromo()" type="button">
-                Apply
-              </button>
-</div>
-<div class="hidden font-body-sm text-body-sm mt-1 text-on-tertiary-container font-medium" id="voucher-feedback"></div>
-</div>
-<!-- Primary Checkout CTA -->
-<button class="w-full mt-space-2xs bg-secondary text-on-secondary hover:bg-secondary-container font-label-lg text-label-lg font-bold py-3.5 px-space-md rounded-xl shadow-md transition-transform active:scale-[0.99] flex items-center justify-center gap-space-xs" type="button">
-<span class="material-symbols-outlined text-[20px]">lock</span>
-<span class="">Proceed to Campus Checkout</span>
-</button>
-<!-- Micro Student Trust Badges -->
-<div class="grid grid-cols-2 gap-space-xs pt-space-2xs">
-<div class="bg-surface-container p-space-xs rounded-lg flex items-center gap-1.5">
-<span class="material-symbols-outlined text-[18px] text-secondary shrink-0">verified</span>
-<span class="font-label-sm text-label-sm text-on-surface">UW .edu Verified</span>
-</div>
-<div class="bg-surface-container p-space-xs rounded-lg flex items-center gap-1.5">
-<span class="material-symbols-outlined text-[18px] text-secondary shrink-0">security_update_good</span>
-<span class="font-label-sm text-label-sm text-on-surface">PIN Handshake</span>
-</div>
-</div>
-<!-- Mini Pickup Hub map link -->
+    <link rel="stylesheet" href="~/css/login.css" asp-append-version="true">
+</head>
+<body>
+    <header class="header">
+        <a class="brand" href="/">
+            <span class="brand-icon">⌂</span>
+            <span>
+                <strong>Student Marketplace</strong>
+                <small>Collegiate Peer Exchange</small>
+            </span>
+        </a>
 
-</div>
-</div>
-</div>
-<!-- Bottom Section: Frequently Bundled by Other Students -->
+        <nav>
+            <a asp-page="/Register/Index">Register</a>
+        </nav>
+    </header>
 
-</div>
-</div>
-<script>
-  // Interactive Cart State
-  const cartData = {
-    items: [
-      { id: 1, price: 75.00, qty: 1, active: true },
-      { id: 2, price: 45.00, qty: 1, active: true },
-      { id: 3, price: 15.00, qty: 1, active: true }
-    ],
-    voucherDiscount: 0
-  };
+    <main class="login-page">
+        <section class="login-card">
+            <div class="login-header">
+                <div class="login-icon">🔐</div>
+                <h1>Welcome Back</h1>
+                <p>Log in to continue to Student Marketplace.</p>
+            </div>
 
-  function updateQty(id, delta) {
-    const item = cartData.items.find(i => i.id === id);
-    if (!item) return;
-    item.qty = Math.max(1, item.qty + delta);
-    const qtyElem = document.getElementById('qty-val-' + id);
-    if (qtyElem) qtyElem.textContent = item.qty;
-    recalculateCart();
-  }
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="form-success">@TempData["SuccessMessage"]</div>
+            }
 
-  function removeItem(id) {
-    const item = cartData.items.find(i => i.id === id);
-    if (item) item.active = false;
-    const row = document.getElementById('item-row-' + id);
-    if (row) {
-      row.style.opacity = '0';
-      row.style.transform = 'translateX(20px)';
-      setTimeout(() => {
-        row.remove();
-        recalculateCart();
-      }, 250);
-    }
-  }
+            <form class="login-form" method="post">
+                <div asp-validation-summary="All" class="form-error"></div>
 
-  function saveForLater(id) {
-    removeItem(id);
-  }
+                <label for="email">
+                    University Email
+                    <input id="email" name="Email" type="email"
+                           placeholder="student@rcconnect.edu.za" required>
+                </label>
 
-  function recalculateCart() {
-    const activeItems = cartData.items.filter(i => i.active);
-    const count = activeItems.reduce((acc, curr) => acc + curr.qty, 0);
-    const subtotal = activeItems.reduce((acc, curr) => acc + (curr.price * curr.qty), 0);
-    const total = Math.max(0, subtotal - cartData.voucherDiscount);
+                <label for="password">
+                    Password
+                    <input id="password" name="Password" type="password"
+                           placeholder="Enter your password" required>
+                </label>
 
-    document.getElementById('summary-item-count').textContent = count;
-    document.getElementById('cart-counter-badge').textContent = count + (count === 1 ? ' Item' : ' Items');
-    document.getElementById('subtotal-val').textContent = '$' + subtotal.toFixed(2);
-    document.getElementById('total-val').textContent = '$' + total.toFixed(2);
+                <div class="form-options">
+                    <label class="remember">
+                        <input type="checkbox" name="RememberMe">
+                        Remember me
+                    </label>
 
-    if (count === 0) {
-      const container = document.getElementById('cart-item-container');
-      container.innerHTML = `
-        <div class="bg-surface-container-lowest rounded-xl p-space-2xl text-center shadow-sm">
-          <span class="material-symbols-outlined text-[48px] text-outline">shopping_bag</span>
-          <h3 class="font-headline-lg text-headline-lg font-bold text-primary mt-2">Your campus cart is empty</h3>
-          <p class="font-body-md text-body-md text-on-surface-variant mt-1 mb-space-md">Explore course gear, syllabi textbooks, and dorm setups from peers.</p>
-          <a href="#" data-path="browse-marketplace" class="inline-flex items-center gap-2 bg-primary text-on-primary px-space-lg py-2.5 rounded-lg font-label-lg text-label-lg font-bold hover:bg-primary-container transition-colors">
-            Browse Market
-          </a>
-        </div>
-      `;
-    }
-  }
+                    <a href="#">Forgot password?</a>
+                </div>
 
-  function applyPromo() {
-    const input = document.getElementById('campus-voucher');
-    const code = input.value.trim().toUpperCase();
-    const feedback = document.getElementById('voucher-feedback');
-    const discountRow = document.getElementById('discount-row');
-    const voucherLabel = document.getElementById('voucher-label');
-    const discountVal = document.getElementById('discount-val');
+                <button class="button" type="submit">Log In →</button>
 
-    if (code === 'HUSKYDEALS' || code === 'FALL24') {
-      cartData.voucherDiscount = 10.00;
-      discountRow.classList.remove('hidden');
-      voucherLabel.textContent = code;
-      discountVal.textContent = '-$10.00';
-      feedback.textContent = 'Coupon applied: $10.00 university student welcome credit.';
-      feedback.classList.remove('hidden', 'text-error');
-      feedback.classList.add('text-on-tertiary-container');
-      recalculateCart();
-    } else if (code.length > 0) {
-      feedback.textContent = 'Invalid promo code. Try FALL24 or HUSKYDEALS.';
-      feedback.classList.remove('hidden', 'text-on-tertiary-container');
-      feedback.classList.add('text-error');
-    }
-  }
+                <p class="register-link">
+                    Don't have an account?
+                    <a asp-page="/Register/Index">Create one here</a>
+                </p>
+            </form>
+        </section>
+    </main>
 
-  function quickAdd(name, price) {
-    const newId = Date.now();
-    cartData.items.push({ id: newId, price: price, qty: 1, active: true });
-    recalculateCart();
-    
-    // Smooth scroll to top summary
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  // 30-minute session countdown timer
-  (function initTimer() {
-    let secondsLeft = 29 * 60 + 48;
-    const timerElem = document.getElementById('session-countdown');
-    if (!timerElem) return;
-
-    setInterval(() => {
-      if (secondsLeft <= 0) return;
-      secondsLeft--;
-      const mins = Math.floor(secondsLeft / 60);
-      const secs = secondsLeft % 60;
-      timerElem.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-    }, 1000);
-  })();
-</script></main><footer class="w-full bg-surface-container-low mt-space-3xl"><div class="max-w-7xl mx-auto px-margin-desktop pt-space-3xl pb-space-2xl"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-xl mb-space-2xl"><div class="flex flex-col gap-space-sm"><div class="flex items-center gap-space-xs text-primary"><span class="material-symbols-outlined text-[24px] text-secondary">storefront</span><span class="font-headline-md text-headline-md font-bold tracking-tight">Student Marketplace</span></div><p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">The verified student exchange platform. Secure trades, syllabus matching, and campus meetups engineered for mutual collegiate trust.</p><div class="flex items-center gap-space-xs mt-space-xs"><span class="inline-flex items-center gap-1 font-label-sm text-label-sm bg-surface-container text-on-surface px-space-sm py-space-2xs rounded-full font-bold"><span class="material-symbols-outlined text-[14px] text-secondary">shield</span>.edu Domain Enforced</span></div></div></div><div class="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md bg-surface-container-lowest p-space-lg rounded-xl shadow-[0_1px_3px_rgba(19,41,75,0.04)]"><div class="flex items-center gap-space-sm font-body-sm text-body-sm text-on-surface-variant"><span class="">© 2025 Student Marketplace, Inc. Operated by and for university students.</span></div><div class="flex items-center gap-space-lg font-label-md text-label-md text-on-surface-variant"><a class="hover:text-primary transition-colors" data-path="terms-of-service" href="#">Honor Code &amp; Terms</a><a class="hover:text-primary transition-colors" data-path="campus-safety" href="#">Safety Guidelines</a><a class="hover:text-primary transition-colors" data-path="helpdesk" href="#">Contact Helpdesk</a></div></div></div></footer>
-
-
-
-
-
-</body></html>
+    <footer>
+        © 2026 Student Marketplace, Inc.
+    </footer>
+</body>
+</html>

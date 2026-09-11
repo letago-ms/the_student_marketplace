@@ -1,495 +1,343 @@
 ﻿@page
 @model the_student_marketplace.Pages.Seller_Pages.Seller_Dashboard.IndexModel
-@{
-}
-<!DOCTYPE html><html lang="en" style=""><head>
-<meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>Seller Page - Student Marketplace</title>
-<!-- Tailwind CSS v3 with Forms & Container Plugins -->
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            collegiate: {
-              navy: '#13294b',
-              dark: '#0f1f38',
-              hoverNavy: '#1b3765',
-              surface: '#f8f9ff',
-              amber: '#d97706',
-              amberLight: '#fef3c7',
-              accent: '#f59e0b'
-            }
-          }
-        }
-      }
-    }
-  </script>
-<!-- Phosphor Icons for crisp matching collegiate icons -->
-<link rel="stylesheet" type="text/css" 
-<!-- BEGIN: Custom Styles -->
-<style data-purpose="custom-enhancements">
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: #f8f9fc;
-      color: #1e293b;
-    }
-    .badge-amber {
-      background-color: #fffbeb;
-      border: 1px solid #fde68a;
-      color: #92400e;
-    }
-  </style>
-<!-- END: Custom Styles -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Seller Page - Student Marketplace</title>
+
+    <link rel="stylesheet"
+          href="~/css/seller-dashboard.css"
+          asp-append-version="true" />
 </head>
-<body class="min-h-screen flex flex-col antialiased">
-<!-- BEGIN: MainHeader -->
-<header class="bg-white border-b border-slate-200 sticky top-0 z-40">
-<!-- Top Utility & Brand Bar -->
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex items-center justify-between h-16 gap-4">
-<!-- Left: Logo & Student Verified Badge -->
-<div class="flex items-center space-x-3 shrink-0">
-<div class="flex items-center space-x-2.5">
-<div class="w-9 h-9 rounded-lg bg-collegiate-navy text-white flex items-center justify-center shadow-sm">
-<i class="ph-bold ph-graduation-cap text-xl"></i>
-</div>
-<div>
-<span class="text-base font-bold text-collegiate-navy tracking-tight leading-none block">Student Marketplace</span>
-<span class="text-[10px] font-semibold tracking-wider text-slate-500 uppercase block mt-0.5">Collegiate Peer Exchange</span>
-</div>
-</div>
-<div class="hidden sm:flex items-center space-x-1.5 px-2.5 py-1 rounded-full badge-amber text-xs font-semibold">
-<i class="ph-fill ph-seal-check text-amber-600"></i>
-<span class="">Verified Student</span>
-</div>
-</div>
-<!-- Center: Search Bar (Strictly no campus dropdown) -->
-<div class="flex-1 max-w-xl hidden md:block">
-<div class="relative">
-<div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-<i class="ph-bold ph-magnifying-glass text-base"></i>
-</div>
-<input class="w-full pl-10 pr-4 py-2 text-sm bg-slate-100/80 border border-transparent rounded-full focus:bg-white focus:border-collegiate-navy focus:ring-1 focus:ring-collegiate-navy placeholder-slate-400 transition" placeholder="Search textbooks, dorm tech, course codes (e.g., MATH 124)..." type="text">
-</div>
-</div>
-<!-- Right: Actions & User Account -->
-<div class="flex items-center space-x-3 shrink-0">
-<!-- Dispute / Complaint Button -->
 
-<!-- Notification / Cart Count -->
-<button aria-label="Notifications &amp; Orders" class="relative p-2 text-slate-600 hover:text-slate-900 rounded-full hover:bg-slate-100 transition">
-<i class="ph-bold ph-shopping-bag text-xl"></i>
-<span class="absolute top-1 right-1 w-4 h-4 bg-amber-500 text-white rounded-full text-[10px] font-bold flex items-center justify-center">2</span>
-</button>
-<!-- User Profile -->
-<div class="flex items-center space-x-2.5 pl-2 border-l border-slate-200">
-<div class="w-9 h-9 rounded-full bg-collegiate-navy text-white font-semibold text-xs flex items-center justify-center ring-2 ring-slate-100">
-              JD
-            </div>
-<div class="hidden xl:block text-left">
-<div class="text-xs font-bold text-slate-800 leading-tight">Julian Davis</div>
-<div class="text-[11px] font-medium text-slate-500 leading-tight">Seller Account</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- Secondary Navigation Bar -->
-<div class="bg-white border-t border-slate-100 px-4 sm:px-6 lg:px-8">
-<div class="max-w-7xl mx-auto flex items-center justify-between text-xs py-2">
-<nav class="flex items-center space-x-1 sm:space-x-2 overflow-x-auto">
-<a class="bg-collegiate-navy text-white font-medium px-3.5 py-1.5 rounded-full transition shadow-sm whitespace-nowrap" href="#">
-            Seller Dashboard
-          </a>
-<a class="text-slate-600 hover:text-slate-900 font-medium px-3 py-1.5 rounded-full hover:bg-slate-100 transition whitespace-nowrap" href="#">
-            Browse Marketplace
-          </a>
-<a class="text-slate-600 hover:text-slate-900 font-medium px-3 py-1.5 rounded-full hover:bg-slate-100 transition whitespace-nowrap" href="#">
-            Textbooks &amp; Notes
-          </a>
-<a class="text-slate-600 hover:text-slate-900 font-medium px-3 py-1.5 rounded-full hover:bg-slate-100 transition whitespace-nowrap" href="#">
-            Dorm &amp; Tech
-          </a>
-</nav>
-<!-- Official Campus Escrow Indicator -->
-<div class="hidden sm:flex items-center space-x-2 text-slate-600 font-medium">
-<span class="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
-<span class="text-[11px]">Official Campus Safe Escrow Active</span>
-</div>
-</div>
-</div>
-</header>
-<!-- END: MainHeader -->
-<!-- BEGIN: PageHero -->
-<div class="bg-slate-50/70 border-b border-slate-200">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7">
-<div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
-<div>
-<div class="flex items-center space-x-2 text-slate-500 font-semibold text-xs tracking-wider uppercase mb-1">
-<span class="text-collegiate-navy font-bold">Collegiate Hub</span>
-<span class="">•</span>
-<span class="text-emerald-700 font-medium flex items-center gap-1">
-<i class="ph-fill ph-shield-check"></i> Verified Student Seller Portal
-            </span>
-</div>
-<h1 class="text-2xl sm:text-3xl font-extrabold text-collegiate-navy tracking-tight">Student Seller Workspace</h1>
-<p class="text-sm text-slate-500 mt-1.5 max-w-2xl">
-            Create new campus listings, track active inventory, manage incoming buyer offers, and verify escrow handoffs.
-          </p>
-</div>
-<!-- Primary Header Actions -->
-<div class="flex items-center flex-wrap gap-3 shrink-0">
-
-<button class="inline-flex items-center space-x-2 bg-collegiate-navy hover:bg-collegiate-hoverNavy text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition">
-<i class="ph-bold ph-plus text-base"></i>
-<span class="">List New Item</span>
-</button>
-</div>
-</div>
-</div>
-</div>
-<!-- END: PageHero -->
-<!-- BEGIN: MainWorkspace -->
-<main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-<!-- ================= LEFT COLUMN: Seller Stats & Quick Tools ================= -->
-<section aria-label="Seller Overview &amp; Tools" class="lg:col-span-3 space-y-6">
-<!-- Seller Overview Metric Card -->
-<div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-<div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
-<h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Seller Overview</h2>
-
-</div>
-<div class="space-y-4">
-<div>
-<div class="text-2xl font-black text-slate-800 tracking-tight">5</div>
-<div class="text-xs text-slate-500 font-medium">Total Active Listings</div>
-</div>
-<div class="pt-3 border-t border-slate-100">
-<div class="flex items-baseline justify-between">
-<div class="text-2xl font-black text-amber-600 tracking-tight">2 <span class="text-xs font-semibold text-slate-500">($115 total)</span></div>
-</div>
-<div class="text-xs text-slate-500 font-medium">Pending Escrow Handoffs</div>
-</div>
-<div class="pt-3 border-t border-slate-100">
-<div class="text-2xl font-black text-slate-800 tracking-tight">18</div>
-<div class="text-xs text-slate-500 font-medium">Completed Campus Handoffs</div>
-</div>
-<div class="pt-3 border-t border-slate-100 flex items-center justify-between">
-<div>
-<div class="flex items-center space-x-1 text-amber-500 font-bold text-sm">
-<i class="ph-fill ph-star"></i>
-<span class="">4.9 / 5.0</span>
-</div>
-<div class="text-[11px] text-slate-400 font-medium mt-0.5">24 student ratings</div>
-</div>
-<span class="text-xs text-emerald-600 font-semibold flex items-center gap-1">
-<i class="ph-fill ph-check-circle"></i> 100% Reliable
-              </span>
-</div>
-</div>
-</div>
-<!-- Listing Tools Card -->
-
-<!-- Safe Handoff Protocol Reminder -->
-
-</section>
-<!-- ================= CENTER COLUMN: Active & Draft Listings ================= -->
-<section aria-label="Manage Listings" class="lg:col-span-6 space-y-5">
-<!-- Tabs & Filters Header -->
-<div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
-<div class="flex items-center justify-between border-b border-slate-100 pb-3 flex-wrap gap-2">
-<div class="flex items-center space-x-1 overflow-x-auto">
-<button class="px-3 py-1.5 rounded-lg bg-collegiate-navy text-white text-xs font-bold shadow-sm whitespace-nowrap">
-                Active Listings (4)
-              </button>
-<button class="px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 text-xs font-semibold whitespace-nowrap">
-                Pending Escrow (2)
-              </button>
-<button class="px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 text-xs font-semibold whitespace-nowrap">
-                Drafts (1)
-              </button>
-<button class="px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 text-xs font-semibold whitespace-nowrap">
-                Sold History
-              </button>
-</div>
-<span class="text-xs text-slate-400 font-medium">Sorted by: Recent</span>
-</div>
-<!-- Listing Search Filter -->
-<div class="flex items-center gap-2">
-<div class="relative flex-1">
-<i class="ph-bold ph-funnel text-slate-400 absolute left-3 top-2.5 text-xs"></i>
-
-</div>
-
-</div>
-</div>
-<!-- Listing Cards Container -->
-<div class="space-y-4">
-<!-- Card 1: TI-84 Plus CE Graphing Calculator -->
-<div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 hover:border-slate-300 transition">
-<div class="flex flex-col sm:flex-row gap-4">
-<div class="relative w-full sm:w-36 h-36 sm:h-auto rounded-xl bg-slate-100 overflow-hidden shrink-0 border border-slate-100 flex items-center justify-center">
-<img alt="TI-84 Plus CE Graphing Calculator" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAG7snZhEpCG2e4l4LRoZjEG_5DMdaY5Drz5HhM5fBxaxJYlXEwrCDppQb1YB8AmIYZYh1nN2z8xvcR17wxP61NrP0wQjC5Kg5ElC4ds4yew7a6Hr5nzbXWxIviH5lSqN9_gqE8yyeH-PYBlD3UerXznnLWZopxJPEcO70HYX-znXQ5qp91zwq84_TJxK_KK5QDqTajOG41AGRXXtQ8_HERW_HBWatYxGeJnI9PTi-jQZTf8w9LWwbOTQ">
-<span class="absolute top-2 left-2 bg-collegiate-navy text-white font-black text-[10px] tracking-wide px-2 py-0.5 rounded shadow">
-                  MATH 124
-                </span>
-</div>
-<div class="flex-1 flex flex-col justify-between">
-<div>
-<div class="flex items-start justify-between gap-2">
-<div>
-<h3 class="font-bold text-slate-900 text-base leading-snug">TI-84 Plus CE Graphing Calculator</h3>
-<p class="text-xs text-slate-500 mt-1 line-clamp-2">Includes original charging cable and slip cover. Preloaded with calculus apps. Battery holds 100%.</p>
-</div>
-<div class="text-right shrink-0">
-<span class="text-lg font-black text-slate-900">$75</span>
-</div>
-</div>
-<div class="flex flex-wrap items-center gap-2 mt-3 text-xs">
-<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                      ● Active Listing
-                    </span>
-<span class="text-slate-500 flex items-center gap-1 font-medium">
-<i class="ph-bold ph-eye text-slate-400"></i> 12 Views
-                    </span>
-<span class="text-slate-300">•</span>
-<span class="text-slate-500 flex items-center gap-1 font-medium">
-<i class="ph-bold ph-bell text-slate-400"></i> 3 Inquiries
-                    </span>
-</div>
-</div>
-<!-- Actions (Strictly no Chat buttons) -->
-<div class="flex items-center justify-between border-t border-slate-100 pt-3 mt-4">
-<div class="flex items-center space-x-2">
-<button class="px-3 py-1.5 border border-slate-200 hover:border-slate-300 text-slate-700 text-xs font-bold rounded-lg transition hover:bg-slate-50">
-                      Edit Details
-                    </button>
-<button class="px-3 py-1.5 border border-slate-200 hover:border-slate-300 text-slate-700 text-xs font-bold rounded-lg transition hover:bg-slate-50">
-                      Mark as Sold
-                    </button>
-</div>
-<button class="text-xs font-bold text-collegiate-navy hover:underline flex items-center gap-1">
-<i class="ph-bold ph-megaphone"></i> Promote to Course
-                  </button>
-</div>
-</div>
-</div>
-</div>
-<!-- Card 2: Campbell Biology 12th Edition (Escrow Pending) -->
-<div class="bg-amber-50/20 rounded-2xl border-2 border-amber-200/80 shadow-sm p-4 sm:p-5 relative">
-<span class="absolute -top-2.5 right-4 bg-amber-500 text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-xs">
-              Handoff Awaiting Completion
-            </span>
-<div class="flex flex-col sm:flex-row gap-4">
-<div class="relative w-full sm:w-36 h-36 sm:h-auto rounded-xl bg-slate-100 overflow-hidden shrink-0 border border-slate-100 flex items-center justify-center">
-<img alt="Campbell Biology 12th Edition" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDT9b5U6G1pV-EoElDDWTbDjNOYw97asOTCt6yrAj-pXvO1PhjrLADSm27BFecmZO187YMIdMnS1UDCmu-yqHJyLw0fAu8ceD17dm_IvMtQep3uxS8i30XljR5anyMr8GeNMEXkL748D7O0pj6BrvAm-EKpO9zzfJGASkRNsMGGtOfQg5xQZZAai2p2Xppf7gGuhNiUF42206YrxJQNuv9Hr2NXS7GwxRlEHj0gv2ttcovcyPG1JHLYHA">
-<span class="absolute top-2 left-2 bg-collegiate-navy text-white font-black text-[10px] tracking-wide px-2 py-0.5 rounded shadow">
-                  BIOL 180
-                </span>
-</div>
-<div class="flex-1 flex flex-col justify-between">
-<div>
-<div class="flex items-start justify-between gap-2">
-<div>
-<h3 class="font-bold text-slate-900 text-base leading-snug">Campbell Biology 12th Edition</h3>
-<p class="text-xs text-slate-500 mt-1 line-clamp-2">Clean pages with neat yellow highlighting on Ch 4–12. Firm binding, no tears.</p>
-</div>
-<div class="text-right shrink-0">
-<span class="text-lg font-black text-slate-900">$45</span>
-</div>
-</div>
-<div class="mt-2.5 p-2 bg-amber-50 rounded-lg border border-amber-200/60 text-xs">
-<div class="flex items-center justify-between text-amber-900 font-bold">
-<span class="flex items-center gap-1.5">
-<i class="ph-fill ph-lock-key"></i> $45.00 Locked in Escrow
-                      </span>
-<span class="font-normal text-[11px] text-amber-800">Buyer: Sarah M. (.edu verified)</span>
-</div>
-<div class="text-[11px] text-amber-700 mt-0.5">
-                      Meetup: Today, 3:30 PM Library Safe Handoff Desk 1
+<body>
+    <header class="site-header">
+        <div class="header-main container">
+            <div class="brand-area">
+                <div class="brand">
+                    <div class="brand-icon">
+                        <i class="ph-bold ph-graduation-cap"></i>
                     </div>
-</div>
-</div>
-<!-- Actions -->
 
-</div>
-</div>
-</div>
-<!-- Card 3: Compact Mini-Fridge 3.2 cu ft -->
-<div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 hover:border-slate-300 transition">
-<div class="flex flex-col sm:flex-row gap-4">
-<div class="relative w-full sm:w-36 h-36 sm:h-auto rounded-xl bg-slate-100 overflow-hidden shrink-0 border border-slate-100 flex items-center justify-center">
-<img alt="Compact Mini Fridge" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDE5z8YD53nUv1Dq03u3kPHU5gcDHUwbs9G6vsYM6kv6TvVSGWybkl3XRAAuZfrd4TZEj6GBSgCIbbmCUHoR49lXDzf_9tebEbKYZNzfMyDpIhbv1XogXjlYJaSz9us7oR6wMSbynLvUb_ZBNpzE8l_zEdGq9eW_tt3-wzgk3q58Ods1XXCXnThTiYy62EzuiSw2b3Ux22HAX1NgNLe6HLS3qAfBYrE4z9B8MqAhJzJb1RaSjt_8E0SVg">
-<span class="absolute top-2 left-2 bg-amber-700 text-white font-black text-[10px] tracking-wide px-2 py-0.5 rounded shadow">
-                  DORM TECH
-                </span>
-</div>
-<div class="flex-1 flex flex-col justify-between">
-<div>
-<div class="flex items-start justify-between gap-2">
-<div>
-<h3 class="font-bold text-slate-900 text-base leading-snug">Compact Mini-Fridge 3.2 cu ft</h3>
-<p class="text-xs text-slate-500 mt-1 line-clamp-2">Works quietly and gets ice cold. Includes small freezer shelf. Moving off campus this Friday.</p>
-</div>
-<div class="text-right shrink-0">
-<span class="text-lg font-black text-slate-900">$60</span>
-</div>
-</div>
-<div class="flex flex-wrap items-center gap-2 mt-3 text-xs">
-<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                      ● Active Listing
-                    </span>
-<span class="text-slate-500 flex items-center gap-1 font-medium">
-<i class="ph-bold ph-eye text-slate-400"></i> 24 Views
-                    </span>
-<span class="text-slate-300">•</span>
-<span class="text-amber-800 bg-amber-50 px-2 py-0.5 rounded font-bold text-[11px] border border-amber-200">
-                      1 Offer Received: $55.00
-                    </span>
-</div>
-</div>
-<!-- Actions -->
-<div class="flex items-center justify-between border-t border-slate-100 pt-3 mt-4">
-<div class="flex items-center space-x-2">
-<button class="px-3 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-lg transition shadow-xs">
-                      Review Offer ($55)
-                    </button>
-<button class="px-3 py-1.5 border border-slate-200 hover:border-slate-300 text-slate-700 text-xs font-bold rounded-lg transition hover:bg-slate-50">
-                      Edit Price
-                    </button>
-</div>
-<button class="text-xs font-semibold text-slate-400 hover:text-slate-600">
-                    Deactivate
-                  </button>
-</div>
-</div>
-</div>
-</div>
-<!-- Card 4: Organic Chemistry 2nd Lang I & II -->
-<div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 hover:border-slate-300 transition">
-<div class="flex flex-col sm:flex-row gap-4">
-<div class="relative w-full sm:w-36 h-36 sm:h-auto rounded-xl bg-slate-100 overflow-hidden shrink-0 border border-slate-100 flex items-center justify-center">
-<img alt="Organic Chemistry Book" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChNtQ8OqnlZASeoRS5n7WwC0jMBHdbuQrJqX6cBDY-TiQ1PzUIFp2OgUAbH4paJ9LOgRf7jiY6bCHZiPAxqvNqstQUOwumxS2i89Go80vv7Iqr_7P0olyWAvHzBc_R4mh9JjtZBxl3wIkcozCCkTmt66h0xpn6QDqqcA2a8ABRSMC8RbxcrKHT4LDfQooXofRoi92huzS8RSk1Jb5WiDjmValghr2hBoXPQXRCj13ULUlZSnfmuOg54g">
-<span class="absolute top-2 left-2 bg-collegiate-navy text-white font-black text-[10px] tracking-wide px-2 py-0.5 rounded shadow">
-                  CHEM 237
-                </span>
-</div>
-<div class="flex-1 flex flex-col justify-between">
-<div>
-<div class="flex items-start justify-between gap-2">
-<div>
-<h3 class="font-bold text-slate-900 text-base leading-snug">Organic Chemistry 2nd Lang I &amp; II</h3>
-<p class="text-xs text-slate-500 mt-1 line-clamp-2">Both semesters bundled. Invaluable exam prep with clear reaction summaries. No writing inside.</p>
-</div>
-<div class="text-right shrink-0">
-<span class="text-lg font-black text-slate-900">$25</span>
-</div>
-</div>
-<div class="flex flex-wrap items-center gap-2 mt-3 text-xs">
-<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                      ● Active Listing
-                    </span>
-<span class="text-slate-500 flex items-center gap-1 font-medium">
-<i class="ph-bold ph-eye text-slate-400"></i> 8 Views
-                    </span>
-<span class="text-slate-300">•</span>
-<span class="text-slate-500 font-medium">Safe Spot: Engineering Quad</span>
-</div>
-</div>
-<!-- Actions -->
-<div class="flex items-center justify-between border-t border-slate-100 pt-3 mt-4">
-<div class="flex items-center space-x-2">
-<button class="px-3 py-1.5 border border-slate-200 hover:border-slate-300 text-slate-700 text-xs font-bold rounded-lg transition hover:bg-slate-50">
-                      Edit Details
-                    </button>
-<button class="px-3 py-1.5 border border-slate-200 hover:border-slate-300 text-slate-700 text-xs font-bold rounded-lg transition hover:bg-slate-50">
-                      Mark as Sold
-                    </button>
-</div>
-<button class="text-xs font-bold text-slate-400 hover:text-red-600 transition">
-                    Remove
-                  </button>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- ================= RIGHT COLUMN: Escrow Handoffs & Payout Balance ================= -->
-<section aria-label="Campus Escrow Handoffs" class="lg:col-span-3 space-y-6">
-<!-- Escrow Handoff Card -->
+                    <div>
+                        <span class="brand-name">Student Marketplace</span>
+                        <span class="brand-subtitle">Collegiate Peer Exchange</span>
+                    </div>
+                </div>
 
-<!-- Seller Payouts & Balance Card -->
-<div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
-<h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Earnings &amp; Payouts</h2>
-<div class="space-y-3">
-<div class="flex justify-between items-baseline">
-<span class="text-xs text-slate-600 font-medium">Available to Withdraw:</span>
-<span class="text-xl font-black text-emerald-600">$140.00</span>
-</div>
-<div class="flex justify-between items-baseline text-xs text-slate-500 border-b border-slate-100 pb-3">
-<span class="">In Escrow (Pending Inspection):</span>
-<span class="font-semibold text-slate-700">$65.00</span>
-</div>
-</div>
-<div class="bg-slate-50 p-2.5 rounded-xl text-[11px] text-slate-500 leading-snug">
-            Payout method: <span class="font-bold text-slate-700">Direct Deposit / Student Venmo (...4819)</span>
-</div>
-<button class="w-full py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs rounded-xl shadow-sm transition flex items-center justify-center gap-1.5">
-<i class="ph-bold ph-bank"></i>
-<span class="">Request Instant Payout</span>
-</button>
-</div>
-<!-- Campus Escrow Rules Notice -->
+                <div class="verified-badge">
+                    <i class="ph-fill ph-seal-check"></i>
+                    <span>Verified Student</span>
+                </div>
+            </div>
 
-</section>
-</div>
-</main>
-<!-- END: MainWorkspace -->
-<!-- BEGIN: ReportDisputeModal -->
+            <div class="search-wrapper">
+                <i class="ph-bold ph-magnifying-glass"></i>
+                <input type="search"
+                       placeholder="Search textbooks, dorm tech, course codes (e.g., MATH 124)..." />
+            </div>
 
-<!-- END: ReportDisputeModal -->
-<!-- BEGIN: MainFooter -->
-<footer class="bg-slate-100/80 border-t border-slate-200 mt-auto text-xs text-slate-600">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-<div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-<!-- Col 1: Brand Info -->
-<div class="space-y-3">
-<div class="flex items-center space-x-2 text-collegiate-navy font-bold text-sm">
-<i class="ph-bold ph-graduation-cap text-lg"></i>
-<span class="">Student Marketplace</span>
-</div>
-<p class="text-xs text-slate-500 leading-relaxed">
-            The verified student exchange platform. Secure trades, syllabus matching, and campus meetups engineered for mutual collegiate trust.
-          </p>
-</div>
-<!-- Col 2: Safe Spots -->
+            <div class="header-actions">
+                <button class="icon-button"
+                        type="button"
+                        aria-label="Notifications and orders">
+                    <i class="ph-bold ph-shopping-bag"></i>
+                    <span class="notification-count">2</span>
+                </button>
 
-<!-- Col 3: Protections -->
+                <div class="user-profile">
+                    <div class="avatar">JD</div>
 
-<!-- Col 4: Assistance -->
-
-</div>
-<!-- Bottom Disclaimer -->
-<div class="mt-10 pt-6 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
-<div class="">
-          © 2025 Student Marketplace, Inc. Enforced for verified .edu collegiate students.
+                    <div class="user-details">
+                        <strong>Julian Davis</strong>
+                        <span>Seller Account</span>
+                    </div>
+                </div>
+            </div>
         </div>
-<div class="flex items-center space-x-6">
-<a class="hover:underline" href="#">Honor Code</a>
-<a class="hover:underline" href="#">Campus Safety Rules</a>
-<a class="hover:underline" href="#">Escrow Terms</a>
-</div>
-</div>
-</div>
-</footer>
-<!-- END: MainFooter -->
 
+        <nav class="secondary-navigation">
+            <div class="container navigation-content">
+                <div class="navigation-links">
+                    <a class="active" href="#">Seller Dashboard</a>
+                    <a href="#">Browse Marketplace</a>
+                </div>
+            </div>
+        </nav>
+    </header>
 
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-card">
+                <div>
+                    <div class="eyebrow">
+                        <span>Collegiate Hub</span>
+                        <span>•</span>
+                        <span class="verified-text">
+                            <i class="ph-fill ph-shield-check"></i>
+                            Verified Student Seller Portal
+                        </span>
+                    </div>
 
+                    <h1>Student Seller Workspace</h1>
 
-</body></html>
+                    <p>
+                        Create new campus listings, track active inventory,
+                        manage incoming buyer offers, and verify escrow handoffs.
+                    </p>
+                </div>
+
+                <button class="primary-button" type="button">
+                    <i class="ph-bold ph-plus"></i>
+                    <span>List New Item</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main class="workspace container">
+        <div class="workspace-grid">
+            <aside class="left-column">
+                <section class="panel">
+                    <div class="panel-heading">
+                        <h2>Seller Overview</h2>
+                    </div>
+
+                    <div class="overview-stat">
+                        <strong>5</strong>
+                        <span>Total Active Listings</span>
+                    </div>
+
+                    <div class="overview-stat">
+                        <strong>18</strong>
+                        <span>Completed Campus Handoffs</span>
+                    </div>
+                </section>
+            </aside>
+
+            <section class="listings-column">
+                <div class="panel listings-panel">
+                    <div class="listing-toolbar">
+                        <div class="listing-tabs">
+                            <button class="tab active" type="button">
+                                Active Listings (4)
+                            </button>
+                        </div>
+
+                        <span class="sort-label">Sorted by: Recent</span>
+                    </div>
+
+                    <div class="listing-filter">
+                        <i class="ph-bold ph-funnel"></i>
+                        <input type="search"
+                               placeholder="Filter your listings..." />
+                    </div>
+                </div>
+
+                <div class="listing-cards">
+                    <article class="listing-card">
+                        <div class="listing-image">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAG7snZhEpCG2e4l4LRoZjEG_5DMdaY5Drz5HhM5fBxaxJYlXEwrCDppQb1YB8AmIYZYh1nN2z8xvcR17wxP61NrP0wQjC5Kg5ElC4ds4yew7a6Hr5nzbXWxIviH5lSqN9_gqE8yyeH-PYBlD3UerXznnLWZopxJPEcO70HYX-znXQ5qp91zwq84_TJxK_KK5QDqTajOG41AGRXXtQ8_HERW_HBWatYxGeJnI9PTi-jQZTf8w9LWwbOTQ"
+                                 alt="TI-84 Plus CE Graphing Calculator" />
+                            <span class="category-label">MATH 124</span>
+                        </div>
+
+                        <div class="listing-content">
+                            <div class="listing-info">
+                                <div>
+                                    <h3>TI-84 Plus CE Graphing Calculator</h3>
+                                    <p>
+                                        Includes original charging cable and slip cover.
+                                        Preloaded with calculus apps. Battery holds 100%.
+                                    </p>
+                                </div>
+
+                                <strong class="price">$75</strong>
+                            </div>
+
+                            <div class="listing-status">
+                                <span class="status active-status">● Active Listing</span>
+                            </div>
+
+                            <div class="listing-actions">
+                                <button class="secondary-button" type="button">
+                                    Edit Details
+                                </button>
+
+                                <button class="remove-button" type="button">
+                                    Remove
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="listing-card pending-card">
+                        <div class="listing-image">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDT9b5U6G1pV-EoElDDWTbDjNOYw97asOTCt6yrAj-pXvO1PhjrLADSm27BFecmZO187YMIdMnS1UDCmu-yqHJyLw0fAu8ceD17dm_IvMtQep3uxS8i30XljR5anyMr8GeNMEXkL748D7O0pj6BrvAm-EKpO9zzfJGASkRNsMGGtOfQg5xQZZAai2p2Xppf7gGuhNiUF42206YrxJQNuv9Hr2NXS7GwxRlEHj0gv2ttcovcyPG1JHLYHA"
+                                 alt="Campbell Biology 12th Edition" />
+                            <span class="category-label">BIOL 180</span>
+                        </div>
+
+                        <div class="listing-content">
+                            <div class="listing-info">
+                                <div>
+                                    <h3>Campbell Biology 12th Edition</h3>
+                                    <p>
+                                        Clean pages with neat yellow highlighting on
+                                        Ch 4–12. Firm binding, no tears.
+                                    </p>
+                                </div>
+
+                                <strong class="price">$45</strong>
+                            </div>
+
+                            <div class="listing-status">
+                                <span class="status active-status">● Active Listing</span>
+                            </div>
+
+                            <div class="listing-actions">
+                                <button class="secondary-button" type="button">
+                                    Edit Details
+                                </button>
+
+                                <button class="remove-button" type="button">
+                                    Remove
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="listing-card">
+                        <div class="listing-image">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDE5z8YD53nUv1Dq03u3kPHU5gcDHUwbs9G6vsYM6kv6TvVSGWybkl3XRAAuZfrd4TZEj6GBSgCIbbmCUHoR49lXDzf_9tebEbKYZNzfMyDpIhbv1XogXjlYJaSz9us7oR6wMSbynLvUb_ZBNpzE8l_zEdGq9eW_tt3-wzgk3q58Ods1XXCXnThTiYy62EzuiSw2b3Ux22HAX1NgNLe6HLS3qAfBYrE4z9B8MqAhJzJb1RaSjt_8E0SVg"
+                                 alt="Compact Mini Fridge" />
+                            <span class="category-label amber-label">DORM TECH</span>
+                        </div>
+
+                        <div class="listing-content">
+                            <div class="listing-info">
+                                <div>
+                                    <h3>Compact Mini-Fridge 3.2 cu ft</h3>
+                                    <p>
+                                        Works quietly and gets ice cold. Includes small
+                                        freezer shelf. Moving off campus this Friday.
+                                    </p>
+                                </div>
+
+                                <strong class="price">$60</strong>
+                            </div>
+
+                            <div class="listing-status">
+                                <span class="status active-status">● Active Listing</span>
+                            </div>
+
+                            <div class="listing-actions">
+                                <button class="secondary-button" type="button">
+                                    Edit Details
+                                </button>
+
+                                <button class="remove-button" type="button">
+                                    Remove
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="listing-card">
+                        <div class="listing-image">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuChNtQ8OqnlZASeoRS5n7WwC0jMBHdbuQrJqX6cBDY-TiQ1PzUIFp2OgUAbH4paJ9LOgRf7jiY6bCHZiPAxqvNqstQUOwumxS2i89Go80vv7Iqr_7P0olyWAvHzBc_R4mh9JjtZBxl3wIkcozCCkTmt66h0xpn6QDqqcA2a8ABRSMC8RbxcrKHT4LDfQooXofRoi92huzS8RSk1jB5WiDjmValghr2hBoXPQXRCj13ULUlZSnfmuOg54g"
+                                 alt="Organic Chemistry Book" />
+                            <span class="category-label">CHEM 237</span>
+                        </div>
+
+                        <div class="listing-content">
+                            <div class="listing-info">
+                                <div>
+                                    <h3>Organic Chemistry 2nd Lang I &amp; II</h3>
+                                    <p>
+                                        Both semesters bundled. Invaluable exam prep
+                                        with clear reaction summaries. No writing inside.
+                                    </p>
+                                </div>
+
+                                <strong class="price">$25</strong>
+                            </div>
+
+                            <div class="listing-status">
+                                <span class="status active-status">● Active Listing</span>
+                            </div>
+
+                            <div class="listing-actions">
+                                <button class="secondary-button" type="button">
+                                    Edit Details
+                                </button>
+
+                                <button class="remove-button" type="button">
+                                    Remove
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <aside class="right-column">
+                <section class="panel payout-panel">
+                    <h2>Earnings &amp; Payouts</h2>
+
+                    <div class="payout-row">
+                        <span>Available to Withdraw:</span>
+                        <strong>$140.00</strong>
+                    </div>
+
+                    <div class="payout-method">
+                        Payout method:
+                        <strong>Direct Deposit / Student Venmo (...4819)</strong>
+                    </div>
+
+                    <button class="payout-button" type="button">
+                        <i class="ph-bold ph-bank"></i>
+                        <span>Request Instant Payout</span>
+                    </button>
+                </section>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">
+                        <i class="ph-bold ph-graduation-cap"></i>
+                        <strong>Student Marketplace</strong>
+                    </div>
+
+                    <p>
+                        The verified student exchange platform. Secure trades,
+                        syllabus matching, and campus meetups engineered for
+                        mutual collegiate trust.
+                    </p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>
+                    © 2025 Student Marketplace, Inc. Enforced for verified
+                    .edu collegiate students.
+                </span>
+
+                <div class="footer-links">
+                    <a href="#">Honor Code</a>
+                    <a href="#">Campus Safety Rules</a>
+                    <a href="#">Escrow Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

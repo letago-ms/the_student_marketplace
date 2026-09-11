@@ -2,431 +2,163 @@
 @model the_student_marketplace.Pages.Register.IndexModel
 @{
 }
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register - Student Marketplace</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
-    <script>
-            tailwind.config = {
-                theme: {
-                    extend: {
-                        colors: {
-                            primary: '#13294b',
-                            'primary-hover': '#0b1d38',
-                            accent: '#c98a2c',
-                            'accent-light': '#fef7ea',
-                            'edu-gold': '#d97706',
-                            'edu-gold-light': '#fffbeb',
-                            'surface-ground': '#f4f6fa',
-                            'border-subtle': '#e2e8f0',
-                        },
-                        fontFamily: {
-                            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                            serif: ['"Noto Serif"', 'serif'],
-                        }
-                    }
-                }
-            }
-    </script>
-    <style>
-            body {
-                font-family: 'Plus Jakarta Sans', sans-serif;
-                background-color: #f8f9fc;
-                color: #0f172a;
-            }
-    </style>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="~/css/register.css" asp-append-version="true">
 </head>
-<body class="min-h-screen flex flex-col bg-[#f8f9fc]">
+<body>
+    <div class="notice">✓ OFFICIAL UNIVERSITY STUDENT EXCHANGE</div>
 
-    <!-- Top Utility Notice Banner -->
-    <div class="bg-[#13294b] text-white text-xs py-1.5 px-4 sm:px-8 border-b border-[#1e3a66]">
-        <div class="max-w-7xl mx-auto flex items-center justify-between">
-            <div class="flex items-center gap-2">
-                <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                </svg>
-                <span class="font-medium tracking-wide">OFFICIAL UNIVERSITY STUDENT EXCHANGE</span>
-            </div>
-            <div class="flex items-center gap-4 text-slate-300 text-[11px]">
-                <span class="">Accredited .edu verification active</span>
-                <span class="hidden md:inline text-slate-500">•</span>
-                <span class="hidden md:inline">24/7 Campus Escrow Protection</span>
-            </div>
-        </div>
-    </div>
+    <header class="header">
+        <a class="brand" href="/">
+            <span class="brand-icon">⌂</span>
+            <span>
+                <strong>Student Marketplace</strong>
+                <small>Collegiate Peer Exchange</small>
+            </span>
+        </a>
 
-    <!-- Primary Header Navigation -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-6">
-
-            <!-- Brand Logo & Badge -->
-            <div class="flex items-center gap-3 shrink-0">
-                <a href="#" class="flex items-center gap-2.5 text-[#13294b] group">
-                    <div class="w-10 h-10 rounded-xl bg-[#13294b] text-white flex items-center justify-center shadow-md shadow-blue-950/20 group-hover:bg-[#0b1d38] transition-colors">
-                        <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
-                        </svg>
-                    </div>
-                    <div>
-                        <span class="font-bold text-lg tracking-tight text-[#13294b] block leading-tight">Student Marketplace</span>
-                        <span class="text-[11px] text-slate-500 font-medium tracking-normal">Collegiate Peer Exchange</span>
-                    </div>
-                </a>
-
-                <div class="hidden lg:flex items-center gap-1.5 px-2.5 py-1 bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold rounded-full ml-1">
-                    <svg class="w-3.5 h-3.5 text-amber-600 shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                        <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-                    </svg>
-                    <span class="">VERIFIED STUDENT</span>
-                </div>
-            </div>
-
-            <!-- Clean Search Bar (Without Main Campus dropdown, as established) -->
-            <div class="flex-1 max-w-xl hidden md:block">
-                <div class="relative w-full">
-                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                        </svg>
-                    </div>
-                    <input type="text" placeholder="Search textbooks, dorm desks, course codes..." class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#13294b] focus:border-transparent transition-all">
-                </div>
-            </div>
-
-            <!-- Right Header Actions: Auth links & Cart -->
-            <div class="flex items-center gap-3 shrink-0">
-                <a href="#" class="p-2 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition-colors" title="Saved Items">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
-                    </svg>
-                </a>
-
-                <a href="#" class="relative p-2 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition-colors mr-1" title="Shopping Cart">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
-                    </svg>
-                    <span class="absolute top-1 right-1 bg-amber-500 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">3</span>
-                </a>
-
-                <div class="h-6 w-px bg-slate-200 mx-1 hidden sm:block"></div>
-
-                <a href="#" class="text-sm font-semibold text-slate-700 hover:text-[#13294b] px-3 py-2 rounded-lg hover:bg-slate-100 transition-colors">
-                    Log In
-                </a>
-
-                <a href="#" class="bg-[#13294b] hover:bg-[#0b1d38] text-white text-sm font-semibold px-4 py-2 rounded-xl transition-all shadow-sm flex items-center gap-1.5 ring-2 ring-[#13294b]/20">
-                    <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
-                    </svg>
-                    <span class="">Register</span>
-                </a>
-            </div>
-
-        </div>
-
-        <!-- Category Sub-Nav Bar -->
-        <div class="bg-white border-t border-slate-100">
-            <div class="max-w-7xl mx-auto px-4 sm:px-8 flex items-center gap-2 overflow-x-auto py-2 text-sm font-medium text-slate-600">
-                <a href="#" class="px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 whitespace-nowrap transition-colors">Home</a>
-                <a href="#" class="px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 whitespace-nowrap transition-colors">Browse Marketplace</a>
-                <a href="#" class="px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 whitespace-nowrap transition-colors">Textbooks &amp; Notes</a>
-                <a href="#" class="px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 whitespace-nowrap transition-colors">Dorm &amp; Tech</a>
-                <a href="#" class="px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 whitespace-nowrap transition-colors">Sell / Admin</a>
-            </div>
-        </div>
+        <nav class="actions">
+            <a asp-page="/Login/Index">Log In</a>
+            <a class="button small" asp-page="/Register/Index">＋ Register</a>
+        </nav>
     </header>
 
-    <!-- Main Registration Form Container -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-10 flex flex-col items-center justify-center">
+    <nav class="categories">
+        <a href="/">Home</a>
+    </nav>
 
-        <div class="w-full max-w-2xl">
+    <main>
+        <section class="card">
+            <div class="card-header">
+                <div class="book-icon">▤</div>
+                <h1>Create Student Account</h1>
+                <p>
+                    Join the verified peer network to trade textbooks, campus gear,
+                    and dorm furniture safely on campus.
+                </p>
+            </div>
 
-            <!-- Card Container with clean academic aesthetic -->
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden">
+            <form class="form" method="post">
+                <div asp-validation-summary="All" class="form-error"></div>
 
-                <!-- Header Banner on Card -->
-                <div class="bg-[#13294b] p-6 sm:p-8 text-white text-center relative overflow-hidden">
-                    <!-- Subtle decorative graphic circle -->
-                    <div class="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-blue-500/10 pointer-events-none"></div>
-                    <div class="absolute -bottom-10 -left-10 w-32 h-32 rounded-full bg-amber-500/10 pointer-events-none"></div>
-
-                    <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-white/10 border border-white/20 text-amber-400 mb-3 shadow-sm">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
-                        </svg>
+                <!-- PRIMARY ROLE -->
+                <div class="role-box">
+                    <div class="field-heading">
+                        <label for="account-role">Primary Account Role *</label>
+                        <span>Select how you'll participate</span>
                     </div>
 
-                    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">Create Student Account</h1>
-                    <p class="text-sm text-slate-300 mt-2 max-w-md mx-auto">
-                        Join the verified peer network to trade textbooks, campus gear, and dorm furniture safely on campus.
+                    <select id="account-role" name="Role" required>
+                        <option value="" disabled selected>-- Select Your Role --</option>
+                        <option value="buyer">Buyer</option>
+                        <option value="seller">Seller</option>
+                    </select>
+
+                    <p class="hint">
+                        <strong>Buyer</strong> accounts have checkout and campus pickup
+                        privileges. <strong>Seller</strong> accounts gain listing tools.
                     </p>
-
-                    <div class="mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/30 text-amber-300 text-xs font-semibold">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                        </svg>
-                        <span class="">Active collegiate .edu email address required</span>
-                    </div>
                 </div>
 
-                <!-- Registration Form Body -->
-                <form method="post" class="p-6 sm:p-10 space-y-6">
-                    <div asp-validation-summary="All" class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm mb-4"></div>
+                <!-- NAME -->
+                <div class="two-columns">
+                    <label>
+                        First Name *
+                        <input id="first-name" name="FirstName" type="text"
+                               placeholder="Alex" required>
+                    </label>
 
-                    <!-- PRIMARY ROLE DROPDOWN FIELD (As instructed: [Buyer] [Seller]) -->
-                    <div class="bg-blue-50/60 border border-blue-200 rounded-xl p-4 sm:p-5">
-                        <div class="flex items-center justify-between mb-2">
-                            <label for="account-role" class="text-sm font-bold text-[#13294b] flex items-center gap-2">
-                                <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
-                                </svg>
-                                <span class="">Primary Account Role</span>
-                                <span class="text-red-500 font-bold">*</span>
-                            </label>
-                            <span class="text-xs font-medium text-slate-500">Select how you'll participate</span>
-                        </div>
-
-                        <div class="relative">
-                            <select id="account-role" name="Role" required
-                                    class="w-full appearance-none bg-white border-2 border-blue-300 text-slate-900 text-base font-semibold rounded-xl pl-4 pr-10 py-3 focus:outline-none focus:ring-2 focus:ring-[#13294b] focus:border-[#13294b] transition-all shadow-sm">
-                                <option value="" disabled selected>-- Select Your Role --</option>
-                                <option value="buyer">Buyer (Shop course textbooks, dorm essentials, &amp; student tech)</option>
-                                <option value="seller">Seller (List textbooks, sell dorm items, &amp; manage listings)</option>
-                            </select>
-                            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-[#13294b]">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                                </svg>
-                            </div>
-                        </div>
-
-                        <!-- Context Hint for the Selected Role -->
-                        <div class="mt-3 flex items-start gap-2 text-xs text-slate-600 bg-white/80 p-2.5 rounded-lg border border-blue-100">
-                            <svg class="w-4 h-4 text-blue-700 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                            </svg>
-                            <p class="">
-                                <strong>Buyer</strong> accounts have immediate checkout &amp; campus pickup reservation privileges. <strong>Seller</strong> accounts gain listing management tools and campus escrow payouts.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Personal Information Grid -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label for="first-name" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">First Name <span class="text-red-500">*</span></label>
-                            <input type="text" id="first-name" name="FirstName" required >
-                        </div>
-                        <div>
-                            <label for="last-name" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Last Name <span class="text-red-500">*</span></label>
-                            <input type="text" id="last-name" name="LastName" placeholder="Morgan" required>
-                        </div>
-                    </div>
-
-                    <!-- University .edu Email Field -->
-                    <div>
-                        <div class="flex items-center justify-between mb-1.5">
-                            <label for="edu-email" class="block text-xs font-bold uppercase tracking-wider text-slate-700">University .edu Email <span class="text-red-500">*</span></label>
-                            <span class="text-[11px] text-amber-700 font-medium">Must end in .edu</span>
-                        </div>
-                        <div class="relative">
-                            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"></path>
-                                </svg>
-                            </div>
-                            <input type="email" id="edu-email" name="Email" required>
-                            <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
-                                <span class="text-xs font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800">.EDU</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Student ID / Major / Year Grid -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label for="campus-id" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Student ID # <span class="text-slate-400 font-normal">(Optional)</span></label>
-                            <input type="text" id="campus-id" name="CampusId" placeholder="e.g. ST10435696">
-                        </div>
-                        <div>
-                            <label for="grad-year" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Expected Graduation <span class="text-red-500">*</span></label>
-                            <select id="grad-year" name="GradYear" class="...">
-                                <option value="2025">Class of 2025 (Senior)</option>
-                                <option value="2026" selected>Class of 2026 (Junior)</option>
-                                <option value="2027">Class of 2027 (Sophomore)</option>
-                                <option value="2028">Class of 2028 (Freshman)</option>
-                                <option value="grad">Graduate / Ph.D. Candidate</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <!-- Password & Confirm Password -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label for="password" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Password <span class="text-red-500">*</span></label>
-                            <div class="relative">
-                                <input type="password" id="password" name="Password" required>
-                            </div>
-                        </div>
-                        <div>
-                            <label for="confirm-password" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Confirm Password <span class="text-red-500">*</span></label>
-                            <div class="relative">
-                                <input type="password" id="confirm-password" name="ConfirmPassword" required>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Verification Checkbox & Student Code of Conduct -->
-                    <div class="space-y-3 pt-2">
-                        <label class="flex items-start gap-3 cursor-pointer">
-                            <input type="checkbox" required="" checked="" class="mt-1 w-4 h-4 text-[#13294b] border-slate-300 rounded focus:ring-[#13294b]">
-                            <span class="text-xs text-slate-600 leading-relaxed">
-                                I certify that I am an actively enrolled student with legitimate access to the university email address provided. I agree to abide by the <a href="#" class="text-[#13294b] underline font-semibold">Student Marketplace Honor Code</a> for safe on-campus handoffs.
-                            </span>
-                        </label>
-
-                        <label class="flex items-start gap-3 cursor-pointer">
-                            <input type="checkbox" checked="" class="mt-1 w-4 h-4 text-[#13294b] border-slate-300 rounded focus:ring-[#13294b]">
-                            <span class="text-xs text-slate-600 leading-relaxed">
-                                Notify me when textbooks and equipment matching my enrolled courses are listed on campus.
-                            </span>
-                        </label>
-                    </div>
-
-                    <!-- Submit Action Button -->
-                    <div class="pt-3">
-                        <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-[#13294b] hover:bg-[#0b1d38] text-white font-bold text-base shadow-lg shadow-blue-950/20 hover:shadow-xl transition-all flex items-center justify-center gap-2">
-                            <span class="">Complete Registration</span>
-                            <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-                            </svg>
-                        </button>
-                    </div>
-
-                    <!-- Alternate Sign-in link -->
-                    <div class="text-center pt-2 border-t border-slate-100">
-                        <p class="text-sm text-slate-600">
-                            Already have a student account?
-                            <a href="#" class="font-bold text-[#13294b] hover:underline ml-1">Log In here</a>
-                        </p>
-                    </div>
-
-                </form>
-
-            </div>
-
-            <!-- Campus Guarantee Trust Badges below Card -->
-            <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
-                <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm flex flex-col items-center">
-                    <div class="w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mb-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                        </svg>
-                    </div>
-                    <h4 class="text-xs font-bold text-slate-900">100% .edu Verified</h4>
-                    <p class="text-[11px] text-slate-500 mt-0.5">Only active university peers</p>
+                    <label>
+                        Last Name *
+                        <input id="last-name" name="LastName" type="text"
+                               placeholder="Morgan" required>
+                    </label>
                 </div>
 
-                <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm flex flex-col items-center">
-                    <div class="w-8 h-8 rounded-full bg-blue-50 text-[#13294b] flex items-center justify-center mb-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                        </svg>
-                    </div>
-                    <h4 class="text-xs font-bold text-slate-900">Campus Pickup Spots</h4>
-                    <p class="text-[11px] text-slate-500 mt-0.5">Official library &amp; union handoffs</p>
+                <!-- EMAIL -->
+                <label>
+                    University Email *
+                    <input id="edu-email" name="Email" type="email"
+                           placeholder="student.name@@rcconnect.edu.za" required>
+                </label>
+
+                <div class="two-columns">
+                    <label>
+                        Student ID # (Optional)
+                        <input id="campus-id" name="CampusId" type="text"
+                               placeholder="e.g. ST10435696">
+                    </label>
+
+                    <label>
+                        Expected Graduation (Optional)
+                        <select id="grad-year" name="GradYear">
+                            <option value="">-- Select Year --</option>
+                            <option value="2025">Class of 2025 (Senior)</option>
+                            <option value="2026">Class of 2026 (Junior)</option>
+                            <option value="2027">Class of 2027 (Sophomore)</option>
+                            <option value="2028">Class of 2028 (Freshman)</option>
+                            <option value="grad">Graduate / Ph.D. Candidate</option>
+                        </select>
+                    </label>
                 </div>
 
-                <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm flex flex-col items-center">
-                    <div class="w-8 h-8 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center mb-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
-                        </svg>
-                    </div>
-                    <h4 class="text-xs font-bold text-slate-900">Escrow Protected</h4>
-                    <p class="text-[11px] text-slate-500 mt-0.5">Funds released upon inspection</p>
+                <!-- PASSWORD -->
+                <div class="two-columns">
+                    <label>
+                        Password *
+                        <input id="password" name="Password" type="password"
+                               placeholder="At least 8 characters" required>
+                    </label>
+
+                    <label>
+                        Confirm Password *
+                        <input id="confirm-password" name="ConfirmPassword" type="password"
+                               placeholder="Re-enter password" required>
+                    </label>
                 </div>
-            </div>
 
-        </div>
+                <!-- CHECKBOXES -->
+                <label class="check">
+                    <input type="checkbox" required checked>
+                    <span>
+                        I certify that I am an actively enrolled student and agree to
+                        the <a href="#">Student Marketplace Honor Code</a>.
+                    </span>
+                </label>
 
+                <label class="check">
+                    <input type="checkbox" checked>
+                    <span>Notify me when matching textbooks and equipment are listed.</span>
+                </label>
+
+                <button class="button submit" type="submit">
+                    Complete Registration →
+                </button>
+
+                <p class="login">
+                    Already have a student account?
+                    <a asp-page="/Login/Index">Log In here</a>
+                </p>
+            </form>
+        </section>
     </main>
 
-    <!-- Persistent Student Marketplace Footer -->
-    <footer class="bg-white border-t border-slate-200 mt-16 py-12 text-slate-600 text-xs">
-        <div class="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
-
-            <div class="space-y-3">
-                <div class="flex items-center gap-2">
-                    <div class="w-6 h-6 rounded-lg bg-[#13294b] text-white flex items-center justify-center text-xs font-bold">
-                        <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
-                        </svg>
-                    </div>
-                    <span class="font-bold text-sm text-[#13294b]">Student Marketplace</span>
-                </div>
-                <p class="text-slate-500 leading-relaxed text-[11px]">
-                    The verified student exchange platform. Secure trades, syllabus matching, and campus meetups engineered for mutual collegiate trust.
-                </p>
-                <div class="inline-flex items-center gap-1 text-[10px] font-semibold text-blue-900 bg-blue-50 px-2 py-0.5 rounded border border-blue-100">
-                    <svg class="w-3 h-3 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                    </svg>
-                    <span class="">.edu Domain Enforced</span>
-                </div>
-            </div>
-
-            <div>
-                <h4 class="font-bold text-slate-900 mb-3 uppercase tracking-wider text-[11px]">Campus Pickup Spots</h4>
-                <ul class="space-y-2 text-slate-500 text-[11px]">
-                    <li class="flex items-center gap-1.5"><span class="text-amber-500">📍</span> Student Union Lounge (South Desk)</li>
-                    <li class="flex items-center gap-1.5"><span class="text-amber-500">📍</span> Undergraduate Library 1st Floor</li>
-                    <li class="flex items-center gap-1.5"><span class="text-amber-500">📍</span> Engineering Quad Cyber Cafe</li>
-                    <li class="flex items-center gap-1.5"><span class="text-amber-500">📍</span> West Quad Dorm Activity Center</li>
-                </ul>
-            </div>
-
-            <div>
-                <h4 class="font-bold text-slate-900 mb-3 uppercase tracking-wider text-[11px]">Course Departments</h4>
-                <div class="grid grid-cols-2 gap-2 text-[11px]">
-                    <span class="bg-slate-100 px-2 py-1 rounded text-slate-700 font-medium">CS / ENGR</span>
-                    <span class="bg-slate-100 px-2 py-1 rounded text-slate-700 font-medium">CHEM / BIO</span>
-                    <span class="bg-slate-100 px-2 py-1 rounded text-slate-700 font-medium">ECON / BUS</span>
-                    <span class="bg-slate-100 px-2 py-1 rounded text-slate-700 font-medium">HUM / ARTS</span>
-                </div>
-            </div>
-
-            <div>
-                <h4 class="font-bold text-slate-900 mb-3 uppercase tracking-wider text-[11px]">Student Guarantee &amp; Help</h4>
-                <ul class="space-y-1.5 text-slate-500 text-[11px]">
-                    <li class="flex items-center gap-1"><span class="text-emerald-500">✓</span> Zero-Risk In-Person Handshakes</li>
-                    <li class="flex items-center gap-1"><span class="text-emerald-500">✓</span> Funds Escrowed Until Confirmation</li>
-                    <li class="flex items-center gap-1"><span class="text-emerald-500">✓</span> Student Ombudsman &amp; Dispute</li>
-                    <li class="flex items-center gap-1"><span class="text-emerald-500">✓</span> 24/7 Campus Support Desk</li>
-                </ul>
-            </div>
-
-        </div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-8 mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-400 text-[11px]">
-            <p class="">© 2025 Student Marketplace, Inc. Operated by and for university students.</p>
-            <div class="flex gap-6">
-                <a href="#" class="hover:text-slate-600 transition-colors">Honor Code &amp; Terms</a>
-                <a href="#" class="hover:text-slate-600 transition-colors">Safety Guidelines</a>
-                <a href="#" class="hover:text-slate-600 transition-colors">Contact Helpdesk</a>
-            </div>
-        </div>
+    <footer>
+        <strong>Student Marketplace</strong>
+        <p>The verified student exchange platform for secure campus trades.</p>
+        <small>© 2026 Student Marketplace, Inc.</small>
     </footer>
-
-
-
-
-
-</body></html>
+</body>
+</html>

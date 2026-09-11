@@ -1,0 +1,196 @@
+﻿@page
+@model the_student_marketplace.Pages.Buyer_Pages.Report.IndexModel
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Submit Report - Student Marketplace</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700&display=swap"
+          rel="stylesheet" />
+
+    <link rel="stylesheet"
+          href="~/css/report.css"
+          asp-append-version="true" />
+</head>
+
+<body>
+    <header class="brand-header">
+        <a href="#" class="brand">
+            <span class="brand-icon material-symbols-outlined">
+                account_balance
+            </span>
+
+            <span class="brand-content">
+                <strong>Student Marketplace</strong>
+                <small>Collegiate Peer Exchange</small>
+            </span>
+        </a>
+
+        <a href="#" class="back-link">
+            <span class="material-symbols-outlined">arrow_back</span>
+            Back to Marketplace
+        </a>
+    </header>
+
+    <main class="report-card">
+        <div class="report-header">
+            <div class="report-title">
+                <span class="report-icon material-symbols-outlined">
+                    report
+                </span>
+
+                <div>
+                    <span class="eyebrow">Student Safety &amp; Mediation</span>
+                    <h1>Submit Report</h1>
+                </div>
+            </div>
+
+            <a href="#"
+               class="close-button"
+               aria-label="Close report page">
+                <span class="material-symbols-outlined">close</span>
+            </a>
+        </div>
+
+        <form id="reportForm" class="report-form">
+            <div class="form-field">
+                <label for="reportType">
+                    Type of Report
+                    <span>*</span>
+                </label>
+
+                <div class="select-wrapper">
+                    <select id="reportType" name="reportType" required>
+                        <option value="item-not-as-described">
+                            Item not as described
+                            (misleading photos or edition)
+                        </option>
+
+                        <option value="seller-no-show">
+                            Seller no-show at designated safe campus meetup
+                        </option>
+
+                        <option value="counterfeit-device">
+                            Counterfeit or non-working electronic device
+                        </option>
+
+                        <option value="fraudulent-payment">
+                            Suspicious non-.edu or fraudulent payment solicitation
+                        </option>
+
+                        <option value="other-violation">
+                            Other collegiate violation
+                        </option>
+                    </select>
+
+                    <span class="material-symbols-outlined select-icon">
+                        expand_more
+                    </span>
+                </div>
+            </div>
+
+            <div class="form-field">
+                <div class="label-row">
+                    <label for="reportDescription">
+                        Detailed Report Description
+                        <span>*</span>
+                    </label>
+
+                    <span id="characterCount">0 / 1000</span>
+                </div>
+
+                <textarea id="reportDescription"
+                          name="reportDescription"
+                          rows="6"
+                          maxlength="1000"
+                          required
+                          placeholder="Provide course codes, meetup location, or details to help campus moderators investigate..."></textarea>
+            </div>
+
+            <div class="notice">
+                <span class="material-symbols-outlined">lock</span>
+
+                <p>
+                    Please provide factual information only. Reports are reviewed
+                    by student mediation officers under the campus honor standards.
+                </p>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" id="cancelButton" class="cancel-button">
+                    Cancel
+                </button>
+
+                <button type="submit" class="submit-button">
+                    <span class="material-symbols-outlined">send</span>
+                    Submit Report
+                </button>
+            </div>
+
+            <div id="successMessage"
+                 class="success-message"
+                 role="status">
+                <span class="material-symbols-outlined">check_circle</span>
+                <span>
+                    Your report has been submitted to the student mediation team.
+                </span>
+            </div>
+        </form>
+    </main>
+
+    <footer class="page-footer">
+        <p>
+            All reports are encrypted and routed directly to student mediation
+            officers under collegiate honor standards.
+        </p>
+
+        <div class="footer-links">
+            <a href="#">Community Guidelines</a>
+            <a href="#">Safety Standards</a>
+            <a href="#">Privacy Policy</a>
+        </div>
+    </footer>
+
+    <script>
+        const reportForm = document.getElementById("reportForm");
+        const description = document.getElementById("reportDescription");
+        const characterCount = document.getElementById("characterCount");
+        const successMessage = document.getElementById("successMessage");
+        const cancelButton = document.getElementById("cancelButton");
+
+        description.addEventListener("input", () => {
+            characterCount.textContent =
+                `${description.value.length} / 1000`;
+        });
+
+        reportForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            if (!reportForm.checkValidity()) {
+                reportForm.reportValidity();
+                return;
+            }
+
+            successMessage.classList.add("visible");
+            reportForm.reset();
+            characterCount.textContent = "0 / 1000";
+        });
+
+        cancelButton.addEventListener("click", () => {
+            reportForm.reset();
+            successMessage.classList.remove("visible");
+            characterCount.textContent = "0 / 1000";
+        });
+    </script>
+</body>
+</html>
