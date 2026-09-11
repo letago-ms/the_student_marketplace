@@ -1,4 +1,508 @@
 ﻿@page
 @model the_student_marketplace.Pages.Admin.IndexModel
-@{
-}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Admin Oversight &amp; Management - Student Marketplace</title>
+
+    <link rel="stylesheet"
+          href="~/css/admin-dashboard.css"
+          asp-append-version="true" />
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-main container">
+            <div class="brand-area">
+                <a href="#" class="brand">
+                    <span class="brand-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 2 2 7v2h20V7L12 2Zm8 9h-2v7h2v-7Zm-5 0h-2v7h2v-7Zm-5 0H8v7h2v-7Zm-5 0H3v7h2v-7ZM2 20v2h20v-2H2Z" />
+                        </svg>
+                    </span>
+
+                    <span class="brand-name">Student Marketplace</span>
+                </a>
+            </div>
+
+            <div class="global-search">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m21 21-6-6m2-5a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" />
+                </svg>
+
+                <input type="search"
+                       placeholder="Search listings, student IDs, flagged users, course codes..." />
+            </div>
+
+            <div class="header-actions">
+                <button class="alert-button"
+                        type="button"
+                        aria-label="Administrative alerts">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0 1 18 14.158V11a6.002 6.002 0 0 0-4-5.659V5a2 2 0 1 0-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 1 1-6 0v-1m6 0H9" />
+                    </svg>
+
+                    <span class="alert-indicator"></span>
+                </button>
+
+                <div class="admin-profile">
+                    <div class="admin-avatar">AD</div>
+
+                    <div class="admin-details">
+                        <strong>Julian Davis</strong>
+                        <span>Administrator Account</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="admin-navigation">
+            <a href="#" class="active">Admin Overview</a>
+            <a href="#">Complaints</a>
+            <a href="#">Browse Marketplace</a>
+        </nav>
+    </header>
+
+    <main class="admin-page container">
+        <section class="page-banner">
+            <div>
+                <span class="page-label">ADMINISTRATION PORTAL</span>
+
+                <h1>Admin Oversight &amp; Management</h1>
+
+                <p>
+                    Manage verified student accounts, moderate course listings,
+                    respond to reports, and generate official reports.
+                </p>
+            </div>
+
+            <button class="print-button" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M17 17h2a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2m2 4h6a2 2 0 0 0 2-2v-4H7v4a2 2 0 0 0 2 2Zm8-12V5a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v4h10Z" />
+                </svg>
+
+                Print Basic Reports
+            </button>
+        </section>
+
+        <section class="metrics-grid">
+            <article class="metric-card">
+                <span class="metric-label">Active Student Users</span>
+                <strong>3,420</strong>
+                <p>Verified collegiate members enrolled</p>
+            </article>
+
+            <article class="metric-card">
+                <span class="metric-label">Live Campus Listings</span>
+                <strong>854</strong>
+                <p>Course materials, dorm supplies &amp; kits</p>
+            </article>
+
+            <article class="metric-card warning">
+                <span class="metric-label">Pending Flagged Items</span>
+                <strong>7</strong>
+                <p>Items waiting for moderation review</p>
+            </article>
+
+            <article class="metric-card">
+                <span class="metric-label">Total Reports</span>
+                <strong>3</strong>
+                <p>Open student and transaction reports</p>
+            </article>
+        </section>
+
+        <div class="workspace-grid">
+            <div class="main-column">
+                <section class="admin-section">
+                    <div class="section-header">
+                        <div>
+                            <div class="heading-with-badge">
+                                <h2>Edit User &amp; Seller Verification</h2>
+                                <span class="pending-badge">2 Pending</span>
+                            </div>
+
+                            <p>
+                                Review seller applications, adjust student profile
+                                roles, revoke seller privileges, and update campus accounts.
+                            </p>
+                        </div>
+
+                        <div class="tabs">
+                            <button class="tab active" type="button">
+                                New Applications
+                                <span>2</span>
+                            </button>
+
+                            <button class="tab" type="button">
+                                Active Sellers
+                                <span>142</span>
+                            </button>
+
+                            <button class="tab" type="button">
+                                All Users
+                                <span>3,420</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="section-toolbar">
+                        <span>Displaying:</span>
+                        <strong>Pending Applications &amp; Recent Verified Sellers</strong>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Student Details &amp; Academic Profile</th>
+                                    <th>Role Requested / Status</th>
+                                    <th>Verification &amp; Performance</th>
+                                    <th class="actions-column">Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr class="pending-row">
+                                    <td>
+                                        <div class="student-details">
+                                            <span class="student-avatar amber">EC</span>
+
+                                            <div>
+                                                <strong>Emily Chen</strong>
+                                                <small>echen@uw.edu · Student ID: #99401</small>
+                                            </div>
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <span class="role-badge">Buyer → Seller</span>
+                                        <small>Applied Today, 2 hrs ago</small>
+                                    </td>
+
+                                    <td>
+                                        <span class="status pending">
+                                            <i></i>
+                                            Pending Review
+                                        </span>
+
+                                        <small>Gov ID + .edu Match verified</small>
+                                        <small>0 Active Listings (Awaiting Approval)</small>
+                                    </td>
+
+                                    <td class="row-actions">
+                                        <button class="approve-button" type="button">
+                                            Approve
+                                        </button>
+
+                                        <button class="reject-button" type="button">
+                                            Reject
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <tr class="pending-row">
+                                    <td>
+                                        <div class="student-details">
+                                            <span class="student-avatar amber">JL</span>
+
+                                            <div>
+                                                <strong>Jordan Lee</strong>
+                                                <small>jlee@uw.edu · Student ID: #77102</small>
+                                            </div>
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <span class="role-badge">Buyer → Seller</span>
+                                        <small>Applied Yesterday</small>
+                                    </td>
+
+                                    <td>
+                                        <span class="status pending">
+                                            <i></i>
+                                            Pending Review
+                                        </span>
+
+                                        <small>Campus Residence Verified</small>
+                                        <small>0 Active Listings</small>
+                                    </td>
+
+                                    <td class="row-actions">
+                                        <button class="approve-button" type="button">
+                                            Approve
+                                        </button>
+
+                                        <button class="reject-button" type="button">
+                                            Reject
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <div class="student-details">
+                                            <span class="student-avatar">SM</span>
+
+                                            <div>
+                                                <strong>Sarah K. Miller</strong>
+                                                <small>smiller@uw.edu · Student ID: #98342</small>
+                                            </div>
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <strong class="plain-status">Verified Seller</strong>
+                                        <small>Approved Dec 2024</small>
+                                    </td>
+
+                                    <td>
+                                        <span class="status approved">
+                                            <i></i>
+                                            4.9 Star Rating (18 Trades)
+                                        </span>
+
+                                        <small>4 Active Listings</small>
+                                    </td>
+
+                                    <td class="row-actions">
+                                        <button class="remove-button" type="button">
+                                            Remove Seller
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <div class="student-details">
+                                            <span class="student-avatar">BT</span>
+
+                                            <div>
+                                                <strong>Brian Thorne</strong>
+                                                <small>bthorne@uw.edu · Student ID: #44910</small>
+                                            </div>
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <strong class="plain-status">Verified Seller</strong>
+                                        <small>Approved Jan 2025</small>
+                                    </td>
+
+                                    <td>
+                                        <span class="status approved">
+                                            <i></i>
+                                            5.0 Star Rating (8 Trades)
+                                        </span>
+
+                                        <small>2 Active Listings</small>
+                                    </td>
+
+                                    <td class="row-actions">
+                                        <button class="remove-button" type="button">
+                                            Remove Seller
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="admin-section">
+                    <div class="section-header">
+                        <div>
+                            <h2>Edit Listings &amp; Catalog Control</h2>
+
+                            <p>
+                                Inspect live listings and remove non-compliant seller listings.
+                            </p>
+                        </div>
+
+                        <div class="tabs">
+                            <button class="tab active" type="button">
+                                All Listings
+                                <span>128</span>
+                            </button>
+
+                            <button class="tab" type="button">
+                                Active
+                                <span>125</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="listing-moderation-list">
+                        <article class="moderation-item">
+                            <div class="moderation-info">
+                                <div class="book-placeholder">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                                    </svg>
+                                </div>
+
+                                <div>
+                                    <div class="moderation-title">
+                                        <h3>Campbell Biology 12th Edition</h3>
+                                        <strong>$45.00</strong>
+                                    </div>
+
+                                    <p>
+                                        Seller: Marcus L. (marcus92@uw.edu) ·
+                                        Category: Course Textbooks · Condition: Good
+                                    </p>
+                                </div>
+                            </div>
+
+                            <button class="remove-listing-button" type="button">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M19 7 18.133 19.142A2 2 0 0 1 16.138 21H7.862a2 2 0 0 1-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v3M4 7h16" />
+                                </svg>
+                                Remove Listing
+                            </button>
+                        </article>
+
+                        <article class="moderation-item">
+                            <div class="moderation-info">
+                                <div class="book-placeholder">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                                    </svg>
+                                </div>
+
+                                <div>
+                                    <div class="moderation-title">
+                                        <h3>TI-84 Plus CE Graphing Calculator</h3>
+                                        <strong>$75.00</strong>
+                                    </div>
+
+                                    <p>
+                                        Seller: Sarah K. Miller · Category: Calculators
+                                        &amp; Tech · Condition: Used
+                                    </p>
+                                </div>
+                            </div>
+
+                            <button class="remove-listing-button" type="button">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M19 7 18.133 19.142A2 2 0 0 1 16.138 21H7.862a2 2 0 0 1-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v3M4 7h16" />
+                                </svg>
+                                Remove Listing
+                            </button>
+                        </article>
+                    </div>
+                </section>
+            </div>
+
+            <aside class="right-column">
+                <section class="side-panel">
+                    <div class="side-panel-header">
+                        <h2>Reports Queue</h2>
+                        <span class="queue-count">3 Open</span>
+                    </div>
+
+                    <div class="report-item">
+                        <div class="report-icon red">!</div>
+
+                        <div>
+                            <strong>Item not as described</strong>
+                            <p>Campbell Biology 12th Edition</p>
+                            <small>Reported 24 minutes ago</small>
+                        </div>
+                    </div>
+
+                    <div class="report-item">
+                        <div class="report-icon amber">!</div>
+
+                        <div>
+                            <strong>Seller no-show</strong>
+                            <p>Central Library Meetup</p>
+                            <small>Reported 2 hours ago</small>
+                        </div>
+                    </div>
+
+                    <div class="report-item">
+                        <div class="report-icon blue">!</div>
+
+                        <div>
+                            <strong>Payment concern</strong>
+                            <p>Unverified payment request</p>
+                            <small>Reported yesterday</small>
+                        </div>
+                    </div>
+
+                    <button class="view-all-button" type="button">
+                        View All Reports
+                    </button>
+                </section>
+
+                <section class="side-panel">
+                    <div class="side-panel-header">
+                        <h2>Administrative Activity</h2>
+                    </div>
+
+                    <div class="activity-item">
+                        <span class="activity-dot green"></span>
+                        <div>
+                            <strong>Seller application approved</strong>
+                            <small>Today, 10:42 AM</small>
+                        </div>
+                    </div>
+
+                    <div class="activity-item">
+                        <span class="activity-dot blue"></span>
+                        <div>
+                            <strong>Listing removed from catalog</strong>
+                            <small>Yesterday, 4:18 PM</small>
+                        </div>
+                    </div>
+
+                    <div class="activity-item">
+                        <span class="activity-dot amber"></span>
+                        <div>
+                            <strong>Report assigned to mediation</strong>
+                            <small>Yesterday, 1:05 PM</small>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="security-panel">
+                    <div class="security-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                        </svg>
+                    </div>
+
+                    <div>
+                        <h2>Admin Audit Active</h2>
+                        <p>
+                            All administrative actions are logged for campus
+                            safety and compliance.
+                        </p>
+                    </div>
+                </section>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div>
+                <strong>Student Marketplace</strong>
+                <p>
+                    Administrative oversight for a trusted collegiate exchange.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <a href="#">Admin Policies</a>
+                <a href="#">Campus Safety</a>
+                <a href="#">Audit Standards</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
