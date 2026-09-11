@@ -1,4 +1,4 @@
-﻿@page 
+﻿@page
 @model the_student_marketplace.Pages.Buyer_Pages.Opening_Page.IndexModel
 
 <!DOCTYPE html>
@@ -66,17 +66,22 @@
                         shopping_bag
                     </span>
 
-                    <span id="navCartBadge" class="cart-badge">2</span>
+                    <span id="navCartBadge" class="cart-badge">0</span>
                 </a>
 
                 <div class="profile">
-                    <div class="avatar">JD</div>
+                    <div class="avatar">@Model.BuyerInitials</div>
 
                     <div class="profile-details">
-                        <strong>Julian Davis</strong>
+                        <strong>@Model.BuyerName</strong>
                         <span>Buyer Account</span>
                     </div>
                 </div>
+
+                <a asp-page="/Login/Index" asp-page-handler="Logout"
+                   style="margin-left:1rem;padding:0.5rem 0.9rem;border-radius:0.5rem;font-size:0.85rem;font-weight:600;color:#13294b;border:1px solid #cbd5e1;text-decoration:none;">
+                    Log Out
+                </a>
             </div>
         </div>
 
@@ -154,6 +159,14 @@
                                checked />
                         <span>Sweets</span>
                     </label>
+
+                    <label class="checkbox-row">
+                        <input class="category-filter"
+                               type="checkbox"
+                               value="other"
+                               checked />
+                        <span>Other</span>
+                    </label>
                 </div>
 
                 <div class="filter-group price-filter">
@@ -165,14 +178,14 @@
                     <input id="priceRange"
                            type="range"
                            min="10"
-                           max="250"
+                           max="500"
                            value="200"
                            step="5" />
 
                     <div class="range-labels">
                         <span>$10</span>
-                        <span>$125</span>
-                        <span>$250+</span>
+                        <span>$250</span>
+                        <span>$500+</span>
                     </div>
                 </div>
 
@@ -233,7 +246,7 @@
                 <div class="results-bar">
                     <span>
                         Showing
-                        <strong id="listingsCount">4 verified listings</strong>
+                        <strong id="listingsCount">@Model.Listings.Count verified listings</strong>
                     </span>
 
                     <span class="sort-label">
@@ -242,213 +255,72 @@
                 </div>
 
                 <div id="listingsContainer" class="listing-list">
-                    <article class="listing-card"
-                             data-category="tech"
-                             data-price="75"
-                             data-title="TI-84 Plus CE Graphing Calculator"
-                             data-seller="Sarah K">
-
-                        <div class="listing-image">
-                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCT5pjCh2obycnzqzXLaMHcZimHs69jC8ZrDH1Y66Ryzg9Eg0hpAYhVUd96hc_RuuUkrCEN93mRxLrqxLx5Q9-EJwXwwTswXJKRC96qOWoBMWtq9EuCUSOBkTBnvDB5fh2tIsqnZKTZ40C_Ljh5VW6jKLvIsp1U69lx8nQNebwnTo324zQtd89sn_IGvYc_OvWdAYKoUcqsjyPs6WA9ZLG_BpoWogEtpxoxWybzMzqskhvcTrJ5mVn7ZA"
-                                 alt="TI-84 Plus CE Graphing Calculator" />
-
-                            <span class="listing-tag">CALCULATOR</span>
+                    @if (Model.Listings.Count == 0)
+                    {
+                        <div class="listing-card" style="padding:2rem;text-align:center;color:#64748b;">
+                            <p>No listings available right now.</p>
+                            <p style="margin-top:0.5rem;">Check back soon — new items are added daily.</p>
                         </div>
+                    }
+                    else
+                    {
+                        @foreach (var listing in Model.Listings)
+                        {
+                            <article class="listing-card"
+                                     data-category="@listing.FilterCategory"
+                                     data-price="@listing.Price"
+                                     data-title="@listing.Title"
+                                     data-seller="@listing.HandoffSpot">
 
-                        <div class="listing-content">
-                            <div>
-                                <div class="listing-title-row">
-                                    <h3>TI-84 Plus CE Graphing Calculator</h3>
-                                    <strong>$75</strong>
+                                <div class="listing-image">
+                                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCT5pjCh2obycnzqzXLaMHcZimHs69jC8ZrDH1Y66Ryzg9Eg0hpAYhVUd96hc_RuuUkrCEN93mRxLrqxLx5Q9-EJwXwwTswXJKRC96qOWoBMWtq9EuCUSOBkTBnvDB5fh2tIsqnZKTZ40C_Ljh5VW6jKLvIsp1U69lx8nQNebwnTo324zQtd89sn_IGvYc_OvWdAYKoUcqsjyPs6WA9ZLG_BpoWogEtpxoxWybzMzqskhvcTrJ5mVn7ZA"
+                                         alt="@listing.Title" />
+
+                                    <span class="listing-tag">@listing.Category</span>
                                 </div>
 
-                                <p>
-                                    Includes original charging cable and slip cover.
-                                    Used one quarter and preloaded with math apps.
-                                </p>
+                                <div class="listing-content">
+                                    <div>
+                                        <div class="listing-title-row">
+                                            <h3>@listing.Title</h3>
+                                            <strong>$@listing.Price.ToString("0.00")</strong>
+                                        </div>
 
-                                <span class="listing-meta">
-                                    <span class="material-symbols-outlined">person</span>
-                                    Sarah K. · Verified Senior
-                                </span>
-                            </div>
+                                        <p>@listing.Description</p>
 
-                            <div class="listing-actions">
-                                <button class="report-item-btn"
-                                        type="button"
-                                        data-title="TI-84 Plus CE Graphing Calculator">
-                                    <span class="material-symbols-outlined">flag</span>
-                                    Report Listing
-                                </button>
+                                        <span class="listing-meta">
+                                            <span class="material-symbols-outlined">location_on</span>
+                                            @listing.HandoffSpot · @listing.Condition
+                                        </span>
+                                    </div>
 
-                                <button class="add-to-cart-btn"
-                                        type="button"
-                                        data-title="TI-84 Plus CE Graphing Calculator"
-                                        data-price="75">
-                                    <span class="material-symbols-outlined">
-                                        add_shopping_cart
-                                    </span>
-                                    Add to Cart
-                                </button>
-                            </div>
-                        </div>
-                    </article>
+                                    <div class="listing-actions">
+                                        <a class="view-details-btn"
+                                           href="/Product_Details?id=@listing.Id"
+                                           style="text-decoration:none;padding:0.5rem 1rem;border-radius:0.5rem;background:#13294b;color:#fff;font-weight:600;display:inline-flex;align-items:center;gap:0.4rem;">
+                                            <span class="material-symbols-outlined" style="font-size:18px;">visibility</span>
+                                            View Details
+                                        </a>
 
-                    <article class="listing-card"
-                             data-category="textbook"
-                             data-price="45"
-                             data-title="Campbell Biology 12th Edition"
-                             data-seller="Marcus L">
+                                        <a class="report-btn"
+                                           href="/Buyer_Pages/Report?id=@listing.Id"
+                                           style="text-decoration:none;padding:0.5rem 0.9rem;border-radius:0.5rem;border:1px solid #cbd5e1;color:#64748b;font-weight:600;display:inline-flex;align-items:center;gap:0.4rem;">
+                                            <span class="material-symbols-outlined" style="font-size:18px;">flag</span>
+                                            Report
+                                        </a>
 
-                        <div class="listing-image">
-                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6AYRxRPXqrUPOR-iBnw_W1MC6ANJ4YZ32U3Ti9oA_0XQDVgd6_B15EBqKSgHZafOjJJ4nkMtBVflWzZ52qsEzAFwvaVumZ9yJ15je-Xd-hUM-t-79SxPVo84ZYeMkEEO7yeiYkG37jq85VrUKf1hG39Ph9T4CTq2P5opRbTwyRNn3-LY8c3g0V5XOidHqhcENI8liz8sZXzjCX-KPq5yPYe9ULtrzsUwqcve49zIr9p9MZMEs8RHxBA"
-                                 alt="Campbell Biology textbook" />
-
-                            <span class="listing-tag">BIOL 180</span>
-                        </div>
-
-                        <div class="listing-content">
-                            <div>
-                                <div class="listing-title-row">
-                                    <h3>Campbell Biology 12th Edition</h3>
-                                    <strong>$45</strong>
+                                        <button class="add-to-cart-btn"
+                                                type="button"
+                                                data-title="@listing.Title"
+                                                data-price="@listing.Price">
+                                            <span class="material-symbols-outlined">add_shopping_cart</span>
+                                            Add to Cart
+                                        </button>
+                                    </div>
                                 </div>
-
-                                <p>
-                                    Clean pages with neat yellow highlighting on
-                                    Chapters 4–12. Firm binding with no tears.
-                                </p>
-
-                                <span class="listing-meta">
-                                    <span class="material-symbols-outlined">person</span>
-                                    Marcus L. · Biology Sophomore
-                                </span>
-                            </div>
-
-                            <div class="listing-actions">
-                                <button class="report-item-btn"
-                                        type="button"
-                                        data-title="Campbell Biology 12th Edition">
-                                    <span class="material-symbols-outlined">flag</span>
-                                    Report Listing
-                                </button>
-
-                                <button class="add-to-cart-btn"
-                                        type="button"
-                                        data-title="Campbell Biology 12th Edition"
-                                        data-price="45">
-                                    <span class="material-symbols-outlined">
-                                        add_shopping_cart
-                                    </span>
-                                    Add to Cart
-                                </button>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="listing-card"
-                             data-category="snacks"
-                             data-price="15"
-                             data-title="Finals Week Sugar Rush Snack and Candy Care Pack"
-                             data-seller="Amara J">
-
-                        <div class="listing-image">
-                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrcZYxF6sM_mBBbKpIRBuTAQ3jpfO6sRNxIFvZtuQjbsOQqzaiXgGEXDuemoWOadE3QuDIhECW2u0EqR27UBYaKnbrw3vc8z3Ol6PC54w0vJ6lSFPNUiJHHRVKN6s3zeIgyfvCqHl_wnM4bjlG5JYJFJFMxV5LV_WOscQn4E2SU2trSNIY-GmT2p3tcgNrzFjM1SdXKIgmNoV5Oprnp9aXPAtpjjvhcAGrEr_aVNT_nsNgn1YXd6ArWg"
-                                 alt="Snack and candy care pack" />
-
-                            <span class="listing-tag">SNACKS</span>
-                        </div>
-
-                        <div class="listing-content">
-                            <div>
-                                <div class="listing-title-row">
-                                    <h3>Finals Week Sugar Rush Snack &amp; Candy Care Pack</h3>
-                                    <strong>$15</strong>
-                                </div>
-
-                                <p>
-                                    Brand-new unopened care pack with Sour Patch,
-                                    Hi-Chew, chocolate wafers, and Pocky sticks.
-                                </p>
-
-                                <span class="listing-meta">
-                                    <span class="material-symbols-outlined">person</span>
-                                    Amara J. · Verified Student
-                                </span>
-                            </div>
-
-                            <div class="listing-actions">
-                                <button class="report-item-btn"
-                                        type="button"
-                                        data-title="Finals Week Sugar Rush Snack and Candy Care Pack">
-                                    <span class="material-symbols-outlined">flag</span>
-                                    Report Listing
-                                </button>
-
-                                <button class="add-to-cart-btn"
-                                        type="button"
-                                        data-title="Finals Week Sugar Rush Snack and Candy Care Pack"
-                                        data-price="15">
-                                    <span class="material-symbols-outlined">
-                                        add_shopping_cart
-                                    </span>
-                                    Add to Cart
-                                </button>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="listing-card"
-                             data-category="textbook"
-                             data-price="25"
-                             data-title="Organic Chemistry 2nd Lang I and II"
-                             data-seller="Brian T">
-
-                        <div class="listing-image">
-                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrcZYxF6sM_mBBbKpIRBuTAQ3jpfO6sRNxIFvZtuQjbsOQqzaiXgGEXDuemoWOadE3QuDIhECW2u0EqR27UBYaKnbrw3vc8z3Ol6PC54w0vJ6lSFPNUiJHHRVKN6s3zeIgyfvCqHl_wnM4bjlG5JYJFJFMxV5LV_WOscQn4E2SU2trSNIY-GmT2p3tcgNrzFjM1SdXKIgmNoV5Oprnp9aXPAtpjjvhcAGrEr_aVNT_nsNgn1YXd6ArWg"
-                                 alt="Organic Chemistry books" />
-
-                            <span class="listing-tag">CHEM 237</span>
-                        </div>
-
-                        <div class="listing-content">
-                            <div>
-                                <div class="listing-title-row">
-                                    <h3>Organic Chemistry 2nd Lang I &amp; II</h3>
-                                    <strong>$25</strong>
-                                </div>
-
-                                <p>
-                                    Both semesters bundled with clear reaction
-                                    summaries and no writing inside.
-                                </p>
-
-                                <span class="listing-meta">
-                                    <span class="material-symbols-outlined">person</span>
-                                    Brian T. · Pre-Med
-                                </span>
-                            </div>
-
-                            <div class="listing-actions">
-                                <button class="report-item-btn"
-                                        type="button"
-                                        data-title="Organic Chemistry 2nd Lang I and II">
-                                    <span class="material-symbols-outlined">flag</span>
-                                    Report Listing
-                                </button>
-
-                                <button class="add-to-cart-btn"
-                                        type="button"
-                                        data-title="Organic Chemistry 2nd Lang I and II"
-                                        data-price="25">
-                                    <span class="material-symbols-outlined">
-                                        add_shopping_cart
-                                    </span>
-                                    Add to Cart
-                                </button>
-                            </div>
-                        </div>
-                    </article>
+                            </article>
+                        }
+                    }
                 </div>
             </section>
 
@@ -460,38 +332,12 @@
                     </div>
 
                     <span id="cartItemCountLabel" class="item-count">
-                        2 Items
+                        0 Items
                     </span>
                 </div>
 
                 <div id="cartItemsList" class="cart-items">
-                    <div class="cart-row" data-price="75">
-                        <div>
-                            <h3>TI-84 Plus CE Graphing Calculator</h3>
-                            <p>Pickup: Central Library Meetup</p>
-                            <strong>$75.00</strong>
-                        </div>
-
-                        <button class="remove-cart-item-btn"
-                                type="button"
-                                aria-label="Remove item">
-                            <span class="material-symbols-outlined">delete</span>
-                        </button>
-                    </div>
-
-                    <div class="cart-row" data-price="45">
-                        <div>
-                            <h3>Campbell Biology 12th Edition</h3>
-                            <p>Pickup: Student Union Hub</p>
-                            <strong>$45.00</strong>
-                        </div>
-
-                        <button class="remove-cart-item-btn"
-                                type="button"
-                                aria-label="Remove item">
-                            <span class="material-symbols-outlined">delete</span>
-                        </button>
-                    </div>
+                    <!-- Cart items are added dynamically by JS -->
                 </div>
 
                 <div class="pickup-section">
@@ -507,7 +353,7 @@
                 <div class="order-summary">
                     <div>
                         <span>Subtotal</span>
-                        <strong id="subtotalVal">$120.00</strong>
+                        <strong id="subtotalVal">$0.00</strong>
                     </div>
 
                     <div>
@@ -517,7 +363,7 @@
 
                     <div class="total-row">
                         <span>Total</span>
-                        <strong id="totalVal">$120.00</strong>
+                        <strong id="totalVal">$0.00</strong>
                     </div>
                 </div>
 
@@ -571,7 +417,6 @@
         const clearSearch = document.getElementById("clearSearch");
         const catalogSearch = document.getElementById("catalogSearchInput");
         const catalogClearSearch = document.getElementById("catalogClearSearch");
-        const listingCards = document.querySelectorAll(".listing-card");
         const priceRange = document.getElementById("priceRange");
         const priceDisplay = document.getElementById("priceDisplay");
         const listingsCount = document.getElementById("listingsCount");
@@ -612,13 +457,15 @@
                 ...document.querySelectorAll(".category-filter:checked")
             ].map((checkbox) => checkbox.value);
 
+            const cards = document.querySelectorAll(".listing-card[data-title]");
+
             let visibleListings = 0;
 
-            listingCards.forEach((card) => {
-                const title = card.dataset.title.toLowerCase();
-                const seller = card.dataset.seller.toLowerCase();
-                const category = card.dataset.category;
-                const price = Number.parseFloat(card.dataset.price);
+            cards.forEach((card) => {
+                const title = (card.dataset.title || "").toLowerCase();
+                const seller = (card.dataset.seller || "").toLowerCase();
+                const category = card.dataset.category || "";
+                const price = Number.parseFloat(card.dataset.price) || 0;
 
                 const matchesSearch =
                     !query ||
@@ -629,10 +476,7 @@
                 const matchesCategory = enabledCategories.includes(category);
                 const matchesPrice = price <= maxPrice;
 
-                const isVisible =
-                    matchesSearch &&
-                    matchesCategory &&
-                    matchesPrice;
+                const isVisible = matchesSearch && matchesCategory && matchesPrice;
 
                 card.classList.toggle("hidden-card", !isVisible);
 
@@ -765,12 +609,6 @@
 
         document.querySelectorAll(".add-to-cart-btn").forEach((button) => {
             button.addEventListener("click", () => addToCart(button));
-        });
-
-        document.querySelectorAll(".report-item-btn").forEach((button) => {
-            button.addEventListener("click", () => {
-                showToast(`Listing reported: ${button.dataset.title}`);
-            });
         });
 
         document.getElementById("checkoutBtn").addEventListener("click", () => {

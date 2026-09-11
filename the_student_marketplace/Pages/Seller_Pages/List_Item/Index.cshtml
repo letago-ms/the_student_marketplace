@@ -39,7 +39,7 @@
 
             <div class="header-actions">
                 <nav class="desktop-navigation">
-                    <a href="#">Browse Marketplace</a>
+                    <a asp-page="/Seller_Pages/Seller_Dashboard/Index">Seller Dashboard</a>
                 </nav>
 
                 <button class="notification-button" type="button" aria-label="Notifications">
@@ -48,11 +48,11 @@
 
                 <div class="profile">
                     <div class="profile-icon">
-                        <span class="material-symbols-outlined">person</span>
+                        <span>@Model.SellerInitials</span>
                     </div>
 
                     <div class="profile-details">
-                        <strong>Julian Davis</strong>
+                        <strong>@Model.SellerName</strong>
                         <span>Verified Student</span>
                     </div>
                 </div>
@@ -77,7 +77,9 @@
             </div>
 
             <div class="content-grid">
-                <form id="listingForm" class="listing-form">
+                <form id="listingForm" class="listing-form" method="post">
+                    <div asp-validation-summary="All" style="background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;padding:0.75rem 1rem;border-radius:0.5rem;font-size:0.875rem;margin-bottom:1rem;"></div>
+
                     <section class="form-section">
                         <div class="section-heading">
                             <div class="section-title">
@@ -100,7 +102,7 @@
                         <div class="category-grid">
                             <label class="category-card selected">
                                 <input type="radio"
-                                       name="category"
+                                       name="Category"
                                        value="Textbooks & Course Notes"
                                        checked />
 
@@ -120,7 +122,7 @@
 
                             <label class="category-card">
                                 <input type="radio"
-                                       name="category"
+                                       name="Category"
                                        value="Calculators & Electronics" />
 
                                 <span class="category-icon material-symbols-outlined">
@@ -139,7 +141,7 @@
 
                             <label class="category-card">
                                 <input type="radio"
-                                       name="category"
+                                       name="Category"
                                        value="Sweets and/or Drinks" />
 
                                 <span class="category-icon material-symbols-outlined">
@@ -182,14 +184,16 @@
                                     <span>*</span>
                                 </label>
 
-                                <span id="titleCounter">68 / 100 characters</span>
+                                <span id="titleCounter">0 / 100 characters</span>
                             </div>
 
                             <input id="titleInput"
+                                   name="Title"
                                    class="text-input title-input"
                                    type="text"
                                    maxlength="100"
-                                   value="Campbell Biology 12th Edition - Hardcover with unopened study card" />
+                                   required
+                                   placeholder="e.g. Campbell Biology 12th Edition - Hardcover with study card" />
                         </div>
 
                         <div class="field-group">
@@ -201,7 +205,7 @@
                             <div class="condition-grid">
                                 <label class="condition-card">
                                     <input type="radio"
-                                           name="condition"
+                                           name="Condition"
                                            value="Brand New / Unused" />
 
                                     <strong>Brand New</strong>
@@ -210,7 +214,7 @@
 
                                 <label class="condition-card selected">
                                     <input type="radio"
-                                           name="condition"
+                                           name="Condition"
                                            value="Second Hand"
                                            checked />
 
@@ -220,7 +224,7 @@
 
                                 <label class="condition-card">
                                     <input type="radio"
-                                           name="condition"
+                                           name="Condition"
                                            value="Fresh Product" />
 
                                     <strong>Fresh Product</strong>
@@ -235,9 +239,10 @@
                             </label>
 
                             <textarea id="descriptionInput"
+                                      name="Description"
                                       class="text-input"
                                       rows="5"
-                                      placeholder="Describe the condition, included accessories, and any important details...">Clean pages with neat yellow highlighting on Chapters 4–12. Firm binding, no tears, and includes the unopened study card.</textarea>
+                                      placeholder="Describe the condition, included accessories, and any important details..."></textarea>
                         </div>
 
                         <div class="photo-section">
@@ -247,45 +252,10 @@
                                     <span class="optional">(Up to 6 images)</span>
                                 </label>
 
-                                <span>3 of 6 uploaded</span>
+                                <span>0 of 6 uploaded</span>
                             </div>
 
                             <div class="photo-grid">
-                                <div class="photo-card">
-                                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_52a62smeL_dmP57SSK0X1-Y0Lzrauc7PzfeG6XOSmgG2Ief7gh3opBwV_qplQf83XMm77OeWwrFntZQXeJrzd88dJDgXkkmktzt5gXHjNPgyKUZ9EGyKPmzNpDS83VWhnVa-kg0aAMlWgY9WEzkLdKfZUqzuJVgWdw5fvXvbW58njV78YyEoU8eBXkz6bABxZ8yjpTXU1eJv7aXtochI4kmb-pcGe0sgNYwOQOUR7tm_NitkcdDy0Q"
-                                         alt="Textbook cover" />
-
-                                    <span class="photo-label">Cover</span>
-
-                                    <button type="button"
-                                            class="photo-remove"
-                                            aria-label="Remove photo">
-                                        <span class="material-symbols-outlined">close</span>
-                                    </button>
-                                </div>
-
-                                <div class="photo-card">
-                                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoUnwJxi4Pjc74_qBUyZSQXTprS4GJyf5qRDmk8nZj1R5eInAro9bC0KhaemYZC3VmHlqghlYdIzINnNTHqozQr_A0634GcO4CMnw5nLDxPZWayg3rTFttR2cR7sDBKvwKOoCe9DeeKOUXIkU7zGlWQk3GRSj1C8O27jL0djL25bCpRNgD1QmCLCca5uQPJsoVbI1M4FxAorY9jh_wiHoOPTqEWiptp0VwwqIaAd_l_p0HQojXgj7f3w"
-                                         alt="Textbook spine" />
-
-                                    <button type="button"
-                                            class="photo-remove"
-                                            aria-label="Remove photo">
-                                        <span class="material-symbols-outlined">close</span>
-                                    </button>
-                                </div>
-
-                                <div class="photo-card">
-                                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDccrBUtLmw2LzAAYkuCxQCpv6zHcNfWClC6wy_KeRstLh2739DCoBYWv6xBHgbnJdFjJLcTq97ry282UfigDwOXfPNmaZ2Psa-cWe2nq7hVqvRx8KoUkv88SDwQOka5WxL_R3P_GjqBh_9Awre0ApHSKmo-u3b3VW105u4pkhxLu3nv40unL-uzGUlTXIGU2N4AN-iRfPv-MQ9bC2mfCQyHXpL5Bc4SL8x183yuOvchuKawtLTTZLkeQ"
-                                         alt="Textbook interior page" />
-
-                                    <button type="button"
-                                            class="photo-remove"
-                                            aria-label="Remove photo">
-                                        <span class="material-symbols-outlined">close</span>
-                                    </button>
-                                </div>
-
                                 <label class="photo-upload">
                                     <span class="upload-icon material-symbols-outlined">
                                         add_a_photo
@@ -327,6 +297,7 @@
                                     <span>$</span>
 
                                     <input id="priceInput"
+                                           name="Price"
                                            class="price-input"
                                            type="number"
                                            min="0"
@@ -398,8 +369,8 @@
                         <div class="spot-list">
                             <label class="spot-card selected">
                                 <input type="radio"
-                                       name="handoffSpot"
-                                       value="8th Floor Room 807 (Monitored)"
+                                       name="HandoffSpot"
+                                       value="Rosebank International Library Level 1 (Monitored)"
                                        checked />
 
                                 <span class="spot-icon material-symbols-outlined">
@@ -407,8 +378,8 @@
                                 </span>
 
                                 <span class="spot-content">
-                                    <strong>8th Floor Room 807 (Monitored)</strong>
-                                    <small>Open weekdays from 9:00 AM to 5:00 PM</small>
+                                    <strong>Rosebank International Library Level 1</strong>
+                                    <small>Staff-monitored area — open weekdays</small>
                                 </span>
 
                                 <span class="staff-badge">STAFF VERIFIED</span>
@@ -416,31 +387,61 @@
 
                             <label class="spot-card">
                                 <input type="radio"
-                                       name="handoffSpot"
-                                       value="Student Union Lounge 2" />
+                                       name="HandoffSpot"
+                                       value="P2 Parking Area" />
 
                                 <span class="spot-icon material-symbols-outlined">
-                                    groups
+                                    local_parking
                                 </span>
 
                                 <span class="spot-content">
-                                    <strong>Student Union Lounge 2</strong>
-                                    <small>Visible public area with campus security coverage</small>
+                                    <strong>P2 Parking Area</strong>
+                                    <small>Well-lit outdoor parking zone</small>
                                 </span>
                             </label>
 
                             <label class="spot-card">
                                 <input type="radio"
-                                       name="handoffSpot"
-                                       value="Engineering Cyber Cafe" />
+                                       name="HandoffSpot"
+                                       value="Cyber Lab, Level 2" />
 
                                 <span class="spot-icon material-symbols-outlined">
                                     computer
                                 </span>
 
                                 <span class="spot-content">
-                                    <strong>Engineering Cyber Cafe</strong>
-                                    <small>Monitored study area near the engineering building</small>
+                                    <strong>Cyber Lab, Level 2</strong>
+                                    <small>Supervised lab area with campus security nearby</small>
+                                </span>
+                            </label>
+
+                            <label class="spot-card">
+                                <input type="radio"
+                                       name="HandoffSpot"
+                                       value="P1 Glass Area" />
+
+                                <span class="spot-icon material-symbols-outlined">
+                                    window
+                                </span>
+
+                                <span class="spot-content">
+                                    <strong>P1 Glass Area</strong>
+                                    <small>Covered glass walkway near P1 parking</small>
+                                </span>
+                            </label>
+
+                            <label class="spot-card">
+                                <input type="radio"
+                                       name="HandoffSpot"
+                                       value="P2 Chill Area" />
+
+                                <span class="spot-icon material-symbols-outlined">
+                                    weekend
+                                </span>
+
+                                <span class="spot-content">
+                                    <strong>P2 Chill Area</strong>
+                                    <small>Casual outdoor seating near P2</small>
                                 </span>
                             </label>
                         </div>
@@ -468,25 +469,13 @@
                         </label>
 
                         <div class="form-actions">
-                            <button type="button" class="cancel-button">
+                            <a href="/Seller_Pages/Seller_Dashboard" class="cancel-button" style="text-decoration:none;">
                                 Cancel &amp; Discard
-                            </button>
+                            </a>
 
                             <button type="submit" class="publish-button">
                                 <span class="material-symbols-outlined">publish</span>
                                 Publish Listing
-                            </button>
-                        </div>
-
-                        <div id="publishAlert" class="publish-alert" role="status">
-                            <span class="material-symbols-outlined">check_circle</span>
-                            <span>
-                                Listing published successfully! It is now searchable
-                                by peers in BIOL 180.
-                            </span>
-
-                            <button type="button" aria-label="Close notification">
-                                <span class="material-symbols-outlined">close</span>
                             </button>
                         </div>
                     </section>
@@ -510,18 +499,16 @@
                             <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_52a62smeL_dmP57SSK0X1-Y0Lzrauc7PzfeG6XOSmgG2Ief7gh3opBwV_qplQf83XMm77OeWwrFntZQXeJrzd88dJDgXkkmktzt5gXHjNPgyKUZ9EGyKPmzNpDS83VWhnVa-kg0aAMlWgY9WEzkLdKfZUqzuJVgWdw5fvXvbW58njV78YyEoU8eBXkz6bABxZ8yjpTXU1eJv7aXtochI4kmb-pcGe0sgNYwOQOUR7tm_NitkcdDy0Q"
                                  alt="Listing preview" />
 
-                            <span class="preview-category">TEXTBOOK</span>
+                            <span class="preview-category">LIVE PREVIEW</span>
                         </div>
 
                         <div class="preview-details">
-                            <h3 id="previewTitle">
-                                Campbell Biology 12th Edition - Hardcover with unopened study card
-                            </h3>
+                            <h3 id="previewTitle">Untitled Academic Listing</h3>
 
                             <div class="preview-meta">
                                 <span>
                                     <span class="material-symbols-outlined">menu_book</span>
-                                    BIOL 180
+                                    Campus Listing
                                 </span>
 
                                 <strong id="previewPriceTag">$45.00</strong>
@@ -535,7 +522,7 @@
                                 <div>
                                     <small>Safe handoff location</small>
                                     <strong id="previewSpotText">
-                                        8th Floor Room 807
+                                        Rosebank International Library Level 1
                                     </strong>
                                 </div>
                             </div>
@@ -619,12 +606,10 @@
         const previewPriceTag = document.getElementById("previewPriceTag");
 
         const publishForm = document.getElementById("listingForm");
-        const publishAlert = document.getElementById("publishAlert");
         const previewSpotText = document.getElementById("previewSpotText");
 
         function updateTitle() {
             const title = titleInput.value.trim();
-
             titleCounter.textContent = `${title.length} / 100 characters`;
             previewTitle.textContent = title || "Untitled Academic Listing";
         }
@@ -632,7 +617,6 @@
         function updatePrice() {
             const price = Number.parseFloat(priceInput.value) || 0;
             const formattedPrice = `$${price.toFixed(2)}`;
-
             escrowBuyerTotal.textContent = formattedPrice;
             escrowSellerPayout.textContent = formattedPrice;
             previewPriceTag.textContent = formattedPrice;
@@ -641,12 +625,16 @@
         titleInput.addEventListener("input", updateTitle);
         priceInput.addEventListener("input", updatePrice);
 
-        document.querySelectorAll("input[name='handoffSpot']").forEach((radio) => {
+        // Handoff spot selection — updates the live preview
+        // Works for any number of radio buttons, so adding/removing spots
+        // does not require changing this code.
+        document.querySelectorAll("input[name='HandoffSpot']").forEach((radio) => {
             radio.addEventListener("change", () => {
                 previewSpotText.textContent = radio.value;
             });
         });
 
+        // Card selection visuals for all radio group cards
         document.querySelectorAll(".category-card, .condition-card, .spot-card")
             .forEach((card) => {
                 const input = card.querySelector("input");
@@ -660,33 +648,31 @@
                 });
             });
 
+        // Photo removal (only relevant if photo cards exist)
         document.querySelectorAll(".photo-remove").forEach((button) => {
             button.addEventListener("click", () => {
                 button.closest(".photo-card").remove();
             });
         });
 
+        // Form submit — let the server handle valid submissions
         publishForm.addEventListener("submit", (event) => {
-            event.preventDefault();
-
             if (!publishForm.checkValidity()) {
+                event.preventDefault();
                 publishForm.reportValidity();
-                return;
             }
-
-            publishAlert.classList.add("visible");
-            publishAlert.scrollIntoView({
-                behavior: "smooth",
-                block: "center"
-            });
+            // otherwise the browser performs the POST normally
         });
 
-        publishAlert.querySelector("button").addEventListener("click", () => {
-            publishAlert.classList.remove("visible");
-        });
-
+        // Initialize display values on page load
         updateTitle();
         updatePrice();
+
+        // Set the preview spot text to whichever radio is checked on load
+        const initiallyChecked = document.querySelector("input[name='HandoffSpot']:checked");
+        if (initiallyChecked) {
+            previewSpotText.textContent = initiallyChecked.value;
+        }
     </script>
 </body>
 </html>

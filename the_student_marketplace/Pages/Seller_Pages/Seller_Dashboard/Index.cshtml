@@ -42,29 +42,24 @@
             </div>
 
             <div class="header-actions">
-                <button class="icon-button"
-                        type="button"
-                        aria-label="Notifications and orders">
-                    <i class="ph-bold ph-shopping-bag"></i>
-                    <span class="notification-count">2</span>
-                </button>
-
                 <div class="user-profile">
-                    <div class="avatar">JD</div>
+                    <div class="avatar">@Model.SellerInitials</div>
 
                     <div class="user-details">
-                        <strong>Julian Davis</strong>
+                        <strong>@Model.SellerName</strong>
                         <span>Seller Account</span>
                     </div>
                 </div>
+
+                <a asp-page="/Login/Index" asp-page-handler="Logout" class="logout-link">Log Out</a>
             </div>
         </div>
 
         <nav class="secondary-navigation">
             <div class="container navigation-content">
                 <div class="navigation-links">
-                    <a class="active" href="#">Seller Dashboard</a>
-                    <a href="#">Browse Marketplace</a>
+                    <a class="active" asp-page="/Seller_Pages/Seller_Dashboard/Index">Seller Dashboard</a>
+                    <a asp-page="/HomeBrowser/Index">Browse Marketplace</a>
                 </div>
             </div>
         </nav>
@@ -91,10 +86,10 @@
                     </p>
                 </div>
 
-                <button class="primary-button" type="button">
+                <a class="primary-button" asp-page="/Seller_Pages/List_Item/Index" style="text-decoration:none;">
                     <i class="ph-bold ph-plus"></i>
                     <span>List New Item</span>
-                </button>
+                </a>
             </div>
         </div>
     </section>
@@ -108,7 +103,7 @@
                     </div>
 
                     <div class="overview-stat">
-                        <strong>5</strong>
+                        <strong>@Model.Listings.Count</strong>
                         <span>Total Active Listings</span>
                     </div>
 
@@ -124,7 +119,7 @@
                     <div class="listing-toolbar">
                         <div class="listing-tabs">
                             <button class="tab active" type="button">
-                                Active Listings (4)
+                                Active Listings (@Model.Listings.Count)
                             </button>
                         </div>
 
@@ -139,149 +134,54 @@
                 </div>
 
                 <div class="listing-cards">
-                    <article class="listing-card">
-                        <div class="listing-image">
-                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAG7snZhEpCG2e4l4LRoZjEG_5DMdaY5Drz5HhM5fBxaxJYlXEwrCDppQb1YB8AmIYZYh1nN2z8xvcR17wxP61NrP0wQjC5Kg5ElC4ds4yew7a6Hr5nzbXWxIviH5lSqN9_gqE8yyeH-PYBlD3UerXznnLWZopxJPEcO70HYX-znXQ5qp91zwq84_TJxK_KK5QDqTajOG41AGRXXtQ8_HERW_HBWatYxGeJnI9PTi-jQZTf8w9LWwbOTQ"
-                                 alt="TI-84 Plus CE Graphing Calculator" />
-                            <span class="category-label">MATH 124</span>
+                    @if (Model.Listings.Count == 0)
+                    {
+                        <div class="panel" style="padding:2rem;text-align:center;color:#64748b;">
+                            <p>You have no listings yet.</p>
+                            <p style="margin-top:0.5rem;">Click <strong>List New Item</strong> to publish your first one.</p>
                         </div>
-
-                        <div class="listing-content">
-                            <div class="listing-info">
-                                <div>
-                                    <h3>TI-84 Plus CE Graphing Calculator</h3>
-                                    <p>
-                                        Includes original charging cable and slip cover.
-                                        Preloaded with calculus apps. Battery holds 100%.
-                                    </p>
+                    }
+                    else
+                    {
+                        @foreach (var listing in Model.Listings)
+                        {
+                            <article class="listing-card">
+                                <div class="listing-image">
+                                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAG7snZhEpCG2e4l4LRoZjEG_5DMdaY5Drz5HhM5fBxaxJYlXEwrCDppQb1YB8AmIYZYh1nN2z8xvcR17wxP61NrP0wQjC5Kg5ElC4ds4yew7a6Hr5nzbXWxIviH5lSqN9_gqE8yyeH-PYBlD3UerXznnLWZopxJPEcO70HYX-znXQ5qp91zwq84_TJxK_KK5QDqTajOG41AGRXXtQ8_HERW_HBWatYxGeJnI9PTi-jQZTf8w9LWwbOTQ"
+                                         alt="@listing.Title" />
+                                    <span class="category-label">@listing.Category</span>
                                 </div>
 
-                                <strong class="price">$75</strong>
-                            </div>
+                                <div class="listing-content">
+                                    <div class="listing-info">
+                                        <div>
+                                            <h3>@listing.Title</h3>
+                                            <p>@listing.Description</p>
+                                        </div>
 
-                            <div class="listing-status">
-                                <span class="status active-status">● Active Listing</span>
-                            </div>
+                                        <strong class="price">$@listing.Price.ToString("0.00")</strong>
+                                    </div>
 
-                            <div class="listing-actions">
-                                <button class="secondary-button" type="button">
-                                    Edit Details
-                                </button>
+                                    <div class="listing-status">
+                                        <span class="status active-status">● Active Listing</span>
+                                    </div>
 
-                                <button class="remove-button" type="button">
-                                    Remove
-                                </button>
-                            </div>
-                        </div>
-                    </article>
+                                    <div class="listing-actions">
+                                        <a class="secondary-button"
+                                           asp-page="/Seller_Pages/Edit_Listing/Index"
+                                           asp-route-id="@listing.Id"
+                                           style="text-decoration:none;">
+                                            Edit Details
+                                        </a>
 
-                    <article class="listing-card pending-card">
-                        <div class="listing-image">
-                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDT9b5U6G1pV-EoElDDWTbDjNOYw97asOTCt6yrAj-pXvO1PhjrLADSm27BFecmZO187YMIdMnS1UDCmu-yqHJyLw0fAu8ceD17dm_IvMtQep3uxS8i30XljR5anyMr8GeNMEXkL748D7O0pj6BrvAm-EKpO9zzfJGASkRNsMGGtOfQg5xQZZAai2p2Xppf7gGuhNiUF42206YrxJQNuv9Hr2NXS7GwxRlEHj0gv2ttcovcyPG1JHLYHA"
-                                 alt="Campbell Biology 12th Edition" />
-                            <span class="category-label">BIOL 180</span>
-                        </div>
-
-                        <div class="listing-content">
-                            <div class="listing-info">
-                                <div>
-                                    <h3>Campbell Biology 12th Edition</h3>
-                                    <p>
-                                        Clean pages with neat yellow highlighting on
-                                        Ch 4–12. Firm binding, no tears.
-                                    </p>
+                                        <button class="remove-button" type="button">
+                                            Remove
+                                        </button>
+                                    </div>
                                 </div>
-
-                                <strong class="price">$45</strong>
-                            </div>
-
-                            <div class="listing-status">
-                                <span class="status active-status">● Active Listing</span>
-                            </div>
-
-                            <div class="listing-actions">
-                                <button class="secondary-button" type="button">
-                                    Edit Details
-                                </button>
-
-                                <button class="remove-button" type="button">
-                                    Remove
-                                </button>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="listing-card">
-                        <div class="listing-image">
-                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDE5z8YD53nUv1Dq03u3kPHU5gcDHUwbs9G6vsYM6kv6TvVSGWybkl3XRAAuZfrd4TZEj6GBSgCIbbmCUHoR49lXDzf_9tebEbKYZNzfMyDpIhbv1XogXjlYJaSz9us7oR6wMSbynLvUb_ZBNpzE8l_zEdGq9eW_tt3-wzgk3q58Ods1XXCXnThTiYy62EzuiSw2b3Ux22HAX1NgNLe6HLS3qAfBYrE4z9B8MqAhJzJb1RaSjt_8E0SVg"
-                                 alt="Compact Mini Fridge" />
-                            <span class="category-label amber-label">DORM TECH</span>
-                        </div>
-
-                        <div class="listing-content">
-                            <div class="listing-info">
-                                <div>
-                                    <h3>Compact Mini-Fridge 3.2 cu ft</h3>
-                                    <p>
-                                        Works quietly and gets ice cold. Includes small
-                                        freezer shelf. Moving off campus this Friday.
-                                    </p>
-                                </div>
-
-                                <strong class="price">$60</strong>
-                            </div>
-
-                            <div class="listing-status">
-                                <span class="status active-status">● Active Listing</span>
-                            </div>
-
-                            <div class="listing-actions">
-                                <button class="secondary-button" type="button">
-                                    Edit Details
-                                </button>
-
-                                <button class="remove-button" type="button">
-                                    Remove
-                                </button>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="listing-card">
-                        <div class="listing-image">
-                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuChNtQ8OqnlZASeoRS5n7WwC0jMBHdbuQrJqX6cBDY-TiQ1PzUIFp2OgUAbH4paJ9LOgRf7jiY6bCHZiPAxqvNqstQUOwumxS2i89Go80vv7Iqr_7P0olyWAvHzBc_R4mh9JjtZBxl3wIkcozCCkTmt66h0xpn6QDqqcA2a8ABRSMC8RbxcrKHT4LDfQooXofRoi92huzS8RSk1jB5WiDjmValghr2hBoXPQXRCj13ULUlZSnfmuOg54g"
-                                 alt="Organic Chemistry Book" />
-                            <span class="category-label">CHEM 237</span>
-                        </div>
-
-                        <div class="listing-content">
-                            <div class="listing-info">
-                                <div>
-                                    <h3>Organic Chemistry 2nd Lang I &amp; II</h3>
-                                    <p>
-                                        Both semesters bundled. Invaluable exam prep
-                                        with clear reaction summaries. No writing inside.
-                                    </p>
-                                </div>
-
-                                <strong class="price">$25</strong>
-                            </div>
-
-                            <div class="listing-status">
-                                <span class="status active-status">● Active Listing</span>
-                            </div>
-
-                            <div class="listing-actions">
-                                <button class="secondary-button" type="button">
-                                    Edit Details
-                                </button>
-
-                                <button class="remove-button" type="button">
-                                    Remove
-                                </button>
-                            </div>
-                        </div>
-                    </article>
+                            </article>
+                        }
+                    }
                 </div>
             </section>
 

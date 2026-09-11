@@ -849,7 +849,22 @@ img {
         flex-direction: column;
     }
 }
+.logout-link {
+    margin-left: 1rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #13294b;
+    border: 1px solid #cbd5e1;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+}
 
+    .logout-link:hover {
+        background: #13294b;
+        color: #ffffff;
+    }
 @media (max-width: 600px) {
     .container {
         width: min(100% - 24px, 1280px);

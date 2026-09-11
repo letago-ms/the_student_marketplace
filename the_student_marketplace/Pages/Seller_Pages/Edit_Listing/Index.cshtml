@@ -17,7 +17,7 @@
 </head>
 <body>
     <header class="header">
-        <a class="brand" href="/Home">
+        <a class="brand" asp-page="/Seller_Pages/Seller_Dashboard/Index">
             <span class="brand-icon">⌂</span>
             <span>
                 <strong>Student Marketplace</strong>
@@ -26,8 +26,8 @@
         </a>
 
         <nav>
-            <a href="/Home">Home</a>
-            <a href="/Login">Log In</a>
+            <a asp-page="/Seller_Pages/Seller_Dashboard/Index">Dashboard</a>
+            <a asp-page="/Login/Index" asp-page-handler="Logout">Log Out</a>
         </nav>
     </header>
 
@@ -43,64 +43,48 @@
         </div>
 
         <form class="listing-form" method="post">
+            <input type="hidden" asp-for="ListingId" />
+
+            <div asp-validation-summary="All" style="background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;padding:0.75rem 1rem;border-radius:0.5rem;font-size:0.875rem;margin-bottom:1rem;"></div>
+
             <section class="card">
                 <h2>Listing Details</h2>
 
                 <label>
                     Listing Title *
-                    <input name="Title" type="text"
-                           value="TI-84 Plus CE Graphing Calculator" required>
+                    <input asp-for="Title" type="text" required>
                 </label>
 
                 <div class="two-columns">
                     <label>
                         Category *
-                        <select name="Category" required>
-                            <option>Textbooks & Notes</option>
-                            <option>Electronics</option>
-                            <option>Dorm & Tech</option>
+                        <select asp-for="Category" required>
+                            <option value="Textbooks & Course Notes">Textbooks & Course Notes</option>
+                            <option value="Calculators & Electronics">Calculators & Electronics</option>
+                            <option value="Sweets and/or Drinks">Sweets and/or Drinks</option>
+                            <option value="Dorm & Tech">Dorm & Tech</option>
+                            <option value="Electronics">Electronics</option>
                         </select>
                     </label>
 
                     <label>
                         Condition *
-                        <select name="Condition" required>
-                            <option>Like New</option>
-                            <option>Good Condition</option>
-                            <option>Used</option>
+                        <select asp-for="Condition" required>
+                            <option value="Brand New / Unused">Brand New / Unused</option>
+                            <option value="Second Hand">Second Hand</option>
+                            <option value="Fresh Product">Fresh Product</option>
+                            <option value="Like New">Like New</option>
+                            <option value="Good Condition">Good Condition</option>
+                            <option value="Used">Used</option>
                         </select>
                     </label>
                 </div>
 
                 <label>
                     Description
-                    <textarea name="Description" rows="5"
-                              placeholder="Describe your item...">Works perfectly and includes the original cover and batteries.</textarea>
+                    <textarea asp-for="Description" rows="5"
+                              placeholder="Describe your item..."></textarea>
                 </label>
-            </section>
-
-            <section class="card">
-                <h2>Listing Photos</h2>
-
-                <div class="photos">
-                    <label class="photo-upload">
-                        <input type="file" accept="image/*">
-                        <span>＋</span>
-                        Main Photo
-                    </label>
-
-                    <label class="photo-upload">
-                        <input type="file" accept="image/*">
-                        <span>＋</span>
-                        Add Detail Photo
-                    </label>
-
-                    <label class="photo-upload">
-                        <input type="file" accept="image/*">
-                        <span>＋</span>
-                        Accessories Photo
-                    </label>
-                </div>
             </section>
 
             <section class="card">
@@ -109,11 +93,11 @@
                 <label class="price-field">
                     Listing Price (USD) *
                     <span>$</span>
-                    <input name="Price" type="number" value="75" min="5" max="2000" required>
+                    <input asp-for="Price" type="number" min="1" max="5000" required>
                 </label>
 
                 <p class="help">
-                    Average peer sale price for this item is $70–$85.
+                    Average peer sale price for this item is $40–$100.
                 </p>
             </section>
 
@@ -121,24 +105,45 @@
                 <h2>Pickup Location</h2>
 
                 <div class="handoff-options">
-                    <label class="handoff selected">
-                        <input type="radio" name="Location" value="Library" checked>
-                        <strong>📍 North Campus Library</strong>
-                        <small>Safe campus handoff location</small>
+                    <label class="handoff">
+                        <input type="radio" asp-for="Location" value="Rosebank International Library Level 1 (Monitored)">
+                        <strong>📍 Rosebank International Library Level 1 (Monitored)</strong>
+                        <small>Staff-monitored area — open weekdays</small>
                     </label>
 
                     <label class="handoff">
-                        <input type="radio" name="Location" value="Student Union">
-                        <strong>📍 Student Union</strong>
-                        <small>Public pickup area</small>
+                        <input type="radio" asp-for="Location" value="P2 Parking Area">
+                        <strong>📍 P2 Parking Area</strong>
+                        <small>Well-lit outdoor parking zone</small>
+                    </label>
+
+                    <label class="handoff">
+                        <input type="radio" asp-for="Location" value="Cyber Lab, Level 2">
+                        <strong>📍 Cyber Lab, Level 2</strong>
+                        <small>Supervised lab area with campus security nearby</small>
+                    </label>
+
+                    <label class="handoff">
+                        <input type="radio" asp-for="Location" value="P1 Glass Area">
+                        <strong>📍 P1 Glass Area</strong>
+                        <small>Covered glass walkway near P1 parking</small>
+                    </label>
+
+                    <label class="handoff">
+                        <input type="radio" asp-for="Location" value="P2 Chill Area">
+                        <strong>📍 P2 Chill Area</strong>
+                        <small>Casual outdoor seating near P2</small>
                     </label>
                 </div>
             </section>
 
             <div class="actions">
-                <button class="delete" type="button">Delete Listing</button>
+                <button class="delete" type="submit" asp-page-handler="Delete"
+                        onclick="return confirm('Delete this listing permanently?');">
+                    Delete Listing
+                </button>
                 <div>
-                    <a class="cancel" href="/Home">Cancel</a>
+                    <a class="cancel" asp-page="/Seller_Pages/Seller_Dashboard/Index">Cancel</a>
                     <button class="button" type="submit">✓ Save Changes</button>
                 </div>
             </div>

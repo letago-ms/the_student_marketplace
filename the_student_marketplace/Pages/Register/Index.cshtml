@@ -1,4 +1,4 @@
-﻿@page "/"
+﻿@page "/register"
 @model the_student_marketplace.Pages.Register.IndexModel
 @{
 }
@@ -21,7 +21,7 @@
     <div class="notice">✓ OFFICIAL UNIVERSITY STUDENT EXCHANGE</div>
 
     <header class="header">
-        <a class="brand" href="/">
+        <a class="brand" asp-page="/HomeBrowser/Index">
             <span class="brand-icon">⌂</span>
             <span>
                 <strong>Student Marketplace</strong>
@@ -36,7 +36,7 @@
     </header>
 
     <nav class="categories">
-        <a href="/">Home</a>
+        <a asp-page="/HomeBrowser/Index">Home</a>
     </nav>
 
     <main>
