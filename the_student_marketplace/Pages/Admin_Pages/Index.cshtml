@@ -33,11 +33,10 @@
                 </div>
             </div>
 
-            <nav class="sidebar-navigation" aria-label="Main navigation">
-                <a class="navigation-link" href="#">
-                    <span class="material-symbols-outlined">person</span>
-                    Users
-                </a>
+            <a class="navigation-link" href="#manage-users">
+                <span class="material-symbols-outlined">person</span>
+                Users
+            </a>
 
                 <a class="navigation-link" href="#">
                     <span class="material-symbols-outlined">list_alt</span>
@@ -56,6 +55,12 @@
                     <span class="material-symbols-outlined">admin_panel_settings</span>
                     Admin Portal
                 </a>
+
+                <a class="navigation-link" href="/Login?handler=Logout">
+                    <span class="material-symbols-outlined">logout</span>
+                    Log Out
+                </a>
+
             </div>
         </aside>
 
@@ -84,7 +89,7 @@
 
                         <div>
                             <p>Total Users</p>
-                            <strong>12,450</strong>
+                            <strong>@Model.Users.Count</strong>
                         </div>
                     </article>
 
@@ -101,7 +106,7 @@
                 </section>
 
                 <section class="dashboard-grid">
-                    <article class="panel users-panel">
+                    <article id="manage-users" class="panel users-panel">
                         <div class="panel-header">
                             <div>
                                 <h2>Manage Users</h2>
@@ -111,100 +116,110 @@
                             <label class="search-box">
                                 <span class="material-symbols-outlined">search</span>
                                 <input type="search"
+                                       id="userSearch"
                                        placeholder="Search students..."
                                        aria-label="Search students" />
                             </label>
                         </div>
 
+
                         <div class="table-container">
+
+                            @if (TempData["StatusMessage"] != null)
+                            {
+                                <p style="padding:12px;color:#0036A7">
+                                    @TempData["StatusMessage"]
+                                </p>
+                            }
+
+                            <div asp-validation-summary="All"
+                                 style="color:#B91C1C;padding:8px"></div>
+
                             <table class="users-table">
+
                                 <thead>
                                     <tr>
                                         <th>Student</th>
                                         <th>Status</th>
-                                        <th>Joined</th>
+                                        <th>Email Verification</th>
                                         <th class="actions-heading">Actions</th>
                                     </tr>
                                 </thead>
 
-                                <tbody>
-                                    <tr>
-                                        <td>
-                                            <div class="student-cell">
-                                                <div class="student-avatar blue-avatar">SJ</div>
-                                                <span>Sarah Jenkins</span>
-                                            </div>
-                                        </td>
+                                <tbody id="userRows">
 
-                                        <td>
-                                            <span class="status verified">Verified</span>
-                                        </td>
+                                    @foreach (var user in Model.Users)
+                                    {
+                                        <tr data-search="@((user.Label + " " + user.Email).ToLowerInvariant())">
 
-                                        <td>October 12, 2026</td>
+                                            <td>
+                                                <div class="student-cell">
+                                                    <div class="student-avatar blue-avatar">
+                                                        @user.Initial
+                                                    </div>
 
-                                        <td class="row-actions">
-                                            <button type="button" title="Edit user">
-                                                <span class="material-symbols-outlined">edit</span>
-                                            </button>
+                                                    <div>
+                                                        <strong>@user.Label</strong>
+                                                        <div style="font-size:11px;color:#6B7280">
+                                                            @user.Email
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </td>
 
-                                            <button type="button" title="Suspend user">
-                                                <span class="material-symbols-outlined">block</span>
-                                            </button>
-                                        </td>
-                                    </tr>
+                                            <td>
+                                                @if (user.Disabled)
+                                                {
+                                                    <span class="status reported">Disabled</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="status verified">Active</span>
+                                                }
+                                            </td>
 
-                                    <tr>
-                                        <td>
-                                            <div class="student-cell">
-                                                <div class="student-avatar orange-avatar">MR</div>
-                                                <span>Michael Ross</span>
-                                            </div>
-                                        </td>
+                                            <td>
+                                                @(user.EmailVerified ? "Verified" : "Unverified")
+                                            </td>
 
-                                        <td>
-                                            <span class="status reported">Reported</span>
-                                        </td>
+                                            <td class="row-actions">
 
-                                        <td>November 5, 2026</td>
+                                                <form method="post"
+                                                      asp-page-handler="Toggle"
+                                                      style="display:inline"
+                                                      onsubmit="return confirm('Are you sure you want to change this account status?');">
 
-                                        <td class="row-actions">
-                                            <button type="button" title="Edit user">
-                                                <span class="material-symbols-outlined">edit</span>
-                                            </button>
+                                                    <input type="hidden"
+                                                           name="uid"
+                                                           value="@user.Uid" />
 
-                                            <button type="button" title="Suspend user">
-                                                <span class="material-symbols-outlined">block</span>
-                                            </button>
-                                        </td>
-                                    </tr>
+                                                    <button type="submit"
+                                                            title="@(user.Disabled ? "Reactivate account" : "Disable account")">
 
-                                    <tr>
-                                        <td>
-                                            <div class="student-cell">
-                                                <div class="student-avatar green-avatar">DC</div>
-                                                <span>David Chen</span>
-                                            </div>
-                                        </td>
+                                                        <span class="material-symbols-outlined">
+                                                            @(user.Disabled ? "check_circle" : "block")
+                                                        </span>
 
-                                        <td>
-                                            <span class="status verified">Verified</span>
-                                        </td>
+                                                    </button>
 
-                                        <td>January 22, 2026</td>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    }
 
-                                        <td class="row-actions">
-                                            <button type="button" title="Edit user">
-                                                <span class="material-symbols-outlined">edit</span>
-                                            </button>
+                                    @if (Model.Users.Count == 0)
+                                    {
+                                        <tr>
+                                            <td colspan="4" style="text-align:center;padding:20px">
+                                                No user accounts to display.
+                                            </td>
+                                        </tr>
+                                    }
 
-                                            <button type="button" title="Suspend user">
-                                                <span class="material-symbols-outlined">block</span>
-                                            </button>
-                                        </td>
-                                    </tr>
                                 </tbody>
                             </table>
                         </div>
+
 
                         <div class="panel-footer">
                             <button type="button" class="view-all-button">
@@ -275,5 +290,22 @@
             </div>
         </main>
     </div>
+
+    <script>
+        document.getElementById("userSearch")
+            .addEventListener("input", function () {
+
+                const query = this.value.toLowerCase();
+
+                document.querySelectorAll("#userRows tr[data-search]")
+                    .forEach(row => {
+                        row.style.display =
+                            row.dataset.search.includes(query)
+                                ? ""
+                                : "none";
+                    });
+            });
+    </script>
+
 </body>
 </html>

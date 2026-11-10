@@ -1,7 +1,18 @@
 using FireSharp.Config;
 using FireSharp.Interfaces;
+using FirebaseAdmin;
+using Google.Apis.Auth.OAuth2;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Initialise Firebase Admin SDK
+if (FirebaseApp.DefaultInstance == null)
+{
+    FirebaseApp.Create(new AppOptions
+    {
+        Credential = GoogleCredential.GetApplicationDefault()
+    });
+}
 
 // Add services to the container.
 builder.Services.AddRazorPages();

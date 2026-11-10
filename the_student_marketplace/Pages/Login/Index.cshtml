@@ -1,84 +1,322 @@
 ﻿@page
 @model the_student_marketplace.Pages.Login.IndexModel
+@{
+    Layout = null;
+}
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Log In - Student Marketplace</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login | StudentMarketPlace</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
-          rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet" />
 
-    <link rel="stylesheet" href="~/css/login.css" asp-append-version="true">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #F4F6F9;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            color: #111827;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 460px;
+        }
+
+        .login-card {
+            background: #FFFFFF;
+            border-top: 4px solid #0036A7;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        .card-content {
+            padding: 40px 32px 34px;
+        }
+
+        .brand-header {
+            text-align: center;
+            margin-bottom: 34px;
+        }
+
+        .brand-icon {
+            width: 52px;
+            height: 52px;
+            background: #EBF1FA;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: #0036A7;
+            font-size: 25px;
+        }
+
+        h1 {
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+            margin: 0 0 10px;
+        }
+
+        .subtitle {
+            color: #6B7280;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .admin-badge {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 6px 12px;
+            background: #EBF1FA;
+            color: #0036A7;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            height: 46px;
+            padding: 0 44px;
+            border: 1px solid #D1D5DB;
+            border-radius: 6px;
+            background: #FFFFFF;
+            font-family: inherit;
+            font-size: 14px;
+            color: #111827;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .input-wrapper input:focus {
+            border-color: #0036A7;
+            box-shadow: 0 0 0 3px rgba(0, 54, 167, 0.08);
+        }
+
+        .input-wrapper input::placeholder {
+            color: #9CA3AF;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 19px;
+            height: 19px;
+            color: #9CA3AF;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #6B7280;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .form-error {
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            background: #FEF2F2;
+            color: #B91C1C;
+            font-size: 13px;
+        }
+
+        .form-error ul {
+            margin: 0;
+            padding-left: 18px;
+        }
+
+        .login-button {
+            width: 100%;
+            height: 46px;
+            background: #0036A7;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: background 0.2s;
+        }
+
+        .login-button:hover {
+            background: #002B85;
+        }
+
+        .card-footer {
+            background: #F9FAFB;
+            border-top: 1px solid #F3F4F6;
+            padding: 19px;
+            text-align: center;
+            font-size: 12px;
+            color: #6B7280;
+        }
+
+        .security-footer {
+            text-align: center;
+            margin-top: 24px;
+            color: #6B7280;
+            font-size: 12px;
+        }
+    </style>
 </head>
+
 <body>
-    <header class="header">
-        <a class="brand" asp-page="/HomeBrowser/Index">
-            <span class="brand-icon">⌂</span>
-            <span>
-                <strong>Student Marketplace</strong>
-                <small>Collegiate Peer Exchange</small>
-            </span>
-        </a>
+    <main class="login-container">
 
-        <nav>
-            <a asp-page="/Register/Index">Register</a>
-        </nav>
-    </header>
+        <div class="login-card">
 
-    <main class="login-page">
-        <section class="login-card">
-            <div class="login-header">
-                <div class="login-icon">🔐</div>
-                <h1>Welcome Back</h1>
-                <p>Log in to continue to Student Marketplace.</p>
-            </div>
+            <div class="card-content">
 
-            @if (TempData["SuccessMessage"] != null)
-            {
-                <div class="form-success">@TempData["SuccessMessage"]</div>
-            }
+                <div class="brand-header">
 
-            <form class="login-form" method="post">
-                <div asp-validation-summary="All" class="form-error"></div>
+                    <h1>StudentMarketPlace</h1>
 
-                <label for="email">
-                    University Email
-                    <input id="email" name="Email" type="email"
-                           placeholder="student@rcconnect.edu.za" required>
-                </label>
+                    <p class="subtitle">
+                        Sign in to access the administration dashboard.
+                    </p>
 
-                <label for="password">
-                    Password
-                    <input id="password" name="Password" type="password"
-                           placeholder="Enter your password" required>
-                </label>
+                    <span class="admin-badge">
+                        ADMINISTRATOR ACCESS
+                    </span>
 
-                <div class="form-options">
-                    <label class="remember">
-                        <input type="checkbox" name="RememberMe">
-                        Remember me
-                    </label>
-
-                    <a href="#">Forgot password?</a>
                 </div>
 
-                <button class="button" type="submit">Log In →</button>
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div asp-validation-summary="All"
+                         class="form-error"></div>
+                }
 
-                <p class="register-link">
-                    Don't have an account?
-                    <a asp-page="/Register/Index">Create one here</a>
-                </p>
-            </form>
-        </section>
+                <form method="post">
+
+                    <div class="form-group">
+
+                        <label for="email">Administrator Email</label>
+
+                        <div class="input-wrapper">
+
+                            <svg class="input-icon" fill="none"
+                                 stroke="currentColor" viewBox="0 0 24 24">
+                                <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                                      stroke-width="1.7"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round" />
+                            </svg>
+
+                            <input id="email"
+                                   name="Email"
+                                   type="email"
+                                   placeholder="admin@university.edu.za"
+                                   autocomplete="username"
+                                   required />
+
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="password">Password</label>
+
+                        <div class="input-wrapper">
+
+                            <svg class="input-icon" fill="none"
+                                 stroke="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                                      stroke-width="1.7"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round" />
+                            </svg>
+
+                            <input id="password"
+                                   name="Password"
+                                   type="password"
+                                   placeholder="Enter your password"
+                                   autocomplete="current-password"
+                                   required />
+
+                            <button type="button"
+                                    class="toggle-password"
+                                    id="togglePassword">
+                                Show
+                            </button>
+
+                        </div>
+                    </div>
+
+                    <button class="login-button" type="submit">
+                        Sign In →
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="card-footer">
+                Access restricted to authorised administrators.
+            </div>
+
+        </div>
+
+      
     </main>
 
-    <footer>
-        © 2026 Student Marketplace, Inc.
-    </footer>
+    <script>
+        const togglePassword =
+            document.getElementById("togglePassword");
+
+        const passwordInput =
+            document.getElementById("password");
+
+        togglePassword.addEventListener("click", function () {
+            const isHidden = passwordInput.type === "password";
+
+            passwordInput.type = isHidden ? "text" : "password";
+            togglePassword.textContent = isHidden ? "Hide" : "Show";
+        });
+    </script>
 </body>
 </html>
