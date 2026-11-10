@@ -79,23 +79,29 @@ namespace the_student_marketplace.Pages.Login
             HttpContext.Session.SetString("UserEmail", Email);
             HttpContext.Session.SetString("IdToken", idToken ?? "");
 
-            // Determine role and redirect accordingly
-            string role = "buyer";
-            try
-            {
-                var userRes = await _firebaseClient.GetAsync($"users/{uid}");
-                if (userRes?.Body != null && userRes.Body != "null")
-                {
-                    var u = JObject.Parse(userRes.Body);
-                    role = u["role"]?.ToString() ?? "buyer";
-                }
-            }
-            catch { }
-            HttpContext.Session.SetString("Role", role);
+            // Retrieve the authorised administrator's UID
+            var adminUid = _configuration["Admin:Uid"];
 
-            return role == "seller"
-                ? RedirectToPage("/Seller_Pages/Seller_Dashboard/Index")
-                : RedirectToPage("/Buyer_Pages/Opening_Page/Index");
+            // Verify administrator privileges
+            if (string.IsNullOrWhiteSpace(adminUid) ||
+                !string.Equals(uid, adminUid, StringComparison.Ordinal))
+            {
+                ModelState.AddModelError(
+                    "",
+                    "Access denied. This account does not have administrator privileges."
+                );
+
+                return Page();
+            }
+
+            // Store the authenticated administrator's details
+            HttpContext.Session.SetString("UserId", uid!);
+            HttpContext.Session.SetString("UserEmail", Email);
+            HttpContext.Session.SetString("IdToken", idToken ?? "");
+            HttpContext.Session.SetString("Role", "admin");
+
+            // Redirect to the administration dashboard
+            return RedirectToPage("/Admin_Pages/Index");
         }
     }
 }
