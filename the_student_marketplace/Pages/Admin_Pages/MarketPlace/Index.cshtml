@@ -1,0 +1,223 @@
+﻿@page
+@model the_student_marketplace.Pages.Admin_Pages.Marketplace.IndexModel
+
+@{
+    Layout = "/Pages/Admin_Pages/AdminLayout.cshtml";
+    ViewData["Title"] = "Listings & Reports";
+}
+
+<div class="space-y-6">
+
+    <!-- Page Header -->
+    <div>
+        <p class="text-sm font-semibold text-blue-700 uppercase">
+            Administration
+        </p>
+
+        <h1 class="text-3xl font-bold text-gray-900 mt-2">
+            Listings & Reports
+        </h1>
+
+        <p class="text-gray-500 mt-2">
+            Monitor marketplace listings and review reported products.
+        </p>
+    </div>
+
+    <!-- Dashboard Statistics -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+        <div class="bg-white rounded-xl border border-gray-200 p-6">
+            <p class="text-sm text-gray-500">Matching Listings</p>
+            <h2 class="text-3xl font-bold mt-2">
+                @Model.Dashboard.TotalListings
+            </h2>
+        </div>
+
+        <div class="bg-white rounded-xl border border-gray-200 p-6">
+            <p class="text-sm text-gray-500">Pending Moderation</p>
+            <h2 class="text-3xl font-bold text-orange-600 mt-2">
+                @Model.Dashboard.PendingModeration
+            </h2>
+        </div>
+
+        <div class="bg-white rounded-xl border border-gray-200 p-6">
+            <p class="text-sm text-gray-500">Flagged Listings</p>
+            <h2 class="text-3xl font-bold text-red-600 mt-2">
+                @Model.Dashboard.FlaggedItems
+            </h2>
+        </div>
+
+    </div>
+
+    <!-- Search and Filters -->
+    <div class="bg-white rounded-xl border border-gray-200 p-5">
+
+        <form method="get"
+              class="grid grid-cols-1 md:grid-cols-4 gap-4">
+
+            <input type="search"
+                   name="q"
+                   value="@Model.SearchQuery"
+                   placeholder="Search listings or sellers..."
+                   class="w-full rounded-lg border-gray-300" />
+
+            <select name="category"
+                    class="w-full rounded-lg border-gray-300">
+
+                <option value="all"
+                        selected="@(Model.CategoryFilter == "all")">
+                    All Categories
+                </option>
+
+                <option value="Books"
+                        selected="@(Model.CategoryFilter == "Books")">
+                    Books
+                </option>
+
+                <option value="Electronics"
+                        selected="@(Model.CategoryFilter == "Electronics")">
+                    Electronics
+                </option>
+
+                <option value="Furniture"
+                        selected="@(Model.CategoryFilter == "Furniture")">
+                    Furniture
+                </option>
+
+            </select>
+
+            <select name="status"
+                    class="w-full rounded-lg border-gray-300">
+
+                <option value="all"
+                        selected="@(Model.StatusFilter == "all")">
+                    All Statuses
+                </option>
+
+                <option value="active"
+                        selected="@(Model.StatusFilter == "active")">
+                    Active
+                </option>
+
+                <option value="pending"
+                        selected="@(Model.StatusFilter == "pending")">
+                    Pending
+                </option>
+
+                <option value="flagged"
+                        selected="@(Model.StatusFilter == "flagged")">
+                    Flagged
+                </option>
+
+                <option value="sold"
+                        selected="@(Model.StatusFilter == "sold")">
+                    Sold
+                </option>
+
+            </select>
+
+            <button type="submit"
+                    class="bg-blue-700 text-white px-5 py-2 rounded-lg hover:bg-blue-800">
+                Apply Filters
+            </button>
+
+        </form>
+    </div>
+
+    <!-- Listings Table -->
+    <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+
+        <div class="p-5 border-b border-gray-200">
+            <h2 class="text-lg font-bold">Marketplace Listings</h2>
+            <p class="text-sm text-gray-500 mt-1">
+                Review products, sellers and reported listings.
+            </p>
+        </div>
+
+        <div class="overflow-x-auto">
+
+            <table class="w-full text-sm text-left">
+
+                <thead class="bg-gray-50 text-gray-600">
+                    <tr>
+                        <th class="p-4">Product</th>
+                        <th class="p-4">Seller</th>
+                        <th class="p-4">Category</th>
+                        <th class="p-4">Price</th>
+                        <th class="p-4">Reports</th>
+                        <th class="p-4">Status</th>
+                        <th class="p-4">Date Posted</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var listing in Model.Dashboard.Listings)
+                    {
+                        var badgeClass = listing.DisplayStatus switch
+                        {
+                            "active" => "bg-green-100 text-green-700",
+                            "pending" => "bg-yellow-100 text-yellow-700",
+                            "flagged" => "bg-red-100 text-red-700",
+                            _ => "bg-gray-100 text-gray-700"
+                        };
+
+                        <tr class="border-t border-gray-100 hover:bg-gray-50">
+
+                            <td class="p-4">
+                                <strong>@listing.Title</strong>
+                                <p class="text-xs text-gray-400">
+                                    @listing.Id
+                                </p>
+                            </td>
+
+                            <td class="p-4">
+                                @listing.SellerName
+                            </td>
+
+                            <td class="p-4">
+                                @listing.Category
+                            </td>
+
+                            <td class="p-4">
+                                R @listing.Price.ToString("N2")
+                            </td>
+
+                            <td class="p-4">
+                                @(listing.ReportSummaryText ?? "No reports")
+                            </td>
+
+                            <td class="p-4">
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold @badgeClass">
+                                    @listing.DisplayStatusLabel
+                                </span>
+                            </td>
+
+                            <td class="p-4">
+                                @listing.DatePosted.ToString("dd MMM yyyy")
+                            </td>
+
+                        </tr>
+                    }
+
+                    @if (Model.Dashboard.Listings.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="7"
+                                class="p-8 text-center text-gray-500">
+                                No listings found.
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+    <p class="text-xs text-gray-400">
+        Currently displaying sample marketplace data.
+    </p>
+
+</div>
