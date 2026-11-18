@@ -1,11 +1,4 @@
 Features:
-Customer
-Register & login
-Browse products and categories
-View product details
-Add/remove items from cart
-Checkout and place orders
-View order history
 Admin
 Admin dashboard
 Add, edit and delete products
@@ -34,3 +27,7 @@ Open the web project in Visual Studio.
 Open the Android project in Android Studio.
 Configure Firebase for both applications.
 Build and run.
+
+USE THESE CREDITIALS FOR TESTING :
+email: lzkdaki@gmail.com
+password: luzuko123
