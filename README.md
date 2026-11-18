@@ -3,7 +3,7 @@ Admin
 Admin dashboard
 Add, edit and delete products
 Manage product stock
-View and update orders
+View and update orders and users
 
 Architecture:
         Firebase
